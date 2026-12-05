@@ -17,6 +17,7 @@ If any screen doesn't match what's written here, stop and tell Claude rather tha
 ### Budget
 
 1. **Open the subscription's budgets.** In <https://portal.azure.com>, go to **Subscriptions → `practically-digital` → Budgets** (in the left-hand menu, under Cost Management), then **+ Add**.
+   *What it does:* opens the form for a spending limit on this subscription. A budget only sends alerts; it never stops or deletes anything.
    **Expect:** a "Create budget" form, with the scope shown as the `practically-digital` subscription.
 
 2. **Set the budget amount.**
@@ -38,22 +39,27 @@ If any screen doesn't match what's written here, stop and tell Claude rather tha
    | Forecasted | 100 | Azure projects the month will reach £1 |
 
    Under **Alert recipients (email)**, enter your email address. Then **Create**.
+   *What it does:* three chances to hear about a charge: the first penny, the full pound, and Azure's forecast that the month will reach a pound before it does.
    **Expect:** `budget-practically-digital` listed under Budgets, at £1.00 monthly, with current spend £0.00.
 
 ### Anomaly alert
 
 4. **Create the anomaly alert.** From the portal home page, open **Cost Management** (under Tools), then **Cost alerts → + Add**. Set **Alert type** to **Anomaly**, check the scope is the `practically-digital` subscription (anomaly alerts only work at subscription scope), name it `anomaly-practically-digital`, enter your email address as the recipient, and select **Create**.
+   *What it does:* Azure emails you when daily spending looks unusual for this subscription, even if the amount is well under the budget.
    **Expect:** the rule listed under **Alert rules**.
 
 ### Monthly check (two minutes, first week of each month)
 
 5. **Cost analysis.** Go to **Subscriptions → `practically-digital` → Cost analysis**.
+   *What it does:* shows what the subscription has actually been charged, month by month.
    **Expect:** £0.00 for the current and previous month.
 
 6. **All resources.** Search for **All resources**.
+   *What it does:* lists everything in the subscription, so anything you didn't create stands out.
    **Expect:** one resource: `practically-digital`, type **Static Web App**. Anything else is unexpected: tell Claude, and if you didn't create it, treat it as a possible break-in. Change your Microsoft account password, then delete the resource.
 
 7. **Static Web App plan.** Open `practically-digital`.
+   *What it does:* confirms the site is still on the Free plan. Microsoft offers Free and Standard, and only Standard is charged for ([hosting plans](https://learn.microsoft.com/en-us/azure/static-web-apps/plans), checked 5 December 2026).
    **Expect:** **Hosting plan: Free** on the Overview page.
 
 ## Done when
