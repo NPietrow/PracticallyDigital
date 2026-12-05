@@ -68,7 +68,7 @@ Value calculator (wanted, post-MVP), Application Insights (post-MVP), scheduled/
 
 The same pattern applies to all code work: Claude edits files on whichever branch Nikita has checked out, then hands over the commit, push and PR steps.
 
-PR review checklist (minimum): every source link opened and checked; no invented numbers; "would I say this out loud?"; no client, MTC or NDA material; images licensed; British English.
+PR review checklist (minimum): every source link opened and checked; no invented numbers; "would I say this out loud?"; no client or NDA material; images licensed; British English.
 
 Optional: build a voice profile from Nikita's own writing (setup-writing-style skill) so drafts start closer to his voice. This needs samples from him.
 

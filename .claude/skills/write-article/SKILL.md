@@ -7,7 +7,7 @@ description: Research, brief, draft, fact-check and open a PR for a Practically 
 
 Arguments: `$ARGUMENTS`, an issue number, optionally followed by `revise`.
 
-The workflow and its rules are in [docs/content/README.md](../../../docs/content/README.md). Read it, `CLAUDE.md` and the spec's "Decided: content workflow" before starting. The hard content rules apply throughout: British English; no invented statistics, case studies or references; every factual claim linked to a source a reader can open; estimates labelled as estimates; nothing from client, MTC, employer or NDA work. Explain each git command in a line or two before running it.
+The workflow and its rules are in [docs/content/README.md](../../../docs/content/README.md). Read it, `CLAUDE.md` and the spec's "Decided: content workflow" before starting. The hard content rules apply throughout: British English; no invented statistics, case studies or references; every factual claim linked to a source a reader can open; estimates labelled as estimates; nothing from client, employer or NDA work. Explain each git command in a line or two before running it.
 
 If the arguments end in `revise`, skip to **Revise mode**.
 
@@ -105,16 +105,16 @@ Fix or remove every flagged claim. Never re-source a claim to a page that doesn'
    - the preview note: the preview URL appears in a bot comment once the deploy finishes, at `/insights/<slug>/`;
    - the fact-check summary (verdict counts, and what was fixed or removed);
    - the `check` links Nikita should open by hand;
-   - the review checklist from `docs/content/review-checklist.md`;
+   - the review checklist from `docs/content/review-checklist.md`. Tick the "Confirmed by Claude" items that are already true, each with its evidence (a check result, or the `fact-check.md` section that resolves the flags), and leave the rest unticked;
    - `Closes #<issue>`.
 
 ## 10. Hand over
 
-Tell Nikita the PR is ready for his reading and edit. He reads the sources, edits the draft and adds his own angle, either directly or by asking for edits. Don't merge: merging is publishing, and needs his go-ahead after the checklist is ticked.
+Tell Nikita the PR is ready for his reading and edit. He reads the sources, edits the draft and adds his own angle, either directly or by asking for edits. Don't merge: merging is publishing, and needs his go-ahead after he has ticked his part of the checklist.
 
 ## 11. Publish (on Nikita's go-ahead)
 
-1. Set `published` in the front matter to today's date, commit and push.
+1. Set `published` and `reviewed` in the front matter to today's date, commit and push, then tick the last "Confirmed by Claude" item.
 2. Wait for the required checks (`build`, `gitleaks`, `accessibility`) on that commit.
 3. `gh pr merge <number> --merge --match-head-commit <sha>` (a merge commit; the sha check stops a merge if anything was pushed since).
 4. `git switch main && git pull`, then confirm the Deploy run succeeded and the article answers at `/insights/<slug>/`.
@@ -129,5 +129,5 @@ Run after Nikita's edits (`/write-article <issue-number> revise`), on the articl
 4. Run humanizer over the changed text, Nikita's included.
 5. Put every proposed change to Nikita's own words in one numbered list, before and after, with the reason: group A for accuracy (from the fact-check), group B for style (from humanizer). He accepts, rejects or rewords each by number. Apply only what he accepts, and record his decisions under the fact-check report, including any claim he keeps without a source and why.
 6. Set `reviewed` to today's date if the fact-check covered the whole article.
-7. Update the PR description (`gh pr edit <number> --body-file <file>`) so it matches the article as it now stands: the links to open by hand, the fact-check summary and the review notes.
+7. Update the PR description (`gh pr edit <number> --body-file <file>`) so it matches the article as it now stands: the links to open by hand, the fact-check summary and the review notes. Edit the existing description rather than writing a new one, so the review checklist and `Closes #<issue>` stay in it, and re-tick the "Confirmed by Claude" items with fresh evidence.
 8. Commit (`docs: revise <slug> after review`) and push.
