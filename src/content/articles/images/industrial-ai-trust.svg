@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="t d" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+  <title id="t">As trust grows, responsibility can shift from person to AI</title>
+  <desc id="d">Across the top, a wedge shows trust earned rising from low to high: data quality, model accuracy and a track record on your own process. Below, a band shows who makes the decision: the person's share shrinks from left to right as the AI's grows. Four stages run underneath. 01 Shadow mode: the AI runs alongside the current process, people decide and results are compared. 02 Advisory: the AI suggests, and a person checks every suggestion and makes the call. 03 Supervised: the AI decides routine cases, and people handle the uncertain ones and spot-check the rest. 04 Autonomous, highlighted: the AI decides, and people monitor results and can switch it off; only with complete trust in its outputs.</desc>
+  <rect width="1200" height="520" fill="#ecece7"/>
+  <!-- Trust wedge -->
+  <text x="30" y="40" font-size="13" font-weight="600" fill="#62675f">TRUST EARNED</text>
+  <polygon points="30,96 1170,52 1170,96" fill="#1b1f23"/>
+  <text x="1150" y="84" font-size="15" font-weight="600" fill="#ecece7" text-anchor="end">Data quality, model accuracy, track record on your own process</text>
+  <text x="30" y="118" font-size="13" fill="#62675f">Low</text><text x="1170" y="118" font-size="13" fill="#62675f" text-anchor="end">High</text>
+
+  <!-- Responsibility band: person share shrinks, AI share grows -->
+  <text x="30" y="160" font-size="13" font-weight="600" fill="#62675f">WHO MAKES THE DECISION</text>
+  <polygon points="30,172 1170,172 1170,212 30,292" fill="#ffffff" stroke="#d5d5ce"/>
+  <polygon points="30,292 1170,212 1170,292" fill="#b4b8ae"/>
+  <text x="50" y="200" font-size="16" font-weight="600" fill="#1b1f23">The person</text>
+  <text x="1150" y="278" font-size="16" font-weight="600" fill="#1b1f23" text-anchor="end">The AI</text>
+
+  <!-- Stages -->
+  <g font-size="14">
+    <line x1="315" y1="160" x2="315" y2="500" stroke="#d5d5ce"/>
+    <line x1="600" y1="160" x2="600" y2="500" stroke="#d5d5ce"/>
+    <line x1="885" y1="160" x2="885" y2="500" stroke="#d5d5ce"/>
+    <text x="44" y="330" font-size="12" fill="#62675f" font-family="IBM Plex Mono, Consolas, monospace">01</text>
+    <text x="44" y="352" font-size="17" font-weight="600" fill="#1b1f23">Shadow mode</text>
+    <text fill="#3c413b"><tspan x="44" y="378">The AI runs alongside the</tspan><tspan x="44" y="398">current process. People decide;</tspan><tspan x="44" y="418">results are compared.</tspan></text>
+    <text x="329" y="330" font-size="12" fill="#62675f" font-family="IBM Plex Mono, Consolas, monospace">02</text>
+    <text x="329" y="352" font-size="17" font-weight="600" fill="#1b1f23">Advisory</text>
+    <text fill="#3c413b"><tspan x="329" y="378">The AI suggests. A person</tspan><tspan x="329" y="398">checks every suggestion and</tspan><tspan x="329" y="418">makes the call.</tspan></text>
+    <text x="614" y="330" font-size="12" fill="#62675f" font-family="IBM Plex Mono, Consolas, monospace">03</text>
+    <text x="614" y="352" font-size="17" font-weight="600" fill="#1b1f23">Supervised</text>
+    <text fill="#3c413b"><tspan x="614" y="378">The AI decides routine cases.</tspan><tspan x="614" y="398">People handle the uncertain</tspan><tspan x="614" y="418">ones and spot-check the rest.</tspan></text>
+    <rect x="886" y="300" width="284" height="200" fill="#f2b705"/>
+    <text x="899" y="330" font-size="12" fill="#1b1f23" font-family="IBM Plex Mono, Consolas, monospace">04</text>
+    <text x="899" y="352" font-size="17" font-weight="600" fill="#1b1f23">Autonomous</text>
+    <text fill="#1b1f23"><tspan x="899" y="378">The AI decides. People</tspan><tspan x="899" y="398">monitor results and can</tspan><tspan x="899" y="418">switch it off.</tspan></text>
+    <text x="899" y="458" font-weight="600" fill="#1b1f23"><tspan x="899" y="458">Only with complete trust</tspan><tspan x="899" y="478">in its outputs</tspan></text>
+  </g>
+</svg>

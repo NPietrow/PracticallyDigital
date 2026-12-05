@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-labelledby="t d" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+  <title id="t">How computer vision finds cracks in structures</title>
+  <desc id="d">Three boxes from left to right. The data it works on: drone or camera images of a bridge, tunnel or tower, and example images with cracks, spalling and corrosion outlined by an engineer. What happens: in training, the model learns to outline damage pixel by pixel; in use, it marks damage on every new image and measures its length or area. Typical models are segmentation networks such as U-Net. A typical output: a damage map for the inspector, with a crack about 40 cm long highlighted on the east face of pier 2, flagged for close inspection.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1b1f23"/>
+    </marker>
+  </defs>
+  <rect width="900" height="470" fill="#ecece7"/>
+
+  <text x="30" y="40" font-size="13" font-weight="600" fill="#62675f">THE DATA IT WORKS ON</text>
+  <text x="330" y="40" font-size="13" font-weight="600" fill="#62675f">WHAT HAPPENS</text>
+  <text x="630" y="40" font-size="13" font-weight="600" fill="#62675f">A TYPICAL OUTPUT</text>
+
+  <!-- Inputs -->
+  <rect x="30" y="56" width="250" height="384" fill="#ffffff" stroke="#d5d5ce"/>
+  <text x="48" y="88" font-size="17" font-weight="600" fill="#1b1f23">Drone or camera images</text>
+  <text font-size="14" fill="#3c413b"><tspan x="48" y="114">Of a bridge, tunnel or</tspan><tspan x="48" y="134">tower, taken on a survey</tspan></text>
+  <!-- simple bridge sketch -->
+  <rect x="48" y="152" width="214" height="104" fill="#ecece7" stroke="#d5d5ce"/>
+  <rect x="58" y="176" width="194" height="14" fill="#62675f"/>
+  <rect x="88" y="190" width="18" height="56" fill="#b4b8ae"/>
+  <rect x="146" y="190" width="18" height="56" fill="#b4b8ae"/>
+  <rect x="204" y="190" width="18" height="56" fill="#b4b8ae"/>
+  <line x1="48" y1="290" x2="262" y2="290" stroke="#d5d5ce"/>
+  <text x="48" y="320" font-size="17" font-weight="600" fill="#1b1f23">Marked-up examples</text>
+  <text font-size="14" fill="#3c413b"><tspan x="48" y="346">Images with cracks, spalling</tspan><tspan x="48" y="366">and corrosion outlined by</tspan><tspan x="48" y="386">an engineer</tspan></text>
+
+  <line x1="286" y1="248" x2="310" y2="248" stroke="#1b1f23" stroke-width="6"/><path d="M308,235 L308,261 L324,248 z" fill="#1b1f23"/>
+
+  <!-- Process -->
+  <rect x="330" y="56" width="250" height="384" fill="#1b1f23"/>
+  <text x="348" y="88" font-size="17" font-weight="600" fill="#ecece7">Training</text>
+  <text font-size="14" fill="#ecece7"><tspan x="348" y="114">The model learns to outline</tspan><tspan x="348" y="134">each kind of damage, pixel</tspan><tspan x="348" y="154">by pixel</tspan></text>
+  <line x1="348" y1="198" x2="562" y2="198" stroke="#3c413b"/>
+  <text x="348" y="230" font-size="17" font-weight="600" fill="#ecece7">In use</text>
+  <text font-size="14" fill="#ecece7"><tspan x="348" y="256">It marks damage on every</tspan><tspan x="348" y="276">new image and measures</tspan><tspan x="348" y="296">its length or area</tspan></text>
+  <line x1="348" y1="320" x2="562" y2="320" stroke="#3c413b"/>
+  <text x="348" y="346" font-size="12" font-weight="600" fill="#b4b8ae">TYPICAL MODELS</text>
+  <text font-size="14" fill="#ecece7"><tspan x="348" y="370">Segmentation networks</tspan><tspan x="348" y="390">such as U-Net</tspan></text>
+
+  <line x1="586" y1="248" x2="610" y2="248" stroke="#1b1f23" stroke-width="6"/><path d="M608,235 L608,261 L624,248 z" fill="#1b1f23"/>
+
+  <!-- Output -->
+  <rect x="630" y="56" width="250" height="384" fill="#ffffff" stroke="#d5d5ce"/>
+  <text x="648" y="88" font-size="17" font-weight="600" fill="#1b1f23">A damage map</text>
+  <rect x="648" y="104" width="214" height="120" fill="#ecece7" stroke="#d5d5ce"/>
+  <rect x="726" y="112" width="58" height="104" fill="#b4b8ae"/>
+  <polyline points="742,128 750,144 746,160 756,178 752,196" fill="none" stroke="#f2b705" stroke-width="5" stroke-linecap="round"/>
+  <polyline points="742,128 750,144 746,160 756,178 752,196" fill="none" stroke="#1b1f23" stroke-width="1.5"/>
+  <rect x="648" y="236" width="214" height="34" fill="#f2b705"/>
+  <text x="660" y="258" font-size="15" font-weight="600" fill="#1b1f23">Pier 2, east face</text>
+  <text font-size="14" fill="#3c413b"><tspan x="648" y="296">Crack about 40 cm long</tspan></text>
+  <text font-size="14" font-weight="600" fill="#1b1f23"><tspan x="648" y="336">Flagged for close</tspan><tspan x="648" y="356">inspection</tspan></text>
+</svg>

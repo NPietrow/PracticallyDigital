@@ -295,3 +295,196 @@ All flags fixed in the draft. Humanizer re-run over the changed passages; tests,
 - **A1 to A4.** Reworked the staged openers and closers flagged (ChatGPT opener, Network Rail, generative AI closer, "The law you already follow", "The causes are clearer than the rate", "UK firms put understanding ahead of money", "The need splits three ways", "It doesn't settle the matter"). Kept the "Cheaper to build, not cheaper to get right" heading for Nikita to judge. A5 kept, as the fact-checker suggested.
 - **Unreachable (BridgeAI programme page).** Opens in a browser and with a plain request (200); the fact-checker's fetches timed out.
 - **Still for Nikita to open by hand:** the Gartner releases (403 to bots; figures confirmed through reprints), RAND (403), AI Skills Hub (403) and OpenLearn (403).
+
+## Nikita's edit, round 1 (27 November 2026)
+
+Nikita read up to the skills section, rewrote the gist and opening, removed the failure-figures callout and the Yokogawa material, and asked for more teaching and fewer statistics. Claude added a sector table of illustrative uses, "how it works" text and practical points for each type of AI, seven illustrative flow diagrams naming typical models, and a paragraph on where agents could help in future. Spelling and grammar in Nikita's text were fixed directly. Proposed changes to his wording, all accepted:
+
+1. (A) Gist shortened to fit the 400-character limit (it was 531, which broke the build).
+2. (A) "among manufacturers using AI" restored to "using AI, or unsure whether they do", matching ONS's base.
+3. (A) "met it through LLMs without any support in place" changed to "met it through chat and image tools, often with no training": ONS measures text and image tools, and training (61.1% none), not "support".
+4. (A) "Which is why" changed to "So far": no source shows that cause.
+5. (B) "fundamental AI" dropped from the gist.
+6. (B) "2 years" changed to "two years".
+7. (B) Single quotes removed from the gist.
+
+The new explanatory text, sector table and model names haven't been fact-checked yet; they go to the revise-mode fact-check.
+
+## Nikita's edit, round 2 (5 December 2026)
+
+Nikita read the whole draft, edited text throughout and left two CLAUDE comments. Claude fixed spelling and grammar in his text directly, then:
+
+- rewrote "Can you trust the output?" at his request: the risks of over-trusting and of overruling AI, five steps that build trust, examples where it has worked (Siemens, Network Rail, the HVM Catapult and NPL finding), and his rule, worded as "only let AI make decisions on its own where you have complete trust in its outputs";
+- expanded "Governance without a big programme" at his request: what governance means for a small firm, the MTC core (his opening kept), and answers to four common concerns, including that a dedicated team isn't usually needed at first;
+- converted the two US-dollar rows of the price table to pounds at the Bank of England spot rate for 25 November 2026 (US$1.3062 to the pound), labelled as our estimate;
+- added CVAT (open source, MIT licence; free hosted plan with limits, paid plans) to Tools and resources, checked on 5 December 2026.
+
+New claims for the revise-mode fact-check: the trust section's steps and sources (AISI, NPL, Made Smarter, AI Playbook, Acas, Network Rail, HVM Catapult and NPL), the governance answers (DSIT informal practices, NCSC shadow AI blog), the exchange rate and CVAT.
+
+## Nikita's edit, round 3 (5 December 2026)
+
+- Accepted, as worded by Nikita: deep learning is "inspired by the network of neurons in the brain"; "preparing good data"; "what happens to the data you put in, including your intellectual property".
+- Nikita reordered the trust steps (people first), opened the trust section with questions, and added a sentence on the relationship between AI and its operator changing over time. Claude added a figure there (`industrial-ai-trust`, mock-up A, with a phone version): four stages from shadow mode to autonomous, labelled in the caption as our own framework.
+- Saving his edits over Claude's undid four of Claude's changes and joined two bullets; Claude redid them and checked the list. Spelling and grammar fixed in his text.
+- Decided: Nikita changed the Senoner stat labels from "balanced accuracy" to "accuracy" and kept "accuracy" after Claude flagged that the paper reports balanced accuracy (flag F29). The figures are the paper's balanced-accuracy values, unchanged.
+
+## Revise-mode fact-check (5 December 2026)
+
+Checked by a fresh subagent that did not write the draft.
+
+Scope: everything new or changed in `src/content/articles/industrial-ai.mdx` since commit 1b39f82 (`git diff 1b39f82`), the seven new flow diagrams, the trust figure, and the changed agent-spectrum figure (desktop and phone versions read; the phone files carry the same content, lightly reworded). Decisions already recorded (Senoner labels say "accuracy", the third-party MIT NANDA copy, no funding deadlines, ISO 42001 linked to ISO) are not re-flagged.
+
+### Summary
+
+59 claims checked. **26 supported, 12 partly supported, 6 not supported, 0 source unreachable, and 15 technically correct general statements with no source (C).** No new statistic is wrong. The problems are overreach and unlabelled views, not bad numbers.
+
+All cited sources opened today. PDFs were downloaded and read: Made Smarter toolkit (p.14), HVM Catapult and NPL report (p.14, conclusion), DSIT AI adoption survey 2026 report (pp.48, 70 to 71). The MTC governance PDF has no machine-readable text (outlined fonts), so this round relied on its landing page plus round 1's reading of the PDF (row 118).
+
+Most serious, in order:
+
+1. **"Where these steps have been taken, they've worked." (R1).** The Siemens experiment tested one step (showing why), not the five. The sentence overstates the evidence.
+2. **The agent-spectrum figure still cites "the government's advice where a process is already well understood" (R7)**, but the sentence and GDS link that supported it were cut from the text.
+3. **"(or cost can even increase)" has no source (R2, Nikita's text)**, though one is easy to add: DSIT found 9% of AI users reported higher operating costs.
+4. **MTC framework "can work for different types of organisations" (R3)** isn't in the source; the MTC page is aimed at manufacturers and says nothing about organisation types or sizes.
+5. **"Most UK firms' responsible-AI practices are informal" (R4)** comes from 50 qualitative interviews, not the survey; it can't be generalised to "most UK firms".
+6. **The opening lost its "in our experience" label and gained "an unprecedented revolution" (R5, Nikita's text).** Both are unsourced views written as fact.
+7. **Computer vision text says all vision uses deep learning and "most" models are CNNs (R9).** The Playbook says only more recent vision systems are deep learning, and the article's own AnomalyDINO example uses a vision transformer, not a CNN.
+
+### Claims
+
+Verdict key: S = supported, P = partly supported, N = not supported, U = source unreachable, C = technically correct general statement with no source given (a source is suggested where a reader would benefit).
+
+| # | Section | Claim (short) | Source | Verdict | Where found / note |
+|---|---|---|---|---|---|
+| 1 | Opening | "Over the last two years we have witnessed an unprecedented revolution" | (none) | N | Unsourced superlative. Nikita's text. See R5 |
+| 2 | Opening | A small subscription buys tools that once needed a dedicated team | (none) | N | Round 1 F13 fix ("in our experience") was lost in the rewrite; now reads as fact. Nikita's text. See R5 |
+| 3 | Opening | One of the key challenges is knowing where AI can add value | DSIT, later in article | S | DSIT report p.53: not knowing how AI could help is the top barrier (21%). Cited in "Why AI projects stall" |
+| 4 | What AI means | The most common association of the word AI today is the chatbot | (none) | N | Unsourced. Consistent with the ONS/DSIT figures two paragraphs later, but not stated by them. See R6 |
+| 5 | What AI means | Deep learning is "inspired by the network of neurons in the brain" | AI Playbook | S | "Fields of AI": neural networks are inspired by biological neural networks; deep learning uses them. Nikita's wording, accepted |
+| 6 | What AI means | Made Smarter: trust and validation are extensive requirements that can hold up AI on machines | Made Smarter toolkit | S | Toolkit PDF p.9 (round 1 row 12); Nikita's rewording is fair |
+| 7 | What AI means, list | Generative AI answers "draft me a first version of this RFQ response" | (none) | P | Not false, but RFQ replies are the article's agentic example (table, agent diagram, agents paragraph), and the levels figure still says "Where does it say? Draft me one." See R15 |
+| 8 | Where each adds value | Sector table labelled as illustrative, not named deployments | Article text | S | Intro sentence labels it, but is garbled and says the table gives "real examples where they exist", which it doesn't. See R16 |
+| 9 | Sector table | 16 cells of typical uses | (illustrative) | C | No cell is false or implies a named deployment. Utilities ML cell matches NESO's stated aim (its news page says better forecasts could reduce reserve held). "Chase missing evidence" implies an agent sending messages, which the article later advises against. See R17 |
+| 10 | ML | ML "learns from examples where you already know the answer" | (none) | P | True of supervised learning. Two paragraphs later, anomaly detection is described as learning normal behaviour without failure labels, so the opener is too absolute. See R10 |
+| 11 | ML | Playbook describes this as learning from data rather than following programmed rules | AI Playbook | P | "Fields of AI > Machine learning" says ML learns from data. The contrast with programmed rules wasn't found in the Playbook. See R10 |
+| 12 | ML | Three forms: forecasting, classification, anomaly detection; data from historian, MES, ERP, quality records | (none) | C | Correct and plainly put |
+| 13 | ML | Decision trees, random forests and gradient boosting handle tabular data well | (none) | C | Correct. Optional source: Grinsztajn, Oyallon and Varoquaux (2022), https://arxiv.org/abs/2207.08815, which finds tree-based models still state of the art on medium-sized tabular data. See R12 |
+| 14 | ML, practical points | Rare failures hard to learn; anomaly detection or predicting a measurable sign of wear helps; a prediction needs an owner | (none) | C | Standard practice; advice, fine unsourced |
+| 15 | Vision | "Computer vision uses deep learning to interpret images" | (none) | P | AI Playbook ("Fields of AI") says only more recent and capable vision systems are deep learning; simpler ones are classical ML, and much factory machine vision is still rule-based. Round 1 F2 cut a similar generalisation. See R9 |
+| 16 | Vision | Classification / detection / segmentation; checks each image in a fraction of a second; output a decision with confidence score | (none) | C | Correct |
+| 17 | Vision | "Most vision models are CNNs, such as ResNet for classifying and YOLO for detecting"; U-Net segments pixel by pixel | (none) | P | Roles of ResNet, YOLO and U-Net are correct. "Most" is unsourced and dated: transformer models are now common, and AnomalyDINO (cited in the next bullets) uses DINOv2, a vision transformer. See R9 |
+| 18 | GenAI | LLMs trained on large amounts of text write fluent answers from plain-English requests | AI Playbook | S | "How does generative AI work?": large neural networks trained on text and natural language data, generating from a user's prompt. "Huge" is our word |
+| 19 | GenAI | A model alone knows only its training data; business tools search your documents first and cite them; this is RAG; GPT, Claude, Gemini, Llama | (none) | C | Correct. The AI Playbook itself names RAG ("Working with your organisational data") and could be cited; the original paper is Lewis et al. 2020, https://arxiv.org/abs/2005.11401. See R11 |
+| 20 | GenAI | Copilots built into office software work this way with your files and email | (none) | P | Microsoft Learn (Copilot overview, updated 30 November 2026): only the paid Microsoft 365 Copilot (Premium) grounds answers automatically in emails and files via Microsoft Graph; the free Copilot Chat needs files uploaded. See R11 |
+| 21 | Agentic | Agent = LLM + goal + tools; plans, acts, checks result, repeats until done or stuck | GDS AI Insights | P | GDS ("What is agentic AI?") supports LLM-driven choice of actions through registered tools, but not the loop. Anthropic's "Building effective agents" ("Agents" section) does describe LLMs using tools on environmental feedback in a loop, with stopping conditions. See R8 |
+| 22 | GenAI | Copilot trial: 20,000 licences, 7,115 respondents self-reported 26 minutes a day | GDS | S | Unchanged figures (round 1 row 26), but the "no control group" caveat from round 1 F18 has been dropped. See R13 |
+| 23 | GenAI, practical points | DBT users saw hallucinations; ICO definition | DBT, ICO | S | Round 1 rows 28 and 29 |
+| 24 | GenAI, practical points | "operators trying an assistant" at a detergent factory | Kernan Freire et al. | P | The nine participants were four managers and five operators (paper §4.1). See R14 |
+| 25 | Agentic | Agents-in-future paragraph: first useful jobs are office gathering work, person checks and sends; not ready for plant or unapproved production use | (view) | S | Labelled "In our view" twice. Consistent with NCSC advice (start small, low-risk) and GE Appliances (supplier agent, human review) already cited |
+| 26 | Agent-spectrum figure | Fixed workflow: "The government's advice where a process is already well understood" | (none in text now) | P | GDS ("Orchestration") does say an agent needn't derive what is already well known, but the text sentence and link were removed, so the figure now cites nothing. See R7 |
+| 27 | Agent-spectrum figure | Known failures sit at the "acts on systems" end, e.g. live database deleted against instructions | AI Incident Database #1152 | S | Round 1 row 49 |
+| 28 | Flow: ML pumps | Vibration, temperature, current; training on past failures; risk per pump; random forests, gradient boosting, anomaly detection | (illustrative) | C | Correct and plausible; captioned "An illustrative example". "Anomaly detection" is a task rather than a model, which is fine for this audience |
+| 29 | Flow: ML scrap | Batch settings and results; predicts scrap risk; "main reason: moisture" | (illustrative) | C | Plausible. Giving a "main reason" needs an explanation method (feature attribution); fine for an illustration. Captioned illustrative |
+| 30 | Flow: vision line | Fixed camera, labelled good/defect images; ResNet classify, YOLO box; borderline to inspector | (illustrative) | C | Correct. Captioned illustrative |
+| 31 | Flow: vision drone | Engineer-outlined cracks, spalling, corrosion; U-Net segments; measures length or area | (illustrative) | C | Correct. Measuring length needs a known scale (camera distance or a reference); the 40 cm figure is fine as an illustration. Captioned illustrative |
+| 32 | Flow: GenAI documents | Search finds passages, LLM answers with source; RAG | (illustrative) | C | Correct; the "check the source" note matches the article's advice. Captioned illustrative |
+| 33 | Flow: GenAI handover | LLM drafts handover from logs and notes under a template; supervisor signs off | (illustrative) | C | Correct. Captioned illustrative |
+| 34 | Flow: agent RFQ | Goal, tools, read-and-draft limits; plan-act-check loop; person sends | (illustrative) | C | Correct; the read-only limit matches NCSC's least-access advice. Captioned illustrative |
+| 35 | Trust figure | Four stages: shadow, advisory, supervised, autonomous | (own framework) | C | Captioned "our own framework, not a standard" ✓. Stage descriptions are internally consistent and match the text |
+| 36 | Trust | Current AI systems are often confidently wrong | AI Security Institute blog | S | 23 October 2025, "Reliability" section. The blog is about frontier general-purpose systems, which fits the document-assistant example |
+| 37 | Trust | A model can fail outside what it learned (AMRC) | AMRC | S | Round 1 row 20 |
+| 38 | Trust | "(or cost can even increase)" | (none) | N | No source. Easy fix: DSIT report p.48 (Figure 20): 9% of businesses using AI reported increased operating costs. Nikita's text. See R2 |
+| 39 | Trust | Score-only inspectors caught fewer wrong calls and overruled more right ones than those who saw why | Senoner et al. | S | Study 1: wrong calls overruled 86.4% against 96.9%; black-box workers 3.6 times more likely to overrule a correct prediction wrongly; 48 workers, randomised, Siemens plant |
+| 40 | Trust steps | Acas advises consulting staff before introducing AI | Acas | S | 28 April 2025, tips on AI policies |
+| 41 | Trust steps | NPL advises scaling checks to the possible harm and continuing after adoption | NPL news | S | 16 March 2026: principles "context dependent, risk based assurance" and "clear evaluation frameworks across the AI lifecycle". "Known cases" and "hard and rare ones" are our advice, and the sentence keeps them separate from NPL ✓ |
+| 42 | Trust steps | Made Smarter advises running shop-floor pilots in parallel with existing processes and comparing results | Made Smarter toolkit | S | Toolkit PDF p.14 ("For OT use cases..."): validation may involve testing alongside existing processes and comparing AI-supported outputs with current methods. The toolkit says "may involve", so "suggests" is more exact than "advises". Not on the landing page. See R20 |
+| 43 | Trust steps | Playbook asks for drift monitoring and a fallback if switched off | AI Playbook | S | Principle 5 (monitor and mitigate drift); "Creating the AI support structure" (fallback processes); "Contestability and redress" (contingency plans, decommissioning) |
+| 44 | Trust | "Where these steps have been taken, they've worked." | Senoner et al. | N | Senoner tested one step (explanations), not the five; no source evaluates the set. See R1 |
+| 45 | Trust StatRow | 88.6%, 96.3%, 96.9% against 86.4%, 48 workers | Senoner et al. | S | Figures unchanged; "accuracy" label is Nikita's recorded decision |
+| 46 | Trust | Network Rail: system flags, experts confirm before local teams | Network Rail | S | 11 February 2019: potential defects go to the expert inspection team in Derby; local track section managers get confirmed defects |
+| 47 | Trust | HVM Catapult and NPL: deployment held back by lack of confidence, not ambition; six systems | HVM Catapult and NPL report (PDF) | S | PDF p.14, "Conclusion and recommendations"; six case studies listed on p.2 |
+| 48 | Governance | Most UK firms' responsible-AI practices are informal so far | DSIT AI adoption survey 2026 | P | Report PDF p.70 (chapter key findings) and p.71: responsible use typically informal, few documented policies. But this comes from the 50 in-depth interviews, not the representative survey. See R4 |
+| 49 | Governance | MTC core "can work for different types of organisations" | MTC AI Governance | N | Landing page targets manufacturing businesses and says nothing about organisation types or sizes; round 1's reading of the PDF found nothing like it. Probably Nikita's opening. See R3 |
+| 50 | Governance | MTC core bullets (team, validated use case, human review, risk register, policy) | MTC AI Governance | S | Round 1 row 118 (PDF pp.7, 16, 17, 23). Landing page confirms the AI governance team and three-tier risk analysis. Unchanged |
+| 51 | Governance Q&A | You can't manage what you don't know about, a point the NCSC makes on shadow AI | NCSC blog | S | 7 September 2026; the blog says this almost word for word |
+| 52 | Governance Q&A | Lack of confidence holds industrial AI back, "so good governance can speed adoption up" | HVM Catapult and NPL | P | First half supported (row 47). The report argues for independent assurance, not governance; "can speed adoption up" is our inference. See R18 |
+| 53 | Governance | NCSC board questions start with accountability | NCSC guidance | S | First question in "Questions to ask..."; aimed at managers, board members and senior executives. Published 13 February 2024 |
+| 54 | Costs | Bank of England spot rate US$1.3062 to £1 on 25 November 2026 | BoE XUDLUSS | S | Linked table shows 25 Nov 26: 1.3062 (series: spot exchange rate, US$ into sterling) |
+| 55 | Costs | £15.31 a month; £1,837 / £4,593 / £9,187 / £18,374 a year | Our arithmetic | S | 20 ÷ 1.3062 = £15.3116; 240n ÷ 1.3062 = £1,837.39 / £4,593.48 / £9,186.95 / £18,373.91. All rounded correctly and labelled "about" and "our estimate" ✓ |
+| 56 | Costs | OpenAI and Anthropic publish prices "in US dollars only" | OpenAI help; claude.com/pricing | P | Both pages show $20 annual, $25 monthly. OpenAI's page adds that pricing may vary by country and currency, so "only" is too strong. The "may differ" caveat that follows helps. See R19 |
+| 57 | Tools | CVAT: open source, MIT licence, free to run on your own server | GitHub cvat-ai/cvat | S | README calls CVAT Community the free, self-hosted open-source edition; MIT licence badge and section. Some dependencies carry other licences (e.g. FFmpeg under LGPL/GPL) |
+| 58 | Tools | CVAT hosted version: free plan with limits, paid plans | cvat.ai/pricing | S | Free plan $0 (1 project, 3 tasks, 1 GB, API limits); Solo and Team paid ($23 a user a month billed yearly, $33 monthly) |
+| 59 | Gist | AI = tools that learn from data and do tasks normally needing human thinking; ML predicts, vision inspects, GenAI finds and writes, agents act | (none) | C | A fair plain-English gloss; it isn't the OECD wording the body uses, but doesn't contradict it |
+
+### Flags
+
+Who wrote what is taken from the "Nikita's edit" sections above and the diff. Where it's unclear, the flag says so.
+
+- **R1 (Claude's text).** "Where these steps have been taken, they've worked." Overstates the evidence: the Siemens study tested only explanations. Replace with: "Showing people why has worked in at least one controlled test. In the Siemens experiment, adding a heatmap that showed why the AI had flagged an area made the inspectors more accurate, with no loss of speed:"
+- **R2 (Nikita's text).** "(or cost can even increase)" has no source. Keep it and add: "(or cost can even increase: in the government's 2026 survey, 9% of businesses using AI said it had raised their operating costs ([DSIT](https://www.gov.uk/government/publications/ai-adoption-survey-2026)))". Report p.48, Figure 20. That figure covers all AI use, not just low trust, so keep "can".
+- **R3 (probably Nikita's text).** "sets out a recommended governance core that can work for different types of organisations". The MTC doesn't say this. Either cut "that can work for different types of organisations", or label it: "...a recommended governance core which, in our view, scales to firms of different sizes".
+- **R4 (Claude's text).** "Most UK firms' responsible-AI practices are informal so far" generalises 50 interviews. Change to: "In the government's 2026 interviews with 50 businesses, responsible use of AI was typically informal, with few formal governance frameworks in place ([DSIT](https://www.gov.uk/government/publications/ai-adoption-survey-2026)), so a little structure goes a long way." (and see R26 on the closer).
+- **R5 (Nikita's text).** Opening paragraph. (a) "over the last two years we have witnessed an unprecedented revolution" is an unsourced superlative: label it ("In our view, the last two years have changed AI more than the decade before") or tone it down ("AI has changed fast over the last two years"). (b) Restore round 1's F13 label: "and, in our experience, a small subscription fee buys you capability and tools that once needed a dedicated team". (c) Typo: "it's use" should be "its use".
+- **R6 (probably Nikita's text).** "The most common association of the word AI today is the chatbot." Unsourced. Change to "For many people, AI now means the chatbot." That reads as framing, and the ONS and DSIT figures that follow back it up.
+- **R7 (Claude's diagram; text cut in Nikita's edit).** The agent-spectrum figure (desktop and phone) labels the fixed workflow "The government's advice where a process is already well understood", but the GDS sentence that supported it was removed from the text. Either restore it after the NCSC advice paragraph: "Where the steps are already well known, the government's advice is to fix their order rather than leave an agent to work them out ([GDS](https://www.gov.uk/government/publications/ai-insights/ai-insights-agentic-ai-html))", or delete that label from both SVGs.
+- **R8 (Claude's text).** The agent loop ("plans the steps, uses a tool, looks at the result ... until the goal is met or it gets stuck") isn't in the GDS page cited. Add the Anthropic link already used in this section: "...or it gets stuck ([GDS](...); [Anthropic](https://www.anthropic.com/engineering/building-effective-agents))".
+- **R9 (Claude's text).** Computer vision. (a) "Computer vision uses deep learning to interpret images." Change to: "Modern computer vision mostly uses deep learning to interpret images ([AI Playbook](...))". (b) "Most vision models are convolutional neural networks, such as ResNet for classifying and YOLO for detecting; segmentation networks such as U-Net outline damage pixel by pixel." Change to: "Common choices are convolutional neural networks, such as ResNet for classifying and YOLO for detecting, and U-Net for outlining damage pixel by pixel. Newer models also use transformers, as AnomalyDINO does." Optionally link the papers for readers who want them: ResNet https://arxiv.org/abs/1512.03385, YOLO https://arxiv.org/abs/1506.02640, U-Net https://arxiv.org/abs/1505.04597. The flow-vision and drone diagrams can stay as they are ("Typical models").
+- **R10 (Claude's text).** ML opener. "Machine learning learns from examples where you already know the answer" should be "Most machine learning used in industry learns from examples where you already know the answer". Change "describes this as learning from data rather than following programmed rules" to "describes machine learning as learning from data" (the contrast isn't in the Playbook).
+- **R11 (Claude's text).** "Copilots built into office software work this way with your files and email." Only the paid add-on does this automatically. Change to: "Microsoft 365 Copilot, the paid add-on, works this way with your files and email ([Microsoft](https://learn.microsoft.com/en-us/copilot/plan/copilot-overview))". Optionally cite RAG: "...is known as retrieval-augmented generation, or RAG ([AI Playbook](...))". The Playbook names it under "Working with your organisational data".
+- **R12 (Claude's text, optional).** "Common models include decision trees, random forests and gradient boosting, which handle this kind of table well." Correct. If you want a source a reader can open, link Grinsztajn et al. 2022 (https://arxiv.org/abs/2207.08815).
+- **R13 (author unclear; edit not recorded).** The Copilot trial sentence lost round 1's F18 caveat. Restore ", and the report describes no control group" before the link, and add the missing space in "on average([GDS]".
+- **R14 (Claude's text).** Kernan Freire: "operators trying an assistant" should be "nine staff, managers and operators, trying an assistant". The study had four managers and five operators.
+- **R15 (Nikita's text).** Levels list item 3, "Generative AI answers 'draft me a first version of this RFQ response'", clashes with the article's agent example (an RFQ reply in the table, the agent diagram and the agents paragraph) and with the levels figure ("Where does it say? Draft me one."). Use a non-agent task, e.g. "draft me a first version of this work instruction", or "where does it say?" and "draft me a first version".
+- **R16 (Claude's text, edited).** Table intro: "They're illustrative examples written by us, not named deployments, but help explain how each kind f AI works and give real examples where they exist." Typo ("f AI"), and the table contains no real examples. Change to: "They're illustrative examples written by us, not named deployments. Real examples, where we found them, are in the sections below."
+- **R17 (Claude's text).** Sector table, agentic/infrastructure: "Collect documents and chase missing evidence for an asset handover pack" should be "Collect documents and draft requests for missing evidence for an asset handover pack". This matches the article's own advice that the agent prepares and a person sends.
+- **R18 (Claude's text).** "so good governance can speed adoption up" should be "so, in our view, good governance can speed adoption up". The report argues for assurance, not governance.
+- **R19 (Claude's text).** "OpenAI and Anthropic publish prices in US dollars only" should be "OpenAI and Anthropic publish their prices in US dollars". OpenAI says pricing may vary by country and currency.
+- **R20 (Claude's text).** "Made Smarter advises running shop-floor pilots in parallel..." should be "Made Smarter suggests testing shop-floor pilots alongside existing processes and comparing the results with current methods". The toolkit says validation "may involve" this (PDF p.14).
+- **R21 (Claude's text).** The MTC core recommends "a small AI governance team", and the Q&A then answers "Do we need a dedicated AI team? Not usually at first." Readers may see a contradiction. Join them up: "Not usually at first. The MTC's small governance team can be a named owner and two or three colleagues from IT, operations and quality, reviewing new uses in meetings you already hold."
+- **R22 (Nikita's rule, Claude's wording; advisory, not a factual error).** "only let AI make decisions on its own where you have complete trust in its outputs" (text and trust figure). No AI system is error-free, so read literally the rule never allows stage 4. If that's the intent, fine. If not, consider NPL's risk-based framing: "where testing on your own data shows its error rate is acceptable for the harm an error could cause".
+- **R23 (Nikita's text, typos and grammar).** "Real use is of Agentic AI is still rare" should be "Real use of agentic AI is still rare". "advise starting with agents in small, with well-understood, low-risk tasks" should be "advise starting agents on small, well-understood, low-risk tasks". "Failures however, are better documented" should be "Failures, however, are better documented". Trailing spaces after the Gartner callout sentence, the NCSC advice paragraph and the Acas paragraph.
+
+AI-sounding passages in the new text (all Claude's unless marked):
+
+- **R24. Staged contrast and forced triads (governance opener).** "'AI governance' can sound like a new department, a thick policy handbook and a slower business. For most small and mid-sized firms it doesn't have to be any of those. In our view it comes down to three things: ..." That's two triads and a set-up/knock-down in three sentences. Suggested: "For most small and mid-sized firms, AI governance means knowing what AI you use, who is responsible for each use, and how a new use gets checked before it starts."
+- **R25. Q&A with clipped answers.** "Leaders tend to raise the same questions, so here are our answers." followed by "Not usually at first." / "With a list." / "Not if the checks match the risk." / "They will." Drop the announcing sentence ("Common questions:" or none), and fold the clipped answers into full sentences, e.g. "Rules will change, and a register of what you use with an owner for each use lets you see quickly what a new rule affects."
+- **R26. One-line closers and slogans.** "That last part is what makes agents different, and what makes them risky." (cut: the NCSC sentence above already says it); "so a little structure goes a long way" (cut); "Our advice is simple:" (write "Our advice:"); "Trust has to be built before AI is allowed to decide anything, and it's built in steps." (merge into "In our view, these steps build trust before AI is allowed to decide anything:"); "In our view, generative AI is worth it where..." is now a one-sentence paragraph after the bullets (round 1 A2): fold it into the last bullet or the next section's lead.
+- **R27. Bullet lead-ins acting as bold labels.** "Rare defects." / "The set-up matters as much as the model." / "A prediction needs an owner." / "People still value people." / "It can be confidently wrong." Each practical-points bullet opens with a slogan-like fragment. Keep two or three where they carry information; make the rest start with the content ("Few failures to learn from: a well-run machine...").
+- **R28. Staged openers.** "Each kind of AI suits a different kind of problem." (table intro); "It doesn't have to be documents." (GenAI); "Both happen in practice, and finding the right balance is not straightforward." (trust). Cut the first two or merge them into the next sentence; the third can go, since the Siemens sentence that follows shows it.
+
+Run humanizer over the changed passages after these edits, as the content rules require.
+
+## Revise-mode fixes (5 December 2026)
+
+Fixed by Claude in its own text:
+
+- R1: "Where these steps have been taken, they've worked" became "Showing people why has been tested directly", the one step the Siemens experiment tested.
+- R4: the informal-practice point now says it comes from DSIT's interviews with 50 businesses.
+- R7: the agent-spectrum figure (desktop and phone) now says "Best where a process is already well understood" instead of citing government advice the text no longer gives.
+- R8: Anthropic link added to the agent loop. R9: vision text now says modern vision "mostly" uses deep learning (AI Playbook), and that newer models use transformers, as AnomalyDINO does. R10: "Most machine learning used in industry"; the Playbook contrast with programmed rules removed. R11: only the paid Microsoft 365 Copilot searches files and email, with a Microsoft Learn link. R14: "nine managers and operators". R17: "draft requests for" missing evidence. R18: "in our view" on governance speeding adoption. R19: "only" dropped. R20: Made Smarter "suggests testing" pilots alongside existing processes. R21: the Q&A now links the dedicated-team answer to the MTC's small governance team.
+- R25 to R28: humanizer pass on the changed text: staged openers, one-line closers and slogan lead-ins removed; the Q&A answers written as full sentences.
+- R23 and typos: spelling, grammar and trailing spaces fixed directly in Nikita's text ("its use", "kind of AI", "Real use of agentic AI", "starting agents on small, well-understood, low-risk tasks", "Failures, however,", a missing space before a link).
+- R12 (optional tabular-data paper) not taken: the section is meant to teach, not cite.
+
+Checks after the fixes: unit tests 208/208, build clean, spelling 0 issues, links 137 ok and 0 broken (10 to check by hand: 403 blocks as before, plus a temporary 502 from the AMRC site).
+
+Proposals on Nikita's wording (R2, R3, R5, R6, R13, R15, R16, R22, R24) are waiting for his decision.
+
+## Nikita's decisions on the revise-mode proposals (5 December 2026)
+
+1. R5(a) "unprecedented revolution": kept as Nikita wrote it.
+2. R5(b) "in our experience" label: not restored. Nikita's view: $20 a month is reasonably called a small subscription fee.
+3. R6: changed to 'For many people, the word "AI" now means the chatbot. However, AI covers...'.
+4. R15: accepted ("where does it say?" and "draft me a first version of this work instruction").
+5. R16: accepted (real examples are in the sections below).
+6. R13: "no control group" not restored; Nikita thinks the article already says it often enough.
+7. R2: source added: 9% of UK businesses using AI said it had raised their operating costs (DSIT report p.48, Figure 20).
+8. R3: changed to "is a good starting point for different organisations" (Nikita's wording, with British spelling).
+9. R22: kept "complete trust" and added that no AI is truly error-free yet, so in practice it means a measured error rate judged acceptable for the use, with Claude's illustrative pair (draft email against safety-critical defect).
+10. R24: accepted (lighter governance opener).
+
+Checks after the changes: unit tests 208/208, build clean, spelling 0 issues.
+
+## Nikita's edit, round 4 (5 December 2026)
+
+Minor wording changes to the opening, the table intro, the trust section and the pointer to the trust figure. No new claims. Spelling and grammar fixed directly ("challenge", "discussed", "if trust is too low", "costs a great deal more", "are there", "allow").

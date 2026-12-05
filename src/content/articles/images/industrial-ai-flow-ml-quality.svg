@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-labelledby="t d" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+  <title id="t">How machine learning predicts quality from process settings</title>
+  <desc id="d">Three boxes from left to right. The data it works on: a table of process settings for each batch, such as temperature, line speed and material moisture, with the inspection result for each batch, good or scrapped. What happens: in training, the model learns how combinations of settings relate to good and scrapped batches; in use, before each batch it predicts the risk from the planned settings. Typical models are decision trees, random forests and gradient boosting. A typical output: batch 413 has a high scrap risk, mainly because material moisture is above its usual range, with a suggestion to dry the material before running.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1b1f23"/>
+    </marker>
+  </defs>
+  <rect width="900" height="470" fill="#ecece7"/>
+
+  <text x="30" y="40" font-size="13" font-weight="600" fill="#62675f">THE DATA IT WORKS ON</text>
+  <text x="330" y="40" font-size="13" font-weight="600" fill="#62675f">WHAT HAPPENS</text>
+  <text x="630" y="40" font-size="13" font-weight="600" fill="#62675f">A TYPICAL OUTPUT</text>
+
+  <!-- Inputs -->
+  <rect x="30" y="56" width="250" height="384" fill="#ffffff" stroke="#d5d5ce"/>
+  <text x="48" y="88" font-size="17" font-weight="600" fill="#1b1f23">Settings for each batch</text>
+  <text font-size="14" fill="#3c413b"><tspan x="48" y="114">From the control system</tspan><tspan x="48" y="134">and batch records</tspan></text>
+  <g font-size="12">
+    <rect x="48" y="152" width="214" height="26" fill="#1b1f23"/>
+    <text x="56" y="169" fill="#ecece7">Batch</text><text x="104" y="169" fill="#ecece7">Temp</text><text x="146" y="169" fill="#ecece7">Speed</text><text x="194" y="169" fill="#ecece7">Moisture</text>
+    <rect x="48" y="178" width="214" height="26" fill="#ffffff" stroke="#d5d5ce"/>
+    <text x="56" y="195" fill="#3c413b">410</text><text x="104" y="195" fill="#3c413b">212</text><text x="146" y="195" fill="#3c413b">40</text><text x="194" y="195" fill="#3c413b">Normal</text>
+    <rect x="48" y="204" width="214" height="26" fill="#ffffff" stroke="#d5d5ce"/>
+    <text x="56" y="221" fill="#3c413b">411</text><text x="104" y="221" fill="#3c413b">218</text><text x="146" y="221" fill="#3c413b">44</text><text x="194" y="221" fill="#3c413b">High</text>
+    <rect x="48" y="230" width="214" height="26" fill="#ffffff" stroke="#d5d5ce"/>
+    <text x="56" y="247" fill="#3c413b">412</text><text x="104" y="247" fill="#3c413b">214</text><text x="146" y="247" fill="#3c413b">41</text><text x="194" y="247" fill="#3c413b">Normal</text>
+  </g>
+  <line x1="48" y1="290" x2="262" y2="290" stroke="#d5d5ce"/>
+  <text x="48" y="320" font-size="17" font-weight="600" fill="#1b1f23">Inspection results</text>
+  <text font-size="14" fill="#3c413b"><tspan x="48" y="346">Which batches passed and</tspan><tspan x="48" y="366">which were scrapped</tspan></text>
+
+  <line x1="286" y1="248" x2="310" y2="248" stroke="#1b1f23" stroke-width="6"/><path d="M308,235 L308,261 L324,248 z" fill="#1b1f23"/>
+
+  <!-- Process -->
+  <rect x="330" y="56" width="250" height="384" fill="#1b1f23"/>
+  <text x="348" y="88" font-size="17" font-weight="600" fill="#ecece7">Training</text>
+  <text font-size="14" fill="#ecece7"><tspan x="348" y="114">The model learns how</tspan><tspan x="348" y="134">combinations of settings</tspan><tspan x="348" y="154">relate to good and</tspan><tspan x="348" y="174">scrapped batches</tspan></text>
+  <line x1="348" y1="198" x2="562" y2="198" stroke="#3c413b"/>
+  <text x="348" y="230" font-size="17" font-weight="600" fill="#ecece7">In use</text>
+  <text font-size="14" fill="#ecece7"><tspan x="348" y="256">Before each batch, it</tspan><tspan x="348" y="276">predicts the risk from the</tspan><tspan x="348" y="296">planned settings</tspan></text>
+  <line x1="348" y1="320" x2="562" y2="320" stroke="#3c413b"/>
+  <text x="348" y="346" font-size="12" font-weight="600" fill="#b4b8ae">TYPICAL MODELS</text>
+  <text font-size="14" fill="#ecece7"><tspan x="348" y="370">Decision trees, random</tspan><tspan x="348" y="390">forests, gradient boosting</tspan></text>
+
+  <line x1="586" y1="248" x2="610" y2="248" stroke="#1b1f23" stroke-width="6"/><path d="M608,235 L608,261 L624,248 z" fill="#1b1f23"/>
+
+  <!-- Output -->
+  <rect x="630" y="56" width="250" height="384" fill="#ffffff" stroke="#d5d5ce"/>
+  <text x="648" y="88" font-size="17" font-weight="600" fill="#1b1f23">Scrap risk, next batch</text>
+  <rect x="648" y="108" width="214" height="44" fill="#f2b705"/>
+  <text x="660" y="136" font-size="15" font-weight="600" fill="#1b1f23">Batch 413</text><text x="850" y="136" font-size="15" font-weight="600" fill="#1b1f23" text-anchor="end">High</text>
+  <text font-size="14" fill="#3c413b"><tspan x="648" y="190">Main reason: material</tspan><tspan x="648" y="210">moisture above its usual</tspan><tspan x="648" y="230">range</tspan></text>
+  <text font-size="14" font-weight="600" fill="#1b1f23"><tspan x="648" y="276">Suggested action: dry the</tspan><tspan x="648" y="296">material before running</tspan></text>
+</svg>

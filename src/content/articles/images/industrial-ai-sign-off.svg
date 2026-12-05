@@ -30,9 +30,9 @@
     <text x="950" y="66" font-size="19" font-weight="600" fill="#ecece7">Approver</text>
     <text fill="#ecece7"><tspan x="950" y="100">A named manager who</tspan><tspan x="950" y="122">signs it off and owns</tspan><tspan x="950" y="144">the decision to use it</tspan></text>
   </g>
-  <line x1="282" y1="115" x2="326" y2="115" stroke="#1b1f23" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="582" y1="115" x2="626" y2="115" stroke="#1b1f23" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="882" y1="115" x2="926" y2="115" stroke="#1b1f23" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="284" y1="115" x2="312" y2="115" stroke="#1b1f23" stroke-width="6"/><path d="M310,102 L310,128 L326,115 z" fill="#1b1f23"/>
+  <line x1="584" y1="115" x2="612" y2="115" stroke="#1b1f23" stroke-width="6"/><path d="M610,102 L610,128 L626,115 z" fill="#1b1f23"/>
+  <line x1="884" y1="115" x2="912" y2="115" stroke="#1b1f23" stroke-width="6"/><path d="M910,102 L910,128 L926,115 z" fill="#1b1f23"/>
 
   <!-- Depth of checking -->
   <text x="30" y="262" font-size="17" font-weight="600" fill="#1b1f23">How deep the checks go depends on what an error would cost</text>
@@ -44,7 +44,7 @@
   <rect x="30" y="380" width="520" height="100" fill="#ffffff" stroke="#d5d5ce"/>
   <text x="50" y="418" font-size="17" font-weight="600" fill="#1b1f23">Before go-live: a review gate</text>
   <text x="50" y="448" font-size="15" fill="#3c413b">Use case, data, risks and test results reviewed</text>
-  <line x1="552" y1="430" x2="646" y2="430" stroke="#1b1f23" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="554" y1="430" x2="632" y2="430" stroke="#1b1f23" stroke-width="6"/><path d="M630,417 L630,443 L646,430 z" fill="#1b1f23"/>
   <rect x="650" y="380" width="520" height="100" fill="#f2b705"/>
   <text x="670" y="418" font-size="17" font-weight="600" fill="#1b1f23">After go-live: keep watching</text>
   <text x="670" y="448" font-size="15" fill="#1b1f23">Monitor results, review at intervals, retire when done</text>

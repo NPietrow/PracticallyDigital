@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-labelledby="t d" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+  <title id="t">How generative AI drafts a shift handover</title>
+  <desc id="d">Three boxes from left to right. The data it works on: the shift's records, including the downtime log, alarms, operator notes and quality checks, and a template for the handover. What happens: the model reads the records and picks out what changed, what is still open and what needs attention, then writes a short summary in the set format. Typical models are large language models such as GPT, Claude, Gemini or Llama. A typical output: a draft handover for line 2 on nights, noting a 40-minute stop for a conveyor jam that was cleared, an open filler temperature alarm with maintenance booked, and low label stock to watch; the supervisor checks and signs it off.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1b1f23"/>
+    </marker>
+  </defs>
+  <rect width="900" height="470" fill="#ecece7"/>
+
+  <text x="30" y="40" font-size="13" font-weight="600" fill="#62675f">THE DATA IT WORKS ON</text>
+  <text x="330" y="40" font-size="13" font-weight="600" fill="#62675f">WHAT HAPPENS</text>
+  <text x="630" y="40" font-size="13" font-weight="600" fill="#62675f">A TYPICAL OUTPUT</text>
+
+  <!-- Inputs -->
+  <rect x="30" y="56" width="250" height="384" fill="#ffffff" stroke="#d5d5ce"/>
+  <text x="48" y="88" font-size="17" font-weight="600" fill="#1b1f23">The shift's records</text>
+  <g font-size="14" fill="#3c413b">
+    <rect x="48" y="104" width="214" height="30" fill="#ecece7"/><text x="58" y="124">Downtime log</text>
+    <rect x="48" y="140" width="214" height="30" fill="#ecece7"/><text x="58" y="160">Alarms</text>
+    <rect x="48" y="176" width="214" height="30" fill="#ecece7"/><text x="58" y="196">Operator notes</text>
+    <rect x="48" y="212" width="214" height="30" fill="#ecece7"/><text x="58" y="232">Quality checks</text>
+  </g>
+  <line x1="48" y1="290" x2="262" y2="290" stroke="#d5d5ce"/>
+  <text x="48" y="320" font-size="17" font-weight="600" fill="#1b1f23">A template</text>
+  <text font-size="14" fill="#3c413b"><tspan x="48" y="346">The headings your</tspan><tspan x="48" y="366">handover always uses</tspan></text>
+
+  <line x1="286" y1="248" x2="310" y2="248" stroke="#1b1f23" stroke-width="6"/><path d="M308,235 L308,261 L324,248 z" fill="#1b1f23"/>
+
+  <!-- Process -->
+  <rect x="330" y="56" width="250" height="384" fill="#1b1f23"/>
+  <text x="348" y="88" font-size="17" font-weight="600" fill="#ecece7">Read</text>
+  <text font-size="14" fill="#ecece7"><tspan x="348" y="114">Picks out what changed,</tspan><tspan x="348" y="134">what's still open and what</tspan><tspan x="348" y="154">needs attention next shift</tspan></text>
+  <line x1="348" y1="198" x2="562" y2="198" stroke="#3c413b"/>
+  <text x="348" y="230" font-size="17" font-weight="600" fill="#ecece7">Write</text>
+  <text font-size="14" fill="#ecece7"><tspan x="348" y="256">Drafts a short summary</tspan><tspan x="348" y="276">under the template's</tspan><tspan x="348" y="296">headings</tspan></text>
+  <line x1="348" y1="320" x2="562" y2="320" stroke="#3c413b"/>
+  <text x="348" y="346" font-size="12" font-weight="600" fill="#b4b8ae">TYPICAL MODELS</text>
+  <text font-size="14" fill="#ecece7"><tspan x="348" y="370">Large language models such</tspan><tspan x="348" y="390">as GPT, Claude, Gemini</tspan><tspan x="348" y="410">or Llama</tspan></text>
+
+  <line x1="586" y1="248" x2="610" y2="248" stroke="#1b1f23" stroke-width="6"/><path d="M608,235 L608,261 L624,248 z" fill="#1b1f23"/>
+
+  <!-- Output -->
+  <rect x="630" y="56" width="250" height="384" fill="#ffffff" stroke="#d5d5ce"/>
+  <text x="648" y="88" font-size="17" font-weight="600" fill="#1b1f23">A draft handover</text>
+  <rect x="648" y="104" width="214" height="196" fill="#ecece7"/>
+  <text x="660" y="128" font-size="13" font-weight="600" fill="#1b1f23">Line 2, nights</text>
+  <text font-size="13" fill="#3c413b">
+    <tspan x="660" y="154">Stopped 40 min: conveyor</tspan><tspan x="660" y="172">jam, cleared</tspan>
+    <tspan x="660" y="200">Open: filler temperature</tspan><tspan x="660" y="218">alarm, maintenance booked</tspan>
+    <tspan x="660" y="246">Watch: label stock low</tspan>
+  </text>
+  <text font-size="14" font-weight="600" fill="#1b1f23"><tspan x="648" y="336">The supervisor checks and</tspan><tspan x="648" y="356">signs it off</tspan></text>
+</svg>

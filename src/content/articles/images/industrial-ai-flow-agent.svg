@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-labelledby="t d" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+  <title id="t">How an AI agent prepares a quote reply</title>
+  <desc id="d">Three boxes from left to right. What it works with: a goal, to prepare a reply to a request for quotation; tools it may use, namely the drawings store, past quotes, ERP capacity and email drafts; and limits: it can read and draft but cannot send. What happens: a loop of plan, act and check. It works out what it needs, uses a tool such as opening the drawing, finding similar past quotes or checking capacity, then checks whether anything is missing and goes round again. Typical models are a large language model such as GPT, Claude or Gemini, connected to tools within set permissions. A typical output: a draft reply waiting for approval, with a price based on a similar past quote, a lead time from current capacity and a question for the customer about surface finish; a sales engineer checks, edits and sends it.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1b1f23"/>
+    </marker>
+    <marker id="arrowlight" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f2b705"/>
+    </marker>
+  </defs>
+  <rect width="900" height="470" fill="#ecece7"/>
+
+  <text x="30" y="40" font-size="13" font-weight="600" fill="#62675f">WHAT IT WORKS WITH</text>
+  <text x="330" y="40" font-size="13" font-weight="600" fill="#62675f">WHAT HAPPENS</text>
+  <text x="630" y="40" font-size="13" font-weight="600" fill="#62675f">A TYPICAL OUTPUT</text>
+
+  <!-- Inputs -->
+  <rect x="30" y="56" width="250" height="384" fill="#ffffff" stroke="#d5d5ce"/>
+  <text x="48" y="88" font-size="17" font-weight="600" fill="#1b1f23">A goal</text>
+  <text font-size="14" fill="#3c413b"><tspan x="48" y="112">"Prepare a reply to this</tspan><tspan x="48" y="132">request for quotation"</tspan></text>
+  <line x1="48" y1="152" x2="262" y2="152" stroke="#d5d5ce"/>
+  <text x="48" y="180" font-size="17" font-weight="600" fill="#1b1f23">Tools it may use</text>
+  <g font-size="13" fill="#3c413b">
+    <rect x="48" y="194" width="103" height="28" fill="#ecece7"/><text x="56" y="213">Drawings</text>
+    <rect x="159" y="194" width="103" height="28" fill="#ecece7"/><text x="167" y="213">Past quotes</text>
+    <rect x="48" y="228" width="103" height="28" fill="#ecece7"/><text x="56" y="247">ERP capacity</text>
+    <rect x="159" y="228" width="103" height="28" fill="#ecece7"/><text x="167" y="247">Email drafts</text>
+  </g>
+  <line x1="48" y1="290" x2="262" y2="290" stroke="#d5d5ce"/>
+  <text x="48" y="320" font-size="17" font-weight="600" fill="#1b1f23">Limits</text>
+  <text font-size="14" fill="#3c413b"><tspan x="48" y="346">Can read and draft.</tspan><tspan x="48" y="366">Cannot send or change</tspan><tspan x="48" y="386">anything.</tspan></text>
+
+  <line x1="286" y1="248" x2="310" y2="248" stroke="#1b1f23" stroke-width="6"/><path d="M308,235 L308,261 L324,248 z" fill="#1b1f23"/>
+
+  <!-- Process: loop -->
+  <rect x="330" y="56" width="250" height="384" fill="#1b1f23"/>
+  <g font-size="14" fill="#ecece7">
+    <rect x="348" y="74" width="184" height="62" fill="none" stroke="#b4b8ae"/>
+    <text x="360" y="98" font-size="16" font-weight="600">Plan</text>
+    <text x="360" y="122">Work out what's needed</text>
+    <rect x="348" y="156" width="184" height="62" fill="none" stroke="#b4b8ae"/>
+    <text x="360" y="180" font-size="16" font-weight="600">Act</text>
+    <text x="360" y="204" font-size="13">Look up drawings, quotes</text>
+    <rect x="348" y="238" width="184" height="62" fill="none" stroke="#b4b8ae"/>
+    <text x="360" y="262" font-size="16" font-weight="600">Check</text>
+    <text x="360" y="286">Anything missing?</text>
+  </g>
+  <line x1="440" y1="136" x2="440" y2="152" stroke="#ecece7" stroke-width="2" marker-end="url(#arrowlight)"/>
+  <line x1="440" y1="218" x2="440" y2="234" stroke="#ecece7" stroke-width="2" marker-end="url(#arrowlight)"/>
+  <polyline points="532,269 556,269 556,105 536,105" fill="none" stroke="#f2b705" stroke-width="2" marker-end="url(#arrowlight)"/>
+  <text x="348" y="324" font-size="12" fill="#b4b8ae">Round again until done or stuck</text>
+  <line x1="348" y1="336" x2="562" y2="336" stroke="#3c413b"/>
+  <text x="348" y="360" font-size="12" font-weight="600" fill="#b4b8ae">TYPICAL MODELS</text>
+  <text font-size="14" fill="#ecece7"><tspan x="348" y="382">An LLM such as GPT, Claude</tspan><tspan x="348" y="402">or Gemini, connected to</tspan><tspan x="348" y="422">tools with set permissions</tspan></text>
+
+  <line x1="586" y1="248" x2="610" y2="248" stroke="#1b1f23" stroke-width="6"/><path d="M608,235 L608,261 L624,248 z" fill="#1b1f23"/>
+
+  <!-- Output -->
+  <rect x="630" y="56" width="250" height="384" fill="#ffffff" stroke="#d5d5ce"/>
+  <text x="648" y="88" font-size="17" font-weight="600" fill="#1b1f23">A draft, awaiting approval</text>
+  <rect x="648" y="104" width="214" height="176" fill="#ecece7"/>
+  <text font-size="13" fill="#3c413b">
+    <tspan x="660" y="128">Price based on a similar</tspan><tspan x="660" y="146">past quote</tspan>
+    <tspan x="660" y="174">Lead time from current</tspan><tspan x="660" y="192">capacity</tspan>
+    <tspan x="660" y="220">Question for the customer:</tspan><tspan x="660" y="238">which surface finish?</tspan>
+  </text>
+  <rect x="648" y="292" width="214" height="34" fill="#f2b705"/>
+  <text x="660" y="314" font-size="14" font-weight="600" fill="#1b1f23">Waiting for approval</text>
+  <text font-size="14" font-weight="600" fill="#1b1f23"><tspan x="648" y="362">A sales engineer checks,</tspan><tspan x="648" y="382">edits and sends it</tspan></text>
+</svg>

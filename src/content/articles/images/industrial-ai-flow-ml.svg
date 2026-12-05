@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-labelledby="t d" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+  <title id="t">How machine learning predicts a failure</title>
+  <desc id="d">Three boxes from left to right. The data it works on: vibration, temperature and motor current from each pump, recorded every few seconds, with maintenance records of which pump failed and when. What happens: in training, the model finds the patterns in the readings that came before past failures; in use, it compares each day's readings with those patterns. Typical models are random forests and gradient boosting, or anomaly detection when failures are rare. A typical output: a risk score per pump, with pump 3 high, likely to fail in the next two weeks, and a suggested bearing check at Friday's planned stop.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1b1f23"/>
+    </marker>
+  </defs>
+  <rect width="900" height="470" fill="#ecece7"/>
+
+  <text x="30" y="40" font-size="13" font-weight="600" fill="#62675f">THE DATA IT WORKS ON</text>
+  <text x="330" y="40" font-size="13" font-weight="600" fill="#62675f">WHAT HAPPENS</text>
+  <text x="630" y="40" font-size="13" font-weight="600" fill="#62675f">A TYPICAL OUTPUT</text>
+
+  <!-- Inputs -->
+  <rect x="30" y="56" width="250" height="384" fill="#ffffff" stroke="#d5d5ce"/>
+  <text x="48" y="88" font-size="17" font-weight="600" fill="#1b1f23">Readings over time</text>
+  <text font-size="14" fill="#3c413b"><tspan x="48" y="114">Vibration, temperature and</tspan><tspan x="48" y="134">motor current from each</tspan><tspan x="48" y="154">pump, every few seconds</tspan></text>
+  <polyline points="48,212 78,206 108,210 138,202 168,204 198,192 228,176 258,154" fill="none" stroke="#1b1f23" stroke-width="2"/>
+  <polyline points="48,242 78,244 108,238 138,242 168,240 198,236 228,232 258,226" fill="none" stroke="#62675f" stroke-width="2"/>
+  <text x="48" y="268" font-size="12" fill="#62675f">Vibration rising before a failure</text>
+  <line x1="48" y1="298" x2="262" y2="298" stroke="#d5d5ce"/>
+  <text x="48" y="328" font-size="17" font-weight="600" fill="#1b1f23">Past failures</text>
+  <text font-size="14" fill="#3c413b"><tspan x="48" y="354">From maintenance records:</tspan><tspan x="48" y="374">which pump failed, and when</tspan></text>
+
+  <line x1="286" y1="248" x2="310" y2="248" stroke="#1b1f23" stroke-width="6"/><path d="M308,235 L308,261 L324,248 z" fill="#1b1f23"/>
+
+  <!-- Process -->
+  <rect x="330" y="56" width="250" height="384" fill="#1b1f23"/>
+  <text x="348" y="88" font-size="17" font-weight="600" fill="#ecece7">Training</text>
+  <text font-size="14" fill="#ecece7"><tspan x="348" y="114">The model looks through</tspan><tspan x="348" y="134">the history and finds the</tspan><tspan x="348" y="154">patterns in the readings that</tspan><tspan x="348" y="174">came before past failures</tspan></text>
+  <line x1="348" y1="198" x2="562" y2="198" stroke="#3c413b"/>
+  <text x="348" y="230" font-size="17" font-weight="600" fill="#ecece7">In use</text>
+  <text font-size="14" fill="#ecece7"><tspan x="348" y="256">Each day it compares the</tspan><tspan x="348" y="276">latest readings with those</tspan><tspan x="348" y="296">patterns, pump by pump</tspan></text>
+  <line x1="348" y1="320" x2="562" y2="320" stroke="#3c413b"/>
+  <text x="348" y="346" font-size="12" font-weight="600" fill="#b4b8ae">TYPICAL MODELS</text>
+  <text font-size="14" fill="#ecece7"><tspan x="348" y="370">Random forests, gradient</tspan><tspan x="348" y="390">boosting, or anomaly</tspan><tspan x="348" y="410">detection if failures are rare</tspan></text>
+
+  <line x1="586" y1="248" x2="610" y2="248" stroke="#1b1f23" stroke-width="6"/><path d="M608,235 L608,261 L624,248 z" fill="#1b1f23"/>
+
+  <!-- Output -->
+  <rect x="630" y="56" width="250" height="384" fill="#ffffff" stroke="#d5d5ce"/>
+  <text x="648" y="88" font-size="17" font-weight="600" fill="#1b1f23">Risk score per pump</text>
+  <g font-size="14">
+    <rect x="648" y="108" width="214" height="34" fill="#ecece7"/>
+    <text x="660" y="130" fill="#1b1f23">Pump 1</text><text x="850" y="130" fill="#3c413b" text-anchor="end">Low</text>
+    <rect x="648" y="148" width="214" height="34" fill="#ecece7"/>
+    <text x="660" y="170" fill="#1b1f23">Pump 2</text><text x="850" y="170" fill="#3c413b" text-anchor="end">Low</text>
+    <rect x="648" y="188" width="214" height="34" fill="#f2b705"/>
+    <text x="660" y="210" font-weight="600" fill="#1b1f23">Pump 3</text><text x="850" y="210" font-weight="600" fill="#1b1f23" text-anchor="end">High</text>
+  </g>
+  <text font-size="14" fill="#3c413b"><tspan x="648" y="262">Pump 3 is likely to fail in</tspan><tspan x="648" y="282">the next two weeks.</tspan></text>
+  <text font-size="14" font-weight="600" fill="#1b1f23"><tspan x="648" y="322">Suggested action: check the</tspan><tspan x="648" y="342">bearing at Friday's planned</tspan><tspan x="648" y="362">stop</tspan></text>
+</svg>

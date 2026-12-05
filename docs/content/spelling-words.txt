@@ -4,6 +4,7 @@ Aker
 AMRC
 AUROC
 Brynjolfsson
+CVAT
 DIKW
 DSIT
 ENEOS
@@ -23,6 +24,7 @@ NeurIPS
 Ofgem
 Senoner
 siloed
+spalling
 UKRI
 Visio
 Yokogawa
