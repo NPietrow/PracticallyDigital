@@ -14,6 +14,8 @@ import PullQuote from '../../../src/components/PullQuote.astro';
 import Callout from '../../../src/components/Callout.astro';
 import BarChart from '../../../src/components/BarChart.astro';
 import diagram from './images/beta-diagram.png';
+import flow from './images/beta-flow.svg';
+import flowPhone from './images/beta-flow-phone.svg';
 
 export const fixtureLabel = 'MDX expression rendered';
 
@@ -37,6 +39,14 @@ Paragraph text for the beta fixture.
   src={diagram}
   alt="Fixture wide diagram stored beside the article"
   caption="Fixture wide figure from a local file."
+  size="wide"
+/>
+
+<Figure
+  src={flow}
+  phoneSrc={flowPhone}
+  alt="Fixture flow with a phone version"
+  caption="Fixture wide flow with a tall version for phones."
   size="wide"
 />
 

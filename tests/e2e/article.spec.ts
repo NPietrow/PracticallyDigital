@@ -185,12 +185,39 @@ test('Figure optimises an image stored beside the article', async ({ page }) => 
   // Smaller copies for phones, never upscaled beyond the 1200px original.
   await expect(img).toHaveAttribute('srcset', /640w.*960w.*1200w/);
   await expect(img).not.toHaveAttribute('srcset', /1600w/);
-  await expect(page.locator('[data-prose] figure[data-size="wide"] figcaption')).toHaveText(
+  await expect(page.locator('[data-prose] figure[data-size="wide"]', { has: img }).locator('figcaption')).toHaveText(
     'Fixture wide figure from a local file.',
   );
   // The browser actually loaded it.
   await img.scrollIntoViewIfNeeded();
   expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+});
+
+// Wide diagrams shrink to unreadable text on a phone, so a figure can carry a
+// tall version that phones load instead.
+test.describe('Figure with a phone version', () => {
+  const currentSrc = (img: import('@playwright/test').Locator) =>
+    img.evaluate((el: HTMLImageElement) => el.currentSrc);
+
+  test('phones load the tall version, sized so the page does not jump', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(BETA);
+    const img = page.getByAltText('Fixture flow with a phone version');
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => currentSrc(img)).toMatch(/beta-flow-phone[^/]*\.svg$/);
+    const source = page.locator('[data-prose] figure picture source');
+    await expect(source).toHaveAttribute('media', '(max-width: 40rem)');
+    await expect(source).toHaveAttribute('width', '390');
+    await expect(source).toHaveAttribute('height', '900');
+  });
+
+  test('wider screens load the normal version', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(BETA);
+    const img = page.getByAltText('Fixture flow with a phone version');
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => currentSrc(img)).toMatch(/beta-flow\.[^/]*svg$/);
+  });
 });
 
 test('draft article is not built', async ({ page }) => {
