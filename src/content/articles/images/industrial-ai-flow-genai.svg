@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-labelledby="t d" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+  <title id="t">How generative AI answers questions from your documents</title>
+  <desc id="d">Three boxes from left to right. The data it works on: a question in plain English, such as what torque the pump housing bolts need, and your own documents: manuals, procedures and past fault reports. What happens: first a search finds the passages most relevant to the question; then a language model writes an answer from those passages. Typical models are large language models such as GPT, Claude, Gemini or Llama, combined with document search, known as retrieval-augmented generation or RAG. A typical output: an answer that points to the torque value in the maintenance manual, with the source given as the pump manual, section 6.2, and a reminder to check the source before acting.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1b1f23"/>
+    </marker>
+  </defs>
+  <rect width="900" height="470" fill="#ecece7"/>
+
+  <text x="30" y="40" font-size="13" font-weight="600" fill="#62675f">THE DATA IT WORKS ON</text>
+  <text x="330" y="40" font-size="13" font-weight="600" fill="#62675f">WHAT HAPPENS</text>
+  <text x="630" y="40" font-size="13" font-weight="600" fill="#62675f">A TYPICAL OUTPUT</text>
+
+  <!-- Inputs -->
+  <rect x="30" y="56" width="250" height="384" fill="#ffffff" stroke="#d5d5ce"/>
+  <text x="48" y="88" font-size="17" font-weight="600" fill="#1b1f23">A question</text>
+  <rect x="48" y="104" width="214" height="62" rx="10" fill="#ecece7"/>
+  <text font-size="14" fill="#1b1f23"><tspan x="60" y="130">"What torque do the pump</tspan><tspan x="60" y="150">housing bolts need?"</tspan></text>
+  <line x1="48" y1="200" x2="262" y2="200" stroke="#d5d5ce"/>
+  <text x="48" y="230" font-size="17" font-weight="600" fill="#1b1f23">Your documents</text>
+  <g>
+    <rect x="48" y="248" width="44" height="56" fill="#ecece7" stroke="#b4b8ae"/><line x1="56" y1="262" x2="84" y2="262" stroke="#b4b8ae"/><line x1="56" y1="272" x2="84" y2="272" stroke="#b4b8ae"/><line x1="56" y1="282" x2="76" y2="282" stroke="#b4b8ae"/>
+    <rect x="104" y="248" width="44" height="56" fill="#ecece7" stroke="#b4b8ae"/><line x1="112" y1="262" x2="140" y2="262" stroke="#b4b8ae"/><line x1="112" y1="272" x2="140" y2="272" stroke="#b4b8ae"/><line x1="112" y1="282" x2="132" y2="282" stroke="#b4b8ae"/>
+    <rect x="160" y="248" width="44" height="56" fill="#ecece7" stroke="#b4b8ae"/><line x1="168" y1="262" x2="196" y2="262" stroke="#b4b8ae"/><line x1="168" y1="272" x2="196" y2="272" stroke="#b4b8ae"/><line x1="168" y1="282" x2="188" y2="282" stroke="#b4b8ae"/>
+  </g>
+  <text font-size="14" fill="#3c413b"><tspan x="48" y="332">Manuals, procedures and</tspan><tspan x="48" y="352">past fault reports</tspan></text>
+
+  <line x1="286" y1="248" x2="310" y2="248" stroke="#1b1f23" stroke-width="6"/><path d="M308,235 L308,261 L324,248 z" fill="#1b1f23"/>
+
+  <!-- Process -->
+  <rect x="330" y="56" width="250" height="384" fill="#1b1f23"/>
+  <text x="348" y="88" font-size="17" font-weight="600" fill="#ecece7">Search</text>
+  <text font-size="14" fill="#ecece7"><tspan x="348" y="114">Finds the passages in your</tspan><tspan x="348" y="134">documents most relevant</tspan><tspan x="348" y="154">to the question</tspan></text>
+  <line x1="348" y1="198" x2="562" y2="198" stroke="#3c413b"/>
+  <text x="348" y="230" font-size="17" font-weight="600" fill="#ecece7">Draft</text>
+  <text font-size="14" fill="#ecece7"><tspan x="348" y="256">A language model writes an</tspan><tspan x="348" y="276">answer from those passages</tspan><tspan x="348" y="296">and says where it found it</tspan></text>
+  <line x1="348" y1="320" x2="562" y2="320" stroke="#3c413b"/>
+  <text x="348" y="346" font-size="12" font-weight="600" fill="#b4b8ae">TYPICAL MODELS</text>
+  <text font-size="14" fill="#ecece7"><tspan x="348" y="370">GPT, Claude, Gemini or</tspan><tspan x="348" y="390">Llama, with document</tspan><tspan x="348" y="410">search (known as RAG)</tspan></text>
+
+  <line x1="586" y1="248" x2="610" y2="248" stroke="#1b1f23" stroke-width="6"/><path d="M608,235 L608,261 L624,248 z" fill="#1b1f23"/>
+
+  <!-- Output -->
+  <rect x="630" y="56" width="250" height="384" fill="#ffffff" stroke="#d5d5ce"/>
+  <text x="648" y="88" font-size="17" font-weight="600" fill="#1b1f23">An answer with its source</text>
+  <rect x="648" y="104" width="214" height="100" rx="10" fill="#ecece7"/>
+  <text font-size="14" fill="#1b1f23"><tspan x="660" y="130">Use the torque in table 4 of</tspan><tspan x="660" y="150">the maintenance manual,</tspan><tspan x="660" y="170">tightening in a cross</tspan><tspan x="660" y="190">pattern.</tspan></text>
+  <rect x="648" y="216" width="214" height="34" fill="#f2b705"/>
+  <text x="660" y="238" font-size="14" font-weight="600" fill="#1b1f23">Source: pump manual, 6.2</text>
+  <text font-size="14" font-weight="600" fill="#1b1f23"><tspan x="648" y="296">Check the source before</tspan><tspan x="648" y="316">acting on the answer</tspan></text>
+</svg>

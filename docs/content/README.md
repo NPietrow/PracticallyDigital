@@ -29,7 +29,7 @@ flowchart TD
 | 7 | Claude | Pushes the branch and opens the pull request. The preview link appears in a comment once it deploys. |
 | 8 | Nikita | Reads the sources, edits the draft and adds his own angle, directly or by asking Claude. |
 | 9 | Claude | Runs `/write-article <issue> revise`: checks again, fact-checks what changed, runs humanizer and shows Nikita every change it makes to his words. |
-| 10 and 11 | Nikita, then Claude | Nikita ticks the [review checklist](review-checklist.md) and says go; Claude merges, and the site deploys. |
+| 10 and 11 | Nikita, then Claude | Nikita ticks his part of the [review checklist](review-checklist.md) and says go; Claude sets the dates, merges, and the site deploys. |
 
 ## Where things live
 
@@ -54,7 +54,7 @@ The brief and fact-check report are public, like everything in the repository, s
 - British English.
 - No invented statistics, case studies or references. Every factual claim links to a source a reader can open, at the point it's made.
 - A figure with no source is labelled as an estimate.
-- Examples come from public sources, never client, MTC, employer or NDA work.
+- Examples come from public sources, never client, employer or NDA work.
 - Headings and the number of sections are free. The last two sections are always **Tools and resources** then **Further reading**.
 - Every guide covers what it costs, its limitations and when not to bother, whatever its headings.
 - Every technology guide links to the data foundations guide (`/insights/data-foundations/`), because every one of them fails on data you can't trust.
