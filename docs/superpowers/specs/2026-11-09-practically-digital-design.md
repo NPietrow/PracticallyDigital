@@ -134,7 +134,7 @@ Responsive homepage; Insights listing (filter by topic and problem); article pag
 
 - **PR approval:** Nikita opens all PRs under his own account, so GitHub's "required reviewer" rule can't apply (you can't approve your own PR). Branch protection on `main` therefore means: changes only via PR, required status checks (build, gitleaks, accessibility) must pass, no force-push, and **Nikita merges manually**. A separate bot account is unnecessary while the workflow is manual.
 - **DNS:** use Cloudflare's free DNS for `practicallydigital.co.uk` whichever registrar Nikita uses. It handles the apex CNAME-flattening that SWA needs and pairs with Cloudflare analytics. `.uk` redirects to `.co.uk` via a Cloudflare redirect rule. `noindex` comes off in the same PR that sets the production site URL.
-- **About page and contact:** built with placeholders for the bio, public email and LinkedIn URL. Nikita supplies these before launch. No employer-confidential material.
+- **About page and contact:** built with placeholders for the bio, public email and LinkedIn URL. Nikita supplies these before launch. No employer-confidential material. *(5 December 2026, Nikita: no public email until domain email exists. The About page offers LinkedIn only, and the email field is optional until then.)*
 
 ## Plugins and skills used
 
