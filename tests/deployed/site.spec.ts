@@ -104,8 +104,14 @@ test('every contents link points at a heading on the page', async ({ page, reque
         // Compare against the raw id: a heading with non-ASCII characters may
         // be written percent-encoded in the href.
         const id = decodeURIComponent(href.slice(1));
-        const found = await page.evaluate((target) => document.getElementById(target) !== null, id);
-        expect(found, `${path}: ${href} has no matching heading`).toBe(true);
+        // Exactly one element carries the id, and it's one of the article's
+        // section headings, so a slug that collides with a page id such as
+        // "main" can't pass.
+        const found = await page.evaluate((target) => {
+          const matches = document.querySelectorAll(`[id="${CSS.escape(target)}"]`);
+          return matches.length === 1 && matches[0]!.matches('[data-article] h2');
+        }, id);
+        expect(found, `${path}: ${href} doesn't point at exactly one article heading`).toBe(true);
       }
     });
   }

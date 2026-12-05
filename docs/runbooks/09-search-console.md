@@ -20,7 +20,7 @@ If any screen doesn't match what's written here, stop and tell Claude rather tha
    *What it does:* the value is a one-off token that ties this property to your Google account. Google checks for it in the domain's DNS. The manual route means Google never needs a login to your Cloudflare account.
    **Expect:** one long string starting `google-site-verification=`. Keep the dialog open.
 
-   *Why TXT and not CNAME:* Google's instructions say to check whether the domain already has a CNAME record and use CNAME verification only in that case ([Verify your site ownership](https://support.google.com/webmasters/answer/9008080), checked 5 December 2026). The apex does have a CNAME in Cloudflare, but Cloudflare flattens it, so DNS lookups return addresses and no CNAME, which puts this domain in the TXT case.
+   *Why TXT and not CNAME:* Google's instructions say to use CNAME verification only if the domain has a CNAME record whose target is a parent domain of it, and TXT otherwise ([Verify your site ownership](https://support.google.com/webmasters/answer/9008080), checked 5 December 2026). The apex's CNAME in Cloudflare points at `agreeable-coast-0dc03af0f.5.azurestaticapps.net`, which isn't a parent of `practicallydigital.co.uk`, so TXT is the method.
 
 3. **Add the record in Cloudflare.** In the Cloudflare dashboard, open the **practicallydigital.co.uk** zone (the `.co.uk` one, not `.uk`), then **DNS → Records → Add record**.
    - **Type:** `TXT`
@@ -72,7 +72,7 @@ Start this only when the launch PR is merged, its Deploy run is green, and Claud
    - **URL is not on Google.** Normal for a new site. Request indexing.
    - **Blocked by robots.txt** or **Excluded by 'noindex' tag.** That's what Google saw before launch. Select **Test live URL**. If the live test says the URL is available to Google, request indexing. If the live test itself still shows a block or `noindex`, stop and tell Claude: the launch deploy hasn't worked as expected. Google won't accept a request for a page the live test calls non-indexable (same page).
 
-   Requesting the same page again doesn't speed anything up, so once per page is enough.
+   Once per page is enough. Google says "requesting a recrawl multiple times for the same URL won't get it crawled any faster" ([Ask Google to recrawl your website](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl), last updated 10 December 2025, checked 5 December 2026).
 
 9. **Check back in a week.** Open the **Page indexing** report (under **Indexing** in the left menu) and **Sitemaps**.
    *What it does:* shows how many pages Google has indexed and why any weren't.

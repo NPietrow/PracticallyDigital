@@ -4,7 +4,7 @@
 
 **What this is.** Launch means one change: the production build stops telling search engines to stay away (`PUBLIC_ALLOW_INDEXING` on in `deploy.yml`). Once Google has crawled a page, taking it back out takes weeks, so everything a stranger might find should be right before that switch. This list goes through it in order. Claude runs the checks it can do from the terminal and records each result, with the date, in the plan's ledger. The rest need your eyes or your logins.
 
-Work top to bottom. If a step fails, it gets fixed in its own PR, and the list restarts from that step. Say "launch" when everything up to step 12 is ticked.
+Work top to bottom. If a step fails, it gets fixed in its own PR, and the list restarts from that step. Say "launch" when steps 1 to 11 are done. Step 12 is a note to read, with nothing to tick.
 
 If any screen doesn't match what's written here, stop and tell Claude rather than guessing.
 
@@ -35,7 +35,7 @@ If any screen doesn't match what's written here, stop and tell Claude rather tha
 5. **Lighthouse on both articles.** *Who:* Claude.
    Claude reads the `accessibility` job of the launch-prep PR (or whichever PR merged last) and its `preview-reports` artifact.
    *What it does:* Lighthouse scores pages for accessibility, best practice, performance and search-engine basics. Since launch-prep it scores both article pages as well as the six main pages.
-   **Expect:** the job green, with `/insights/data-foundations/` and `/insights/industrial-ai/` among the scored pages.
+   **Expect:** the job green, with `/insights/data-foundations/` and `/insights/industrial-ai/` among the scored pages. GitHub keeps `preview-reports` for 7 days (set in `ci.yml`). If it has gone, Claude re-runs the `accessibility` job on that PR to get a fresh one.
 
 6. **Browser check.** *Who:* Nikita, in your own browser, on <https://practicallydigital.co.uk>.
    - the home page
@@ -85,7 +85,9 @@ If any screen doesn't match what's written here, stop and tell Claude rather tha
     Claude prepares the launch commit (plan 3, Task 10). It changes `.github/workflows/deploy.yml`, so you push it from GitHub Desktop (**Push origin**); Claude's token can't push workflow files. Claude opens the PR. When its three checks are green, you say "merge" in chat.
     *What it does:* the production build stops adding `noindex` to every page, and `robots.txt` changes from `Disallow: /` to `Allow: /` with a `Sitemap:` line. PR previews stay `noindex`.
     **Expect:** a green Deploy run after the merge. Claude then checks `robots.txt`, the `noindex` tags and the sitemap on the live site.
-    **Rollback:** the **Revert** button on the merged PR ([deployment guide](../deployment.md)) puts `noindex` back. Pages Google has already indexed drop out over the following weeks, not at once.
+    **Rollback:** the **Revert** button on the merged PR ([deployment guide](../deployment.md)) opens a PR that undoes the launch. It goes through the same three checks and is merged like any other PR. It stops Google indexing anything new, but it won't reliably take out pages already indexed. The revert also sets `robots.txt` back to `Disallow: /`, and Google says that when `robots.txt` blocks a page, "the crawler will never see the noindex rule, and the page can still appear in search results" ([Block indexing with noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing), last updated 10 December 2025, checked 5 December 2026).
+    - *To hide a page quickly:* Search Console's **Removals** tool blocks a page of your own from Google's results, but "a successful request lasts only about six months" ([Removals tool](https://support.google.com/webmasters/answer/9689846), checked 5 December 2026).
+    - *To take pages out for good:* the site has to serve `noindex` while `robots.txt` still lets Google crawl, until the pages drop out. Today one switch controls both, so that needs a small code change, which Claude would make in its own PR.
 
 14. **Search Console, part 2.** *Who:* Nikita.
     Follow [runbook 09](09-search-console.md) part 2: submit the sitemap and request indexing for the home page and both articles.
