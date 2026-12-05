@@ -9,6 +9,7 @@ If any screen doesn't match what's written here, stop and tell Claude rather tha
 ## Steps
 
 1. **New ruleset.** In the repository, go to **Settings → Rules → Rulesets → New ruleset → New branch ruleset**.
+   *What it does:* starts a set of rules for branches. Nothing applies until you create it in step 4.
    **Expect:** a form for the ruleset's name, enforcement, bypass list, targets and rules.
    *Fallback:* if there's no **Rulesets** option, go to **Settings → Branches → Add classic branch protection rule** with branch name pattern `main`, and apply the same settings as below (require a pull request, require status checks with the branch up to date, no force pushes, no deletions, include administrators). Tell Claude you used the fallback.
 
@@ -29,13 +30,16 @@ If any screen doesn't match what's written here, stop and tell Claude rather tha
      - **Add checks**, and add `build`, `gitleaks` and `accessibility`, each from **GitHub Actions**
    - **Block force pushes**
 
+   *What it does:* each tick is one rule on `main`. Together they mean nothing reaches `main` except a pull request with all three checks green, and its history can't be rewritten or deleted.
+
    *What "up to date" means:* if `main` has moved on since a PR's branch was made, GitHub asks you to click **Update branch** on the PR. That re-runs the checks against the newest `main` before merging, so two PRs that each pass alone can't break `main` together.
    **Expect:** the three checks listed under required status checks.
 
 4. **Create.** Click **Create**.
+   *What it does:* switches the rules on straight away, for everyone, you included.
    **Expect:** `protect-main` listed under Rulesets as **Active**.
 
-5. **Prove it works.** Plan Task 9 Step 2 covers this: a commit pushed straight to `main` should be rejected with a message about the repository's rules, which you then undo.
+5. **Prove it works.** *What it does:* a rule you haven't seen block something might not be doing what you think. Plan Task 9 Step 2 covers this: a commit pushed straight to `main` should be rejected with a message about the repository's rules, which you then undo.
 
 ## Done when
 
