@@ -60,7 +60,7 @@ Copy `docs/content/article-template.md` to `src/content/articles/<slug>.mdx` and
 - Follow "Sources, figures and visuals" in `docs/content/README.md`. In short: link to a document's landing page, not the file.
 - Aim for about 3,000 words. The pilot draft ran to 4,500 and needed cutting.
 - Make the first draft visual, not only the final one: headline figures in a `StatRow`, one or two `PullQuote`s, caveats and legal duties in a `Callout`, a `BarChart` for one ranked series, and diagrams. Every figure in a component needs an `href` to its source (the linter checks). Propose any new kind of visual element to Nikita as a mockup before adding it.
-- Mark passages drafted from Nikita's notes, or resting on our own judgement, with `{/* NIKITA: … */}` comments for his close review.
+- Keep a note of passages drafted from Nikita's notes, or resting on our own judgement. They go in the PR description (step 9) as passages for Nikita's close review, not as comments in the file: the linter fails on `NIKITA:` comments, and CI runs `npm test` before the build, so a draft carrying them would get no preview.
 - No `draft: true` on the branch: the PR preview builds with drafts off, so a draft wouldn't appear on its own preview. Merging is publishing.
 
 ## 5. Humanizer
@@ -105,6 +105,7 @@ Fix or remove every flagged claim. Never re-source a claim to a page that doesn'
    - the preview note: the preview URL appears in a bot comment once the deploy finishes, at `/insights/<slug>/`;
    - the fact-check summary (verdict counts, and what was fixed or removed);
    - the `check` links Nikita should open by hand;
+   - the passages for Nikita's close review: each one's heading and opening words, and why it needs his eye (drafted from his notes, or resting on our own judgement);
    - the review checklist from `docs/content/review-checklist.md`. Tick the "Confirmed by Claude" items that are already true, each with its evidence (a check result, or the `fact-check.md` section that resolves the flags), and leave the rest unticked;
    - `Closes #<issue>`.
 
@@ -129,5 +130,5 @@ Run after Nikita's edits (`/write-article <issue-number> revise`), on the articl
 4. Run humanizer over the changed text, Nikita's included.
 5. Put every proposed change to Nikita's own words in one numbered list, before and after, with the reason: group A for accuracy (from the fact-check), group B for style (from humanizer). He accepts, rejects or rewords each by number. Apply only what he accepts, and record his decisions under the fact-check report, including any claim he keeps without a source and why.
 6. Set `reviewed` to today's date if the fact-check covered the whole article.
-7. Update the PR description (`gh pr edit <number> --body-file <file>`) so it matches the article as it now stands: the links to open by hand, the fact-check summary and the review notes. Edit the existing description rather than writing a new one, so the review checklist and `Closes #<issue>` stay in it, and re-tick the "Confirmed by Claude" items with fresh evidence.
+7. Update the PR description (`gh pr edit <number> --body-file <file>`) so it matches the article as it now stands: the links to open by hand, the fact-check summary and the passages for his review. Edit the existing description rather than writing a new one, so the review checklist and `Closes #<issue>` stay in it, and re-tick the "Confirmed by Claude" items with fresh evidence.
 8. Commit (`docs: revise <slug> after review`) and push.

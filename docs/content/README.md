@@ -78,7 +78,7 @@ Decided on the Data foundations pilot (November 2026).
 - New visual elements are mocked up and shown to Nikita before they go in.
 
 **Editing together**
-- `{/* NIKITA: … */}` comments in a draft mark passages for Nikita's close review; `{/* CLAUDE: … */}` comments are Nikita's requests to Claude. They don't show on the page, and the linter fails the build while any are left.
+- Passages for Nikita's close review are listed in the PR description, not marked in the draft. `{/* CLAUDE: … */}` comments are Nikita's requests to Claude; they don't show on the page, and the linter fails the build while any are left (it fails on `NIKITA:` comments too).
 - In Nikita's edits, Claude fixes spelling and grammar, and changes his wording only where it overstates a source, listing every change.
 
 ## Tools and resources

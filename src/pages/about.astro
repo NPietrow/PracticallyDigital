@@ -10,6 +10,14 @@ checkAuthorForLaunch(AUTHOR, allowIndexing());
 
 const firstName = AUTHOR.name.split(' ')[0];
 
+// Cloudflare's own pages on Web Analytics, re-read for the privacy note.
+const CLOUDFLARE = {
+  product: 'https://www.cloudflare.com/web-analytics/',
+  dimensions: 'https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/',
+  collection: 'https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/',
+};
+const CLOUDFLARE_CHECKED = '5 December 2026';
+
 const PRINCIPLES = [
   'Every factual claim links to its source. Estimates are labelled as estimates.',
   'No invented numbers, case studies or references.',
@@ -52,13 +60,28 @@ const PRINCIPLES = [
   <section aria-labelledby="ask-heading" data-ask>
     <h2 id="ask-heading">Ask a question</h2>
     <p>
-      Got a question a guide didn't answer, or a topic you'd like covered? Email or message on
-      LinkedIn. There's no form, so nothing you send is stored on this site.
+      Got a question a guide didn't answer, or a topic you'd like covered?
+      {AUTHOR.email ? 'Email or message on LinkedIn.' : `Message ${firstName} on LinkedIn.`} There's
+      no form, so nothing you send is stored on this site.
     </p>
     <ul class="ask">
-      <li><a class="page-link" href={`mailto:${AUTHOR.email}`}>Email {firstName}</a></li>
+      {AUTHOR.email && <li><a class="page-link" href={`mailto:${AUTHOR.email}`}>Email {firstName}</a></li>}
       <li><a class="page-link" href={AUTHOR.linkedin} rel="me">Message on LinkedIn</a></li>
     </ul>
+  </section>
+
+  <section aria-labelledby="privacy-heading" data-privacy>
+    <h2 id="privacy-heading">Privacy</h2>
+    <p>This site sets no cookies and has no forms or accounts.</p>
+    <p>
+      Cloudflare Web Analytics counts the visits. <a href={CLOUDFLARE.product}>Cloudflare says</a> it
+      uses no cookies or local storage for this and doesn't fingerprint visitors by IP address or
+      browser details. Its reports <a href={CLOUDFLARE.dimensions}>break visits down</a> by page,
+      referring site, country, device type, browser and operating system, and it
+      <a href={CLOUDFLARE.collection}>times how fast pages load</a>. Cloudflare's pages last checked
+      {CLOUDFLARE_CHECKED}.
+    </p>
+    <p>{AUTHOR.email ? 'Emails and LinkedIn messages go' : 'LinkedIn messages go'} straight to {firstName}.</p>
   </section>
 </PageLayout>
 

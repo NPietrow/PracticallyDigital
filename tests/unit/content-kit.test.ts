@@ -71,4 +71,11 @@ describe('workflow tooling', () => {
       expect(skill).toContain(needle);
     }
   });
+
+  it("lists passages for Nikita's review in the PR, not as NIKITA: comments the linter fails", () => {
+    for (const path of ['.claude/skills/write-article/SKILL.md', 'docs/content/README.md']) {
+      expect(read(path), path).not.toContain('{/* NIKITA:');
+    }
+    expect(read('.claude/skills/write-article/SKILL.md')).toMatch(/passages for Nikita's close review/i);
+  });
 });

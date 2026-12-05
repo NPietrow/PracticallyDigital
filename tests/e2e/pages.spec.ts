@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { expectNoA11yViolations } from './helpers/axe';
+import { AUTHOR } from '../../src/data/author';
 
 const PAGES = ['/', '/digital-lab/', '/about/', '/no-such-page/'];
 
@@ -69,10 +70,18 @@ test.describe('About', () => {
     await expect(page.locator('[data-editorial]')).toContainText(/Nikita/);
   });
 
-  test('"Ask a question" offers email and LinkedIn', async ({ page }) => {
+  test('"Ask a question" offers LinkedIn, and email only when one is set', async ({ page }) => {
     const ask = page.locator('[data-ask]');
-    await expect(ask.locator('a[href^="mailto:"]')).toHaveCount(1);
+    await expect(ask.locator('a[href^="mailto:"]')).toHaveCount(AUTHOR.email ? 1 : 0);
     await expect(ask.getByRole('link', { name: /LinkedIn/ })).toHaveCount(1);
+  });
+
+  test("has a privacy note: no cookies, linking to Cloudflare's own page", async ({ page }) => {
+    const privacy = page.locator('[data-privacy]');
+    await expect(privacy.getByRole('heading', { name: 'Privacy' })).toHaveCount(1);
+    await expect(privacy).toContainText(/no cookies/i);
+    const hrefs = await privacy.locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
+    expect(hrefs.some((h) => /^https:\/\/([a-z0-9-]+\.)*cloudflare\.com\//.test(h)), hrefs.join(', ')).toBe(true);
   });
 });
 
