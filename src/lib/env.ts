@@ -9,6 +9,16 @@ export function allowIndexing(): boolean {
   return import.meta.env.PUBLIC_ALLOW_INDEXING === 'true';
 }
 
+// Drafts are for local work only. A build that shows drafts and lets search
+// engines in would publish unfinished articles to the index, so it fails.
+export function checkSwitches(opts: { showDrafts: boolean; allowIndexing: boolean }): void {
+  if (opts.showDrafts && opts.allowIndexing) {
+    throw new Error(
+      'PUBLIC_SHOW_DRAFTS and PUBLIC_ALLOW_INDEXING are both on: a public build must never show drafts.',
+    );
+  }
+}
+
 // Cloudflare Web Analytics site token. It's public (it ends up in every page),
 // so it's a build variable rather than a secret. Unset or blank means no
 // beacon. Anything that isn't a plain token fails the build, so a typo can't
