@@ -1,6 +1,8 @@
 // The fixed topic and problem lists (approved in the design spec).
 // New entries can be added later; existing slugs must not be renamed,
-// because they are part of page URLs and article front-matter.
+// because they are part of page URLs and article front-matter. (Before
+// launch, 6 December 2026, digital strategy moved from the topics to the
+// problems: it's a decision readers face, not a technology.)
 
 export type Term = { slug: string; name: string; description: string };
 
@@ -10,7 +12,6 @@ export const TOPIC_SLUGS = [
   'digital-twins',
   'iot-and-connectivity',
   'cloud-and-infrastructure',
-  'digital-strategy',
 ] as const;
 
 export const PROBLEM_SLUGS = [
@@ -20,6 +21,7 @@ export const PROBLEM_SLUGS = [
   'quality-and-scrap',
   'energy-and-cost',
   'skills-and-adoption',
+  'no-digital-strategy',
 ] as const;
 
 export type TopicSlug = (typeof TOPIC_SLUGS)[number];
@@ -50,11 +52,6 @@ export const TOPICS: readonly (Term & { slug: TopicSlug })[] = [
     slug: 'cloud-and-infrastructure',
     name: 'Cloud and infrastructure',
     description: 'Where data and software run, from on-site servers to cloud platforms, and what each costs.',
-  },
-  {
-    slug: 'digital-strategy',
-    name: 'Digital strategy (Industry 4.0)',
-    description: 'Deciding what to digitise, in what order, and how to show it is paying off.',
   },
 ];
 
@@ -88,6 +85,11 @@ export const PROBLEMS: readonly (Term & { slug: ProblemSlug })[] = [
     slug: 'skills-and-adoption',
     name: 'Skills and adoption',
     description: 'New tools that people lack the time, skills or reason to use.',
+  },
+  {
+    slug: 'no-digital-strategy',
+    name: 'No clear digital strategy',
+    description: 'Not knowing what to digitise first, in what order, or how to show it is paying off.',
   },
 ];
 

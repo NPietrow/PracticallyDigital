@@ -57,7 +57,7 @@ describe('articleSchema', () => {
   });
 
   it('rejects a fourth topic with a clear message', () => {
-    const topics = ['data-foundations', 'digital-twins', 'ai-and-analytics', 'digital-strategy'];
+    const topics = ['data-foundations', 'digital-twins', 'ai-and-analytics', 'iot-and-connectivity'];
     expect(messagesFor({ topics })).toContain('at most 3 topics');
   });
 

@@ -50,8 +50,8 @@ test.describe('Insights listing', () => {
   }) => {
     const byProblem = page.getByRole('list', { name: 'By problem' }).getByRole('link');
     const byTech = page.getByRole('list', { name: 'By technology' }).getByRole('link');
-    await expect(byProblem).toHaveCount(6);
-    await expect(byTech).toHaveCount(6);
+    await expect(byProblem).toHaveCount(7);
+    await expect(byTech).toHaveCount(5);
     await expect(byProblem.first()).toHaveAttribute('href', '/problems/untrusted-data/');
     await expect(byTech.first()).toHaveAttribute('href', '/topics/data-foundations/');
   });
@@ -118,9 +118,9 @@ test.describe('Topics index', () => {
     await page.goto('/topics/');
   });
 
-  test('lists the six topics with their descriptions', async ({ page }) => {
+  test('lists the five topics with their descriptions', async ({ page }) => {
     const topics = page.locator('[data-term-list="topics"] [data-term]');
-    await expect(topics).toHaveCount(6);
+    await expect(topics).toHaveCount(5);
     const first = topics.first();
     await expect(first.getByRole('link')).toHaveText('Data foundations');
     await expect(first.getByRole('link')).toHaveAttribute('href', '/topics/data-foundations/');
@@ -129,9 +129,9 @@ test.describe('Topics index', () => {
     );
   });
 
-  test('lists the six problems too, linking to their pages', async ({ page }) => {
+  test('lists the seven problems too, linking to their pages', async ({ page }) => {
     const problems = page.locator('[data-term-list="problems"] [data-term]');
-    await expect(problems).toHaveCount(6);
+    await expect(problems).toHaveCount(7);
     await expect(problems.first().getByRole('link')).toHaveAttribute(
       'href',
       '/problems/untrusted-data/',

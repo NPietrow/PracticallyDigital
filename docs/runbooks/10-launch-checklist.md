@@ -52,10 +52,10 @@ If any screen doesn't match what's written here, stop and tell Claude rather tha
    *What it does:* RSS readers and some aggregators pick up new articles from this feed.
    **Expect:** both articles listed, each with its title, description and `https://practicallydigital.co.uk/insights/…/` link.
 
-8. **Social previews.** *Who:* Nikita.
-   Open LinkedIn's Post Inspector at <https://www.linkedin.com/post-inspector/> (you'll need to be signed in to LinkedIn) and inspect the home page and both article addresses.
-   *What it does:* shows the title, description and image LinkedIn will use when someone shares a link. LinkedIn builds the preview from the page's `og:` tags and wants an image at least 1200 × 627 pixels ([Make your website shareable on LinkedIn](https://www.linkedin.com/help/linkedin/answer/a521928), checked 5 December 2026). The site's image is 1200 × 630.
-   **Expect:** each page shows its own title and description and the site's preview image. If a preview looks wrong, tell Claude before sharing anything.
+8. **Social preview tags.** *Who:* Claude.
+   Claude reads the `og:` tags on the live home page and both articles, and checks the preview image loads.
+   *What it does:* LinkedIn builds a shared link's preview from these tags and wants an image at least 1200 × 627 pixels ([Make your website shareable on LinkedIn](https://www.linkedin.com/help/linkedin/answer/a521928), checked 5 December 2026). The site's image is 1200 × 630. LinkedIn's own check has to wait until after launch (step 15), because before launch `robots.txt` blocks it.
+   **Expect:** each page has its own `og:title`, `og:description` and `https://practicallydigital.co.uk/…` `og:url`, and `og-default.png` loads.
 
 ## Accounts and settings
 
@@ -93,8 +93,13 @@ If any screen doesn't match what's written here, stop and tell Claude rather tha
     Follow [runbook 09](09-search-console.md) part 2: submit the sitemap and request indexing for the home page and both articles.
     **Expect:** as in runbook 09.
 
+15. **Social previews in LinkedIn.** *Who:* Nikita, once step 13's Deploy run is green.
+    Open LinkedIn's Post Inspector at <https://www.linkedin.com/post-inspector/> (you'll need to be signed in to LinkedIn) and inspect `https://practicallydigital.co.uk/` and both article addresses.
+    *What it does:* shows the title, description and image LinkedIn will use when someone shares a link. Before launch it can't: on 6 December 2026 it answered that it "did not re-scrape" the site because the address "is blocked by rules set in robots.txt", which is what the pre-launch `Disallow: /` is for.
+    **Expect:** each page shows its own title and description and the site's preview image. If you still see the robots.txt message, check <https://practicallydigital.co.uk/robots.txt> shows `Allow: /` and try again later. If a preview looks wrong, tell Claude before sharing anything.
+
 ## Done when
 
 - Steps 1 to 11 are ticked, with Claude's results and dates in the plan's ledger.
 - The launch PR is merged and its Deploy run is green.
-- Runbook 09 part 2 is done.
+- Runbook 09 part 2 is done, and LinkedIn shows the previews (step 15).

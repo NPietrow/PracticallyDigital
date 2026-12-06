@@ -20,17 +20,22 @@ test.describe('homepage', () => {
     ]);
   });
 
-  test('hero states the data-first stance', async ({ page }) => {
-    await expect(page.locator('[data-home-section="hero"]')).toContainText(/data you can.t trust/i);
+  // Nikita, 6 December 2026: the hero is the label, headline and lede only.
+  // The data-first stance lives in the articles themselves.
+  test('hero has the headline and lede, and no stance line', async ({ page }) => {
+    const hero = page.locator('[data-home-section="hero"]');
+    await expect(hero.locator('h1')).toHaveCount(1);
+    await expect(hero.locator('p')).toHaveCount(2);
+    await expect(hero).not.toContainText(/data you can.t trust/i);
   });
 
-  for (const [section, base] of [
-    ['problems', '/problems/'],
-    ['topics', '/topics/'],
+  for (const [section, base, count] of [
+    ['problems', '/problems/', 7],
+    ['topics', '/topics/', 5],
   ] as const) {
-    test(`${section} section has six links that all load`, async ({ page }) => {
+    test(`${section} section has ${count} links that all load`, async ({ page }) => {
       const links = page.locator(`[data-home-section="${section}"] a`);
-      await expect(links).toHaveCount(6);
+      await expect(links).toHaveCount(count);
       const hrefs = await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
       for (const href of hrefs) {
         expect(href.startsWith(base), href).toBe(true);
@@ -70,6 +75,21 @@ test.describe('About', () => {
     await expect(page.locator('[data-editorial]')).toContainText(/Nikita/);
   });
 
+  test('points readers to the research and fact-checks behind each guide', async ({ page }) => {
+    const editorial = page.locator('[data-editorial]');
+    await expect(editorial.locator('li')).toHaveCount(4);
+    await expect(
+      editorial.locator('a[href^="https://github.com/NPietrow/PracticallyDigital/"]'),
+    ).toHaveCount(1);
+  });
+
+  test('keeps the spaces around links and values in its copy', async ({ page }) => {
+    const text = (await page.locator('main').textContent())!.replace(/\s+/g, ' ');
+    expect(text).toContain('and it times how fast pages load');
+    expect(text).toMatch(/last checked \d{1,2} [A-Z][a-z]+ \d{4}\./);
+    expect(text).toMatch(/covered\? (Email|Message)/);
+  });
+
   test('"Ask a question" offers LinkedIn, and email only when one is set', async ({ page }) => {
     const ask = page.locator('[data-ask]');
     await expect(ask.locator('a[href^="mailto:"]')).toHaveCount(AUTHOR.email ? 1 : 0);
@@ -100,6 +120,28 @@ for (const path of PAGES) {
   test(`${path} has no axe violations`, async ({ page }) => {
     await page.goto(path);
     await expectNoA11yViolations(page);
+  });
+}
+
+// Astro drops the space where a line break sits between text and a link, so
+// "and it\n<a>times</a>" renders as "ittimes". Catch a link that touches a
+// letter or digit on either side.
+for (const path of PAGES) {
+  test(`${path} has no link glued to the words around it`, async ({ page }) => {
+    await page.goto(path);
+    const glued = await page.locator('main a').evaluateAll((links) =>
+      links
+        .filter((a) => {
+          // Only running text counts; a neighbouring element (a heading
+          // beside a link, say) is laid out apart from it.
+          const text = (n: ChildNode | null) => (n?.nodeType === Node.TEXT_NODE ? (n.textContent ?? '') : '');
+          const before = text(a.previousSibling);
+          const after = text(a.nextSibling);
+          return /[\p{L}\p{N}]$/u.test(before) || /^[\p{L}\p{N}]/u.test(after);
+        })
+        .map((a) => a.textContent?.trim()),
+    );
+    expect(glued).toEqual([]);
   });
 }
 
