@@ -14,7 +14,6 @@ const SPEC_TOPICS = [
   'digital-twins',
   'iot-and-connectivity',
   'cloud-and-infrastructure',
-  'digital-strategy',
 ];
 const SPEC_PROBLEMS = [
   'untrusted-data',
@@ -23,15 +22,16 @@ const SPEC_PROBLEMS = [
   'quality-and-scrap',
   'energy-and-cost',
   'skills-and-adoption',
+  'no-digital-strategy',
 ];
 
 describe('taxonomy', () => {
-  it('has exactly the six spec topics, in order', () => {
+  it('has exactly the five spec topics, in order', () => {
     expect(TOPICS.map((t) => t.slug)).toEqual(SPEC_TOPICS);
     expect([...TOPIC_SLUGS]).toEqual(SPEC_TOPICS);
   });
 
-  it('has exactly the six spec problems, in order', () => {
+  it('has exactly the seven spec problems, in order', () => {
     expect(PROBLEMS.map((p) => p.slug)).toEqual(SPEC_PROBLEMS);
     expect([...PROBLEM_SLUGS]).toEqual(SPEC_PROBLEMS);
   });
@@ -49,6 +49,11 @@ describe('taxonomy', () => {
 
   it('looks up a problem by slug', () => {
     expect(getProblem('unplanned-downtime')?.name).toBe('Unplanned downtime');
+  });
+
+  it('treats digital strategy as a problem, not a technology', () => {
+    expect(getTopic('digital-strategy')).toBeUndefined();
+    expect(getProblem('no-digital-strategy')?.name).toBe('No clear digital strategy');
   });
 
   it('returns undefined for an unknown slug', () => {

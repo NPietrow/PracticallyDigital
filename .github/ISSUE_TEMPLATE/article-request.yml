@@ -30,7 +30,6 @@ body:
         - Digital twins
         - IoT and connectivity
         - Cloud and infrastructure
-        - Digital strategy (Industry 4.0)
     validations:
       required: true
   - type: dropdown
@@ -46,6 +45,7 @@ body:
         - Quality and scrap
         - Energy and cost
         - Skills and adoption
+        - No clear digital strategy
   - type: textarea
     id: angle
     attributes:
