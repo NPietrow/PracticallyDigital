@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { showDrafts, allowIndexing, analyticsToken } from '../../src/lib/env';
+import { showDrafts, allowIndexing, analyticsToken, checkSwitches } from '../../src/lib/env';
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -23,6 +23,20 @@ describe('env flags', () => {
     vi.stubEnv('PUBLIC_ALLOW_INDEXING', '1');
     expect(showDrafts()).toBe(false);
     expect(allowIndexing()).toBe(false);
+  });
+});
+
+describe('checkSwitches', () => {
+  const MESSAGE = 'PUBLIC_SHOW_DRAFTS and PUBLIC_ALLOW_INDEXING are both on: a public build must never show drafts.';
+
+  it('fails the build when drafts and indexing are both on', () => {
+    expect(() => checkSwitches({ showDrafts: true, allowIndexing: true })).toThrow(MESSAGE);
+  });
+
+  it('allows the other three combinations', () => {
+    expect(() => checkSwitches({ showDrafts: false, allowIndexing: false })).not.toThrow();
+    expect(() => checkSwitches({ showDrafts: true, allowIndexing: false })).not.toThrow();
+    expect(() => checkSwitches({ showDrafts: false, allowIndexing: true })).not.toThrow();
   });
 });
 

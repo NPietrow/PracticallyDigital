@@ -16,8 +16,10 @@ Each step says what to click or type, what it does, and what you should see (**E
 | 06 | [Branch protection](06-branch-protection.md) | The `protect-main` ruleset | After the first pull request has run its checks |
 | 07 | [Domain and DNS](07-domain-and-dns.md) | `practicallydigital.co.uk` on the Static Web App, redirects, no-email records, DNSSEC | After 06 |
 | 08 | [Web Analytics](08-web-analytics.md) | Cloudflare Web Analytics on the live site | After 07 |
+| 10 | [Launch checklist](10-launch-checklist.md) | The checks before search engines are let in, then the launch PR | Before launch (plan 3, Task 9) |
+| 09 | [Search Console](09-search-console.md) | The Google Search Console property, the sitemap and indexing requests; Bing optional | Part 1 any time; part 2 after launch |
 
-01 comes before 03 because the Static Web App needs the subscription. 02 is numbered before 03 but often has to wait, because a new subscription can take up to 48 hours to show budgets.
+01 comes before 03 because the Static Web App needs the subscription. 02 is numbered before 03 but often has to wait, because a new subscription can take up to 48 hours to show budgets. 10 comes before 09 because the launch checklist is what leads to launch; it sends you to part 1 of 09 early and part 2 at the end.
 
 ## When something goes wrong
 

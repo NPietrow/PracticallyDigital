@@ -8,6 +8,13 @@ const swaConfig = JSON.parse(readFileSync('public/staticwebapp.config.json', 'ut
 const expectAnalytics = process.env.PD_EXPECT_ANALYTICS === 'true';
 const expectIndexing = process.env.PD_EXPECT_INDEXING === 'true';
 
+// The custom domain. Every canonical address and sitemap entry names it, so the
+// default azurestaticapps.net hostname is never what a search engine keeps.
+const CANONICAL_ORIGIN = 'https://practicallydigital.co.uk';
+
+// Every <loc> in a sitemap file, as written (full addresses).
+const locs = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+
 // These checks load every page twice per deploy. Answer Cloudflare's beacon
 // with an empty script so they never show up as visits in Web Analytics. The
 // <script> tag itself is still in the page, so the beacon test still works.
@@ -22,9 +29,7 @@ test('every page in the sitemap loads and passes axe', async ({ page, request })
   expect(sitemap.status()).toBe(200);
   // The sitemap lists production addresses, so keep only each path and load it
   // from whichever deployment is under test.
-  const paths = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(
-    (m) => new URL(m[1]).pathname,
-  );
+  const paths = locs(await sitemap.text()).map((loc) => new URL(loc).pathname);
   expect(paths.length).toBeGreaterThanOrEqual(10);
   // One test covers every page, and each article adds one, so the time allowed
   // grows with the sitemap (5 s a page on top of the usual 30 s).
@@ -35,6 +40,79 @@ test('every page in the sitemap loads and passes axe', async ({ page, request })
       const res = await page.goto(path);
       expect(res?.status(), path).toBe(200);
       await expectNoA11yViolations(page);
+    });
+  }
+});
+
+test('the sitemap lists only canonical addresses', async ({ request }) => {
+  const index = await request.get('/sitemap-index.xml');
+  expect(index.status()).toBe(200);
+  expect(locs(await index.text())).toContain(`${CANONICAL_ORIGIN}/sitemap-0.xml`);
+
+  const sitemap = await request.get('/sitemap-0.xml');
+  expect(sitemap.status()).toBe(200);
+  const entries = locs(await sitemap.text());
+  expect(entries.length).toBeGreaterThan(0);
+  for (const loc of entries) {
+    expect(loc, loc).toMatch(/^https:\/\/practicallydigital\.co\.uk\/(.*\/)?$/);
+  }
+});
+
+test('every article in the listing is in the sitemap', async ({ page, request }) => {
+  const sitemapPaths = locs(await (await request.get('/sitemap-0.xml')).text()).map(
+    (loc) => new URL(loc).pathname,
+  );
+  await page.goto('/insights/');
+  const articlePaths = await page
+    .locator('[data-card-title]')
+    .evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
+  expect(articlePaths.length).toBeGreaterThan(0);
+  for (const path of articlePaths) {
+    expect(path).toMatch(/^\/insights\/[^/]+\/$/);
+    expect(sitemapPaths, path).toContain(path);
+  }
+});
+
+test('every page names the custom domain as canonical', async ({ request }) => {
+  const paths = locs(await (await request.get('/sitemap-0.xml')).text()).map(
+    (loc) => new URL(loc).pathname,
+  );
+  for (const path of paths) {
+    const html = await (await request.get(path)).text();
+    const tags = html.match(/<link\b[^>]*\brel="canonical"[^>]*>/g) ?? [];
+    expect(tags, `${path}: one canonical link`).toHaveLength(1);
+    const href = tags[0]?.match(/\bhref="([^"]*)"/)?.[1];
+    expect(href, path).toBe(`${CANONICAL_ORIGIN}${path}`);
+  }
+});
+
+test('every contents link points at a heading on the page', async ({ page, request }) => {
+  const articles = locs(await (await request.get('/sitemap-0.xml')).text())
+    .map((loc) => new URL(loc).pathname)
+    .filter((path) => /^\/insights\/[^/]+\/$/.test(path));
+  expect(articles.length).toBeGreaterThan(0);
+
+  for (const path of articles) {
+    await test.step(path, async () => {
+      await page.goto(path);
+      const hrefs = await page
+        .locator('[data-toc-list] a')
+        .evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
+      expect(hrefs.length, `${path}: contents links`).toBeGreaterThan(0);
+      for (const href of hrefs) {
+        expect(href, path).toMatch(/^#./);
+        // Compare against the raw id: a heading with non-ASCII characters may
+        // be written percent-encoded in the href.
+        const id = decodeURIComponent(href.slice(1));
+        // Exactly one element carries the id, and it's one of the article's
+        // section headings, so a slug that collides with a page id such as
+        // "main" can't pass.
+        const found = await page.evaluate((target) => {
+          const matches = document.querySelectorAll(`[id="${CSS.escape(target)}"]`);
+          return matches.length === 1 && matches[0]!.matches('[data-article] h2');
+        }, id);
+        expect(found, `${path}: ${href} doesn't point at exactly one article heading`).toBe(true);
+      }
     });
   }
 });
@@ -71,6 +149,8 @@ test('search engines are kept out until launch', async ({ page, request }) => {
   if (expectIndexing) {
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     expect(robotsTxt).not.toMatch(/^Disallow: \/\s*$/m);
+    expect(robotsTxt).toMatch(/^Allow: \/\s*$/m);
+    expect(robotsTxt).toContain(`Sitemap: ${CANONICAL_ORIGIN}/sitemap-index.xml`);
   } else {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
     expect(robotsTxt).toMatch(/^Disallow: \/\s*$/m);

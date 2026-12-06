@@ -12,11 +12,14 @@ import SeoHead from '../components/SeoHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import CloudflareAnalytics from '../components/CloudflareAnalytics.astro';
-import { analyticsToken } from '../lib/env';
+import { allowIndexing, analyticsToken, checkSwitches, showDrafts } from '../lib/env';
 import { SITE_NAME, SITE_URL, type MetaInput } from '../lib/seo';
 
 type Props = MetaInput;
 
+// Every page goes through here, so a build with drafts and indexing both on
+// fails on its first page.
+checkSwitches({ showDrafts: showDrafts(), allowIndexing: allowIndexing() });
 const cfToken = analyticsToken();
 ---
 
