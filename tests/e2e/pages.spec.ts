@@ -20,8 +20,13 @@ test.describe('homepage', () => {
     ]);
   });
 
-  test('hero states the data-first stance', async ({ page }) => {
-    await expect(page.locator('[data-home-section="hero"]')).toContainText(/data you can.t trust/i);
+  // Nikita, 6 December 2026: the hero is the label, headline and lede only.
+  // The data-first stance lives in the articles themselves.
+  test('hero has the headline and lede, and no stance line', async ({ page }) => {
+    const hero = page.locator('[data-home-section="hero"]');
+    await expect(hero.locator('h1')).toHaveCount(1);
+    await expect(hero.locator('p')).toHaveCount(2);
+    await expect(hero).not.toContainText(/data you can.t trust/i);
   });
 
   for (const [section, base, count] of [
