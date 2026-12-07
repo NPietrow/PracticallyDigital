@@ -127,3 +127,28 @@ One of the three home-page runs scored 91 for performance, just above the 90 thr
 - PR previews are served from `eastus2` (`…-4.eastus2.5.azurestaticapps.net`), although no region was chosen when the app was created. That doesn't affect the site.
 - Cloudflare offered only automatic setup for Web Analytics, because the domain is a zone in the same account. The token was taken from the site's settings instead (runbook 08 now says so).
 - Cloudflare warns that the redirect rules "may not apply" and that records should be proxied. Both warnings are expected for this setup (ADR-0006), and the redirects were tested working.
+
+## Plan 3: launch verification record
+
+Plan 3's checks, done 16 November to 7 December 2026. The site was opened to search engines on 7 December 2026. The launch checklist is [runbook 10](runbooks/10-launch-checklist.md); the dated detail of every step is in the [plan 3 ledger](superpowers/plans/2026-11-15-content-and-launch-ledger.md).
+
+| Check | Result | Evidence |
+|---|---|---|
+| Both articles went through every workflow step | Passed | Data foundations: [issue #9](https://github.com/NPietrow/PracticallyDigital/issues/9), [PR #11](https://github.com/NPietrow/PracticallyDigital/pull/11), merged 25 November 2026, with its [brief](content/articles/data-foundations/brief.md) and [fact-check report](content/articles/data-foundations/fact-check.md). Practical AI for industry: [issue #14](https://github.com/NPietrow/PracticallyDigital/issues/14), [PR #15](https://github.com/NPietrow/PracticallyDigital/pull/15), merged 5 December 2026, with its [brief](content/articles/industrial-ai/brief.md) and [fact-check report](content/articles/industrial-ai/fact-check.md). On 6 December every box in both PRs' review checklists was ticked (13 of 13 and 15 of 15) |
+| The article linter runs on every article | Passed | `npm test` lints every file in `src/content/articles/` on every PR and every deploy. 218 tests passed at launch |
+| The link checker finds no broken links | Passed | `npm run check:links` on both articles, 6 December 2026: 220 links, 208 ok, 12 "check" and 0 broken. All 12 are publishers that refuse automated requests (403), and Nikita opened each by hand during the article reviews |
+| About details are live | Passed | [PR #18](https://github.com/NPietrow/PracticallyDigital/pull/18), merged 5 December 2026: Nikita's bio, LinkedIn link and the privacy note, with no public email until domain email exists. Nikita read the live page on 6 December; three missing spaces and the research link were fixed in [PR #20](https://github.com/NPietrow/PracticallyDigital/pull/20) |
+| A build with drafts and indexing both on fails | Passed | Unit tests for every combination of the two switches, and a real build with both on, which stopped with "PUBLIC_SHOW_DRAFTS and PUBLIC_ALLOW_INDEXING are both on: a public build must never show drafts." ([PR #19](https://github.com/NPietrow/PracticallyDigital/pull/19)) |
+| Canonical addresses, sitemap and contents links | Passed | Four deployed-site checks added in PR #19 run after every deploy. Each one failed on a local build broken on purpose, so it's known to catch its fault |
+| Lighthouse on both articles | Passed | PR #19's `accessibility` job: Lighthouse assertions passed on eight pages, three runs each, including `/insights/data-foundations/` and `/insights/industrial-ai/` |
+| The launch deploy, with indexing expected | Passed | [PR #23](https://github.com/NPietrow/PracticallyDigital/pull/23), merged 7 December 2026 (`c44f26b`). The Deploy run went green with `PD_EXPECT_INDEXING: true`, so its checks required the live site to be indexable. The PR's own preview still served `noindex` and `Disallow: /` |
+| `robots.txt`, robots tags and sitemap on the live site | Passed | Checked 7 December 2026 after the deploy. `robots.txt` has `Allow: /` and `Sitemap: https://practicallydigital.co.uk/sitemap-index.xml`. The home page and both articles have no robots tag. `sitemap-index.xml` and `sitemap-0.xml` return 200, and `sitemap-0.xml` lists 19 pages, both articles included |
+| Search Console | Passed | Nikita verified the `practicallydigital.co.uk` Domain property with a DNS TXT record on 6 December 2026 ([runbook 09](runbooks/09-search-console.md) part 1). On 7 December he submitted the sitemap and requested indexing for the home page and both articles. Bing Webmaster Tools imported the property, and the same three pages were submitted there |
+| Social previews | Passed | Before launch, the `og:` tags on the home page and both articles were checked live. After launch, LinkedIn's Post Inspector showed the preview image (Nikita, 7 December 2026) |
+| RSS, DNSSEC and Azure cost | Passed | 6 December 2026: `rss.xml` lists both articles. Cloudflare's resolver validates both domains (DNSSEC). Nikita's cost check showed £0.00, one resource, Free plan |
+
+### Noticed along the way
+
+- Astro 7's compiler removes the space where a line break sits between text and a link or a `{value}`, so "and it" + a link on the next line rendered as "ittimes". Keep the text and the link on the same line. A browser test now checks the site's main pages for links glued to the words around them.
+- LinkedIn's Post Inspector obeys `robots.txt`, so a site that blocks crawlers can't be previewed there before launch.
+- Search Console offered Cloudflare's one-click verification. The manual TXT route was used instead, so Google never needed a login to the Cloudflare account.
