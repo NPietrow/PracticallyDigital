@@ -24,7 +24,7 @@ The site has three jobs: **educate** business readers, **demonstrate** the techn
 
 ## Non-goals (MVP)
 
-Value calculator (wanted, post-MVP), Application Insights (post-MVP), scheduled/automated article generation, comments, newsletter, user accounts, a CMS, monetisation, interactive Digital Lab demos.
+Value calculator (wanted, post-MVP; *dropped for now, 7 December 2026, Nikita*), Application Insights (post-MVP), scheduled/automated article generation, comments, newsletter, user accounts, a CMS, monetisation, interactive Digital Lab demos.
 
 ## Anti-goals (failure even if it works)
 
@@ -126,7 +126,7 @@ Responsive homepage; Insights listing (filter by topic and problem); article pag
 - **Initial topics:** Data foundations; AI and analytics; Digital twins; IoT and connectivity; Cloud and infrastructure; ~~Digital strategy (Industry 4.0)~~.
 - **Initial problems:** Untrusted or siloed data; Unplanned downtime; No visibility of operations; Quality and scrap; Energy and cost; Skills and adoption; No clear digital strategy.
 
-  *(6 December 2026, Nikita, before launch: digital strategy is a decision readers face, not a technology, so it moved from the topics to the problems as "No clear digital strategy" (`no-digital-strategy`). Both launch articles carry it. The `/topics/digital-strategy/` page is gone; nothing had linked to it and the site wasn't yet indexed.)*
+  *(6 December 2026, Nikita, before launch: digital strategy is a decision readers face, not a technology, so it moved from the topics to the problems as "No clear digital strategy" (`no-digital-strategy`). Both launch articles carry it. The `/topics/digital-strategy/` page is gone; only the site's own pages and sitemap linked to it, and the site wasn't yet indexed.)*
 - Homepage offers two ways in: "Start with a problem" and "Explore a technology", plus latest articles.
 - "Ask a question" for the MVP is a `mailto:` plus LinkedIn link (no form, so no personal data processing). Domain email comes later.
 - Until the custom domain is live, the site is `noindex` so search engines don't index the temporary URL.

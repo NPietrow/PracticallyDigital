@@ -58,7 +58,7 @@ With JavaScript off, contents links still jump to their sections and the search 
 |---|---|
 | `src/content/articles/` | The published articles, as `.md` or `.mdx`. A listing with no articles shows an empty state. |
 | `src/content.config.ts` | Tells Astro where articles live and which schema validates them. |
-| `src/data/` | Fixed data: the six topics and six problems (`taxonomy.ts`), and the author details for the About page (`author.ts`). |
+| `src/data/` | Fixed data: the five topics and seven problems (`taxonomy.ts`), and the author details for the About page (`author.ts`). |
 | `src/lib/` | Plain TypeScript with no page markup: article selection and reading time, the front-matter schema, contents, SEO tags, robots.txt, dates, the search indexer, and the env flags. Most of it is unit-tested. |
 | `src/pages/` | One file per URL or URL pattern. `insights/[slug].astro` makes every article page; `topics/[slug].astro` and `problems/[slug].astro` make the listing pages. |
 | `src/layouts/` | Page shells. `BaseLayout` holds the `<head>`, header and footer; the others build on it for articles, listings and plain pages. |
@@ -138,7 +138,7 @@ npx lighthouse@13.6.0 http://localhost:4420/ --view
 
 `dist-test` exists after `npm run test:e2e` has run. When you've finished, stop the preview with Ctrl+C and run `Remove-Item Env:PD_OUT_DIR` in that terminal. Otherwise a later `npm run build` there writes to `dist-test` instead of `dist`.
 
-## What plan 2 added, and what plan 3 adds
+## What plans 2 and 3 added
 
 ### Plan 2: deploy and operate
 
@@ -152,10 +152,61 @@ npx lighthouse@13.6.0 http://localhost:4420/ --view
 
 ### Plan 3: content workflow and launch
 
-- An article-request issue form and a `/write-article` skill for Claude Code, covering research, a brief Nikita approves, a humanizer pass and fact-checking, plus an article linter in `npm test` and a link checker ([ADR-0008](../adr/0008-content-workflow-and-checks.md), [docs/content/](../content/README.md)).
-- The first two articles: Data foundations and Practical AI for industry. Digital twins waits for a later article.
-- The real About page details, which unblocks the indexing guard.
-- A launch checklist ([runbook 10](../runbooks/10-launch-checklist.md)), ending with `PUBLIC_ALLOW_INDEXING: 'true'` on the production build in `deploy.yml`. PR previews keep it off.
+- **The content workflow.** An article-request issue form and a `/write-article` skill for Claude Code: research, a brief Nikita approves, a draft, a humanizer pass and a fact-check by a separate subagent. `npm test` runs an article linter over every article, and `npm run check:links` checks every link ([ADR-0008](../adr/0008-content-workflow-and-checks.md), [docs/content/](../content/README.md)).
+- **The first two articles:** Data foundations and Practical AI for industry. Digital twins was moved to a later article.
+- **The About page** with Nikita's real details and a privacy note. There's no public email until domain email exists.
+- **Launch guards and checks.** A build with drafts and indexing both on fails. After every deploy, the deployed-site checks confirm that every page names the custom domain as its canonical address, the sitemap lists only the custom domain, every article in the listing is in the sitemap, and every contents link points at a heading.
+- **Runbooks** for Search Console ([09](../runbooks/09-search-console.md)) and the launch checklist ([10](../runbooks/10-launch-checklist.md)).
+- **A taxonomy change** before launch: "Digital strategy" became a problem ("No clear digital strategy") instead of a technology.
+- **Launch** on 7 December 2026: `PUBLIC_ALLOW_INDEXING: 'true'` on the production build in `deploy.yml`. PR previews keep it off.
+
+The checks behind each of these are in the [deployment guide's plan 3 record](../deployment.md#plan-3-launch-verification-record).
+
+## After launch
+
+Work left for after launch. None of it affects the live site today.
+
+### Features
+
+- Images across the site, soon (Nikita, 7 December 2026). The site reads plain, with a lot of white space. Articles can already carry a hero image with alt text (`heroImage` and `heroAlt`), but none does yet. The spec prefers diagrams and licensed images to AI-generated pictures, and the review checklist asks for every image to be licensed.
+- A search box in the site header (Nikita, 6 December 2026). Today search is its own page.
+- Application Insights, as Digital Lab material with cookies off and a daily cap (on the spec's post-MVP list).
+
+### Security and operations
+
+- A Content Security Policy header in `staticwebapp.config.json`. The deployed-site checks already compare every header in that file, so a new one is tested automatically.
+- Domain email. When it exists, replace the four no-email DNS records on the domain that gets email ([runbook 07](../runbooks/07-domain-and-dns.md), step 11) with the mail provider's records, and add the address to `src/data/author.ts` so the About page offers it.
+- Azure's **Set default** domain, so the Azure address redirects to `practicallydigital.co.uk`. It needs a change to how the workflows test the deployed site first, because some checks deliberately don't follow redirects ([runbook 10](../runbooks/10-launch-checklist.md), step 12).
+- Separate switches for `noindex` and `robots.txt`. Only needed for a rollback: to take indexed pages out for good, the site has to serve `noindex` while still letting Google crawl, and today one switch controls both (runbook 10, step 13).
+
+### Search
+
+- Around 14 December 2026: runbook 09 step 9, the Page indexing and Sitemaps reports.
+- In early January 2027: search Google for `site:agreeable-coast-0dc03af0f.5.azurestaticapps.net` to check it followed the canonical addresses. Search Console can't see that host.
+- `<lastmod>` in the sitemap, taken from each article's `reviewed` date.
+
+### Findings deferred from reviews
+
+These are small, and each is recorded with its context in the plan ledgers ([plan 1](../superpowers/plans/2026-11-09-site-foundation-ledger.md), [plan 2](../superpowers/plans/2026-11-13-deploy-and-operate-ledger.md), [plan 3](../superpowers/plans/2026-11-15-content-and-launch-ledger.md)). Still open from plan 1:
+
+- No test builds the site with drafts shown, so the draft banner is untested.
+- The site URL is written in both `seo.ts` and `astro.config.mjs`, and the site description in three places.
+- The contents pane's highlight stays pinned after a contents click if the reader then drags the scrollbar or tabs, and it never highlights a heading whose slug has non-ASCII characters. Both articles' headings are ASCII.
+- The Further reading style uses `h2:last-of-type ~ ul`; `h2#further-reading ~ ul` would be narrower.
+- The search index reads one folder deep while the content loader accepts subfolders.
+- Under `npm run dev` the search page shows an empty box and a console error rather than a message.
+- The search results and the MDX example have no phone-width check.
+- Header links use `aria-current="page"` for a section's ancestor page (Insights on an article), where `"true"` fits better.
+- Every table wrapper is a tab stop with the same label.
+- Reading time counts MDX `import` and `export` lines.
+- ADR-0003 calls Pagefind "the only option" meeting criteria that Lunr also meets.
+- The axe checks don't include the `wcag21a` tag.
+
+From plan 3's reviews:
+
+- The `ci.yml` comments still call the PR build "the production configuration". Since launch, previews differ from production on purpose: indexing stays off. The unit tests catch a change to the setting itself, so only the comment is wrong. Fixing it means a workflow commit, pushed from GitHub Desktop.
+- The test for words glued to a link checks four pages, and only links. It doesn't look at article, listing or topic pages, or at a `{value}` or other inline elements. None of those has the problem today.
+- Eight article-linter edge cases (Task 3) and four more small test gaps (Task 8 and the final review), listed in the ledger.
 
 ## Decisions
 
