@@ -24,7 +24,7 @@ The site has three jobs: **educate** business readers, **demonstrate** the techn
 
 ## Non-goals (MVP)
 
-Value calculator (wanted, post-MVP), Application Insights (post-MVP), scheduled/automated article generation, comments, newsletter, user accounts, a CMS, monetisation, interactive Digital Lab demos.
+Value calculator (wanted, post-MVP; *dropped for now, 7 December 2026, Nikita*), Application Insights (post-MVP), scheduled/automated article generation, comments, newsletter, user accounts, a CMS, monetisation, interactive Digital Lab demos.
 
 ## Anti-goals (failure even if it works)
 

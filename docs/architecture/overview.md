@@ -168,9 +168,9 @@ Work left for after launch. None of it affects the live site today.
 
 ### Features
 
+- Images across the site, soon (Nikita, 7 December 2026). The site reads plain, with a lot of white space. Articles can already carry a hero image with alt text (`heroImage` and `heroAlt`), but none does yet. The spec prefers diagrams and licensed images to AI-generated pictures, and the review checklist asks for every image to be licensed.
 - A search box in the site header (Nikita, 6 December 2026). Today search is its own page.
-- A Digital twins article, once Nikita's MTC white paper is published.
-- The value calculator, and Application Insights as Digital Lab material with cookies off and a daily cap. Both are on the spec's post-MVP list.
+- Application Insights, as Digital Lab material with cookies off and a daily cap (on the spec's post-MVP list).
 
 ### Security and operations
 
