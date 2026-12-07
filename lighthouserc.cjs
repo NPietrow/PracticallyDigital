@@ -25,8 +25,8 @@ module.exports = {
       // out noise from shared CI machines.
       numberOfRuns: 3,
       settings: {
-        // The site is deliberately noindex until launch (plan 3), which would
-        // otherwise fail the "page is blocked from indexing" SEO audit.
+        // Lighthouse runs on PR previews, which are always noindex, so this
+        // audit would always fail the "page is blocked from indexing" check.
         skipAudits: ['is-crawlable'],
       },
     },

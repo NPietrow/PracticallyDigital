@@ -56,7 +56,7 @@ With JavaScript off, contents links still jump to their sections and the search 
 
 | Folder or file | What it holds |
 |---|---|
-| `src/content/articles/` | The published articles, as `.md` or `.mdx`. Doesn't exist yet: the first articles arrive in plan 3, and until then every listing shows an empty state. |
+| `src/content/articles/` | The published articles, as `.md` or `.mdx`. A listing with no articles shows an empty state. |
 | `src/content.config.ts` | Tells Astro where articles live and which schema validates them. |
 | `src/data/` | Fixed data: the six topics and six problems (`taxonomy.ts`), and the author details for the About page (`author.ts`). |
 | `src/lib/` | Plain TypeScript with no page markup: article selection and reading time, the front-matter schema, contents, SEO tags, robots.txt, dates, the search indexer, and the env flags. Most of it is unit-tested. |
@@ -86,7 +86,7 @@ Five environment variables change what a build produces. The two `PUBLIC_` flags
 | Variable | Default | What it does |
 |---|---|---|
 | `PUBLIC_SHOW_DRAFTS` | off | When `true`, articles marked `draft: true` are built too, with a "Draft" banner. For reviewing drafts only, never for the live site. |
-| `PUBLIC_ALLOW_INDEXING` | off | When off, every page carries `noindex, nofollow` and `robots.txt` blocks all crawlers. When `true`, both are lifted and `robots.txt` points to the sitemap. A build with indexing on fails while the About page still has placeholder author details. |
+| `PUBLIC_ALLOW_INDEXING` | off | When off, every page carries `noindex, nofollow` and `robots.txt` blocks all crawlers. When `true`, both are lifted and `robots.txt` points to the sitemap. A build with indexing on fails while the About page still has placeholder author details. The production deploy sets it to `true`; PR previews and test builds never do. |
 | `PUBLIC_CF_WEB_ANALYTICS_TOKEN` | blank | The Cloudflare Web Analytics site token. When set, every page loads Cloudflare's beacon; when blank, there's no beacon. A value that isn't 16 to 64 letters and digits fails the build. Only the production deploy sets it, from a GitHub repository variable. It's public, not a secret. |
 | `PD_CONTENT_DIR` | `src/content/articles` | Where articles are read from. The tests point it at `tests/fixtures/articles`. |
 | `PD_OUT_DIR` | `dist` | Where the built site is written. The tests use `dist-test` and `dist-empty`, so they don't overwrite each other or `dist`. |
@@ -126,7 +126,7 @@ Lighthouse 13.6.0, mobile preset, run on 12 November 2026 against the fixture bu
 | Home (`/`) | 100 | 100 | 100 | 66 |
 | Article (`/insights/alpha-data-quality/`) | 100 | 100 | 100 | 69 |
 
-SEO is low on purpose. The only failing check is "Page is blocked from indexing", which is the `noindex` tag that stays on until launch. Largest Contentful Paint was 0.8 s (home) and 0.9 s (article).
+SEO is low on purpose. The only failing check is "Page is blocked from indexing", which is the `noindex` tag every test build carries. Largest Contentful Paint was 0.8 s (home) and 0.9 s (article).
 
 To re-run it, start the fixture build on a spare port and point Lighthouse at it:
 
@@ -153,9 +153,9 @@ npx lighthouse@13.6.0 http://localhost:4420/ --view
 ### Plan 3: content workflow and launch
 
 - An article-request issue form and a `/write-article` skill for Claude Code, covering research, a brief Nikita approves, a humanizer pass and fact-checking, plus an article linter in `npm test` and a link checker ([ADR-0008](../adr/0008-content-workflow-and-checks.md), [docs/content/](../content/README.md)).
-- The first two articles: Data foundations and Digital twins.
+- The first two articles: Data foundations and Practical AI for industry. Digital twins waits for a later article.
 - The real About page details, which unblocks the indexing guard.
-- A launch checklist, ending with `PUBLIC_ALLOW_INDEXING=true` on the live build.
+- A launch checklist ([runbook 10](../runbooks/10-launch-checklist.md)), ending with `PUBLIC_ALLOW_INDEXING: 'true'` on the production build in `deploy.yml`. PR previews keep it off.
 
 ## Decisions
 
