@@ -143,7 +143,7 @@ test('every response carries the security headers', async ({ request }) => {
   }
 });
 
-test('search engines are kept out until launch', async ({ page, request }) => {
+test('robots.txt and the noindex tag match the indexing switch', async ({ page, request }) => {
   await page.goto('/');
   const robotsTxt = await (await request.get('/robots.txt')).text();
   if (expectIndexing) {

@@ -162,7 +162,8 @@ describe('ci.yml (pull requests)', () => {
     expect(readFileSync('.github/workflows/ci.yml', 'utf8')).not.toContain('vars.PUBLIC_CF_WEB_ANALYTICS_TOKEN');
   });
 
-  it('every build pins drafts and indexing off, and analytics blank', () => {
+  // Previews are public addresses, so they stay noindex after launch.
+  it('every preview build pins drafts and indexing off, and analytics blank', () => {
     const steps = buildSteps(ci());
     expect(steps.length).toBeGreaterThan(0);
     for (const { job, step } of steps) {
@@ -251,17 +252,24 @@ describe('deploy.yml (production)', () => {
     expect(steps[smoke].env).toEqual({
       PD_DEPLOYED_URL: '${{ steps.deploy.outputs.static_web_app_url }}',
       PD_EXPECT_ANALYTICS: "${{ vars.PUBLIC_CF_WEB_ANALYTICS_TOKEN != '' && 'true' || 'false' }}",
+      PD_EXPECT_INDEXING: 'true',
     });
   });
 
-  it('production pins drafts and indexing off', () => {
+  // Launch (plan 3, Task 10): the live site is open to search engines.
+  it('production builds with indexing on and drafts off', () => {
     const steps = buildSteps(deploy());
     expect(steps).toHaveLength(1);
     expect(steps[0].step.env).toEqual({
       PUBLIC_SHOW_DRAFTS: 'false',
-      PUBLIC_ALLOW_INDEXING: 'false',
+      PUBLIC_ALLOW_INDEXING: 'true',
       PUBLIC_CF_WEB_ANALYTICS_TOKEN: ANALYTICS_VAR,
     });
+  });
+
+  it("production's smoke test expects indexing", () => {
+    const smoke = job().steps.find((s: any) => s.run === 'npm run test:deployed');
+    expect(smoke.env.PD_EXPECT_INDEXING).toBe('true');
   });
 
   it('only the production build reads the analytics variable', () => {

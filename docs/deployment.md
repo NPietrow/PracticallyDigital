@@ -25,7 +25,7 @@ Two workflows do all of this:
 
 ### On a pull request
 
-- **`build`** runs the unit tests, builds the site the way production does (drafts off, indexing off, no analytics), and runs the browser tests. It saves the built site as an artifact called `site`.
+- **`build`** runs the unit tests, builds the site with drafts off, indexing off and no analytics, and runs the browser tests. It saves the built site as an artifact called `site`.
 - **`gitleaks`** scans the PR's commits for anything that looks like a secret.
 - **`accessibility`** waits for `build`, deploys that same `site` to a preview environment, then runs [the deployed-site checks](../tests/deployed/site.spec.ts) and Lighthouse against it. Testing the preview is the only way to check what Azure itself does: the 404 status, the trailing-slash redirects and the security headers.
 - **`close-preview`** runs when the PR is closed or merged, and deletes its preview.
@@ -34,11 +34,11 @@ The ruleset on `main` ([runbook 06](runbooks/06-branch-protection.md)) requires 
 
 ### On merge
 
-**`deploy-production`** runs the unit tests and builds the site again from `main`, this time with the analytics variable, deploys it, and runs the deployed-site checks against the live site. Production deploys queue rather than overlap. If two merges land close together, the second waits for the first to finish. GitHub keeps only one waiting run per concurrency group, so if a third merge arrives while the second is still waiting, the second is cancelled and the third takes its place ([concurrency](https://docs.github.com/en/actions/using-jobs/using-concurrency)). A cancelled Deploy run in that situation is expected: the newest `main` still deploys.
+**`deploy-production`** runs the unit tests and builds the site again from `main`, this time with indexing on and the analytics variable, deploys it, and runs the deployed-site checks against the live site. Production deploys queue rather than overlap. If two merges land close together, the second waits for the first to finish. GitHub keeps only one waiting run per concurrency group, so if a third merge arrives while the second is still waiting, the second is cancelled and the third takes its place ([concurrency](https://docs.github.com/en/actions/using-jobs/using-concurrency)). A cancelled Deploy run in that situation is expected: the newest `main` still deploys.
 
 ## Previews
 
-- **Public.** "Anyone can access the staged versions of your application via their URL" ([Microsoft](https://learn.microsoft.com/en-us/azure/static-web-apps/review-publish-pull-requests), checked 14 November 2026). Never put anything in a PR that shouldn't be seen. They're `noindex`, like the main site until launch.
+- **Public.** "Anyone can access the staged versions of your application via their URL" ([Microsoft](https://learn.microsoft.com/en-us/azure/static-web-apps/review-publish-pull-requests), checked 14 November 2026). Never put anything in a PR that shouldn't be seen. They're always `noindex`, though the live site is open to search engines.
 - **Three at a time.** The Free plan allows 3 preview environments per app ([quotas](https://learn.microsoft.com/en-us/azure/static-web-apps/quotas)). Microsoft doesn't say what happens when a fourth PR asks for one. We expect the deploy step in `accessibility` to fail; the Lighthouse step is then skipped, so the deploy's own error is the one shown. If it does, close or merge an older PR (which frees its slot), then re-run the failed job.
 - **Deleted on close.** Closing or merging a PR deletes its preview: `close-preview` does it, and Microsoft says: "Once the pull request is closed, the pre-production environment is automatically deleted" ([review pull requests](https://learn.microsoft.com/en-us/azure/static-web-apps/review-publish-pull-requests)). If a preview is ever left behind (it still appears after its PR closed), delete it by hand: Azure portal → the Static Web App → **Environments** → select it → **Delete**.
 - **None for Dependabot or fork PRs.** Those runs get no secrets, so `accessibility` and `close-preview` are skipped. `build` and `gitleaks` still run, and GitHub counts a skipped required check as passing: a skipped job "will report its status as 'Success'" ([GitHub](https://docs.github.com/en/actions/using-jobs/using-conditions-to-control-job-execution)).
@@ -120,7 +120,7 @@ Median of three runs, mobile preset, 15 November 2026:
 | `/about/` | 100 | 100 | 100 | 100 |
 | `/search/` | 100 | 100 | 100 | 100 |
 
-One of the three home-page runs scored 91 for performance, just above the 90 threshold, while the other two scored 100. That spread is runner noise of the kind [ADR-0005](adr/0005-ci-and-deployment-pipeline.md) expected, and it's why Lighthouse CI asserts on the median. SEO scores exclude the "blocked from indexing" audit, which is skipped until launch.
+One of the three home-page runs scored 91 for performance, just above the 90 threshold, while the other two scored 100. That spread is runner noise of the kind [ADR-0005](adr/0005-ci-and-deployment-pipeline.md) expected, and it's why Lighthouse CI asserts on the median. SEO scores exclude the "blocked from indexing" audit, because previews are always `noindex`.
 
 ### Noticed along the way
 

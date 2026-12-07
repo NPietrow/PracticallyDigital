@@ -30,12 +30,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
       - run: npm test
-      # Indexing stays off until launch (plan 3). The analytics token is a
-      # public repository variable; when it's unset the build has no beacon.
+      # Indexing is on: the live site is open to search engines (launch, plan
+      # 3). PR previews keep it off (ci.yml). Drafts are never built here. The
+      # analytics token is a public repository variable; when it's unset the
+      # build has no beacon.
       - run: npm run build
         env:
           PUBLIC_SHOW_DRAFTS: 'false'
-          PUBLIC_ALLOW_INDEXING: 'false'
+          PUBLIC_ALLOW_INDEXING: 'true'
           PUBLIC_CF_WEB_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_WEB_ANALYTICS_TOKEN }}
       - id: deploy
         uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1
@@ -50,6 +52,9 @@ jobs:
         env:
           PD_DEPLOYED_URL: ${{ steps.deploy.outputs.static_web_app_url }}
           PD_EXPECT_ANALYTICS: ${{ vars.PUBLIC_CF_WEB_ANALYTICS_TOKEN != '' && 'true' || 'false' }}
+          # The live site must have no noindex and a robots.txt that allows
+          # crawling and names the sitemap.
+          PD_EXPECT_INDEXING: 'true'
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
