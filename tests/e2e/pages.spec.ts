@@ -83,6 +83,12 @@ test.describe('About', () => {
     ).toHaveCount(1);
   });
 
+  test('credits Lucide for the icons, linking its licence', async ({ page }) => {
+    const editorial = page.locator('[data-editorial]');
+    await expect(editorial).toContainText('Icons are from Lucide (ISC licence)');
+    await expect(editorial.locator('a[href="https://lucide.dev/license"]')).toHaveCount(1);
+  });
+
   test('keeps the spaces around links and values in its copy', async ({ page }) => {
     const text = (await page.locator('main').textContent())!.replace(/\s+/g, ' ');
     expect(text).toContain('and it times how fast pages load');

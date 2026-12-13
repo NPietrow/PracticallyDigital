@@ -133,6 +133,13 @@ describe('tileSvg', () => {
     expect(tileSvg(grid, t)).toContain(`translate(${cx} ${cy}) scale(1 0.5) rotate(45)`);
   });
 
+  it('colours the icon through currentColor, so filled dots match the stroke', () => {
+    const ink = tileSvg(grid, tile({ icon: ICON }));
+    expect(ink).toContain(`color="${PALETTE.stone}" stroke="currentColor"`);
+    const paper = tileSvg(grid, tile({ kind: 'paper', icon: ICON }));
+    expect(paper).toContain(`color="${PALETTE.ink}" stroke="currentColor"`);
+  });
+
   it('draws no icon group when there is no icon', () => {
     expect(tileSvg(grid, tile())).not.toContain('rotate(45)');
   });

@@ -118,7 +118,7 @@ export function tileSvg(grid: Grid, tile: Tile): string {
     const size = r(half * Math.SQRT2 * 0.58);
     const colour = ink ? PALETTE.stone : PALETTE.ink;
     svg += `<g transform="translate(${cx} ${cy}) scale(1 0.5) rotate(45)">`;
-    svg += `<svg x="${r(-size / 2)}" y="${r(-size / 2)}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${colour}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${tile.icon}</svg>`;
+    svg += `<svg x="${r(-size / 2)}" y="${r(-size / 2)}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" color="${colour}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${tile.icon}</svg>`;
     svg += '</g>';
   }
   return svg;
