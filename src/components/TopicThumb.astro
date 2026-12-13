@@ -1,5 +1,5 @@
 ---
-// A small square picture of a topic's tile, for article cards. Decorative: the
+// A small 3:2 picture of a topic's tile, for article cards. Decorative: the
 // card already names the topic in text. It fills the width its parent gives it.
 import type { TopicSlug } from '../data/taxonomy';
 import { thumbSceneSvg } from '../lib/topic-art';
@@ -16,7 +16,7 @@ const { topic } = Astro.props;
 <style>
   .topic-thumb {
     display: block;
-    aspect-ratio: 1;
+    aspect-ratio: 3 / 2;
     background: var(--stone);
     border: var(--rule);
     border-radius: var(--radius-2);

@@ -3,6 +3,7 @@ import { heroSceneSvg, thumbSceneSvg } from '../../src/lib/topic-art';
 import { ICONS } from '../../src/data/icons';
 import { TOPIC_ICONS } from '../../src/data/visuals';
 import { TOPIC_SLUGS } from '../../src/data/taxonomy';
+import { TILE_SHADES } from '../../src/lib/iso';
 
 const scenes = [
   ['hero', heroSceneSvg],
@@ -45,8 +46,25 @@ describe('scene shapes', () => {
     expect(w / h).toBeGreaterThan(3);
   });
 
-  it('the thumbnail is square', () => {
+  // Framing G, chosen by Nikita on 13 December 2026: a 3:2 close crop.
+  it('the thumbnail is a 3:2 landscape', () => {
     const [, , w, h] = viewBox(thumbSceneSvg('cloud-and-infrastructure'));
-    expect(w).toBe(h);
+    expect(w / h).toBeCloseTo(1.5, 5);
+  });
+
+  it('the thumbnail is cropped close, so the tile fills most of its width but stays whole', () => {
+    const svg = thumbSceneSvg('cloud-and-infrastructure');
+    const [x, y, w, h] = viewBox(svg);
+    // Every tile face (all polygons after the floor's) sits inside the picture.
+    const faces = [...svg.matchAll(/<polygon points="([^"]+)" fill="(#[0-9a-f]+)"/g)]
+      .filter((m) => m[2] !== TILE_SHADES.plane)
+      .flatMap((m) => m[1].split(' ').map((pt) => pt.split(',').map(Number)));
+    const xs = faces.map(([px]) => px);
+    const ys = faces.map(([, py]) => py);
+    expect(Math.min(...xs)).toBeGreaterThanOrEqual(x);
+    expect(Math.max(...xs)).toBeLessThanOrEqual(x + w);
+    expect(Math.min(...ys)).toBeGreaterThanOrEqual(y);
+    expect(Math.max(...ys)).toBeLessThanOrEqual(y + h);
+    expect((Math.max(...xs) - Math.min(...xs)) / w).toBeGreaterThanOrEqual(0.7);
   });
 });
