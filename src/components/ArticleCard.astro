@@ -1,10 +1,12 @@
 ---
-// One article in a listing: main topic and reading time, title, description and date.
-// The title link stretches over the whole card, so the card is one tap target.
+// One article in a listing: main topic tile and reading time, title, description and date.
+// The title link stretches over the whole card, so the card is one tap target
+// (the thumbnail included: it is decorative and sits under the stretched link).
 import type { CollectionEntry } from 'astro:content';
 import { getTopic } from '../data/taxonomy';
 import { readingTime } from '../lib/articles';
 import { longDate, isoDate } from '../lib/dates';
+import TopicThumb from './TopicThumb.astro';
 
 interface Props {
   article: CollectionEntry<'articles'>;
@@ -20,6 +22,9 @@ const minutes = readingTime(article.body ?? '');
 ---
 
 <article class="card" data-article-card>
+  <div class="card__thumb">
+    <TopicThumb topic={data.topics[0]} />
+  </div>
   <p class="label card__meta" data-card-meta>{topicName} / {minutes} min</p>
   <div class="card__main">
     <Heading class="card__title">
@@ -33,34 +38,81 @@ const minutes = readingTime(article.body ?? '');
 </article>
 
 <style>
+  /* Phones: the thumbnail beside the label and title; the description runs full width below. */
   .card {
     position: relative;
     display: grid;
-    gap: var(--space-2);
+    grid-template-columns: minmax(0, 1fr) 4.5rem;
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas:
+      'meta thumb'
+      'title thumb'
+      'desc desc'
+      'date date';
+    column-gap: var(--space-4);
+    row-gap: var(--space-2);
     padding-block: var(--space-5);
     border-top: var(--rule);
   }
 
-  /* Wide screens: metadata in a narrow left column, like the article contents pane. */
-  @media (min-width: 56.25rem) {
-    .card {
-      grid-template-columns: 14rem 1fr;
-      gap: var(--space-5);
-    }
+  .card__thumb {
+    grid-area: thumb;
+    align-self: start;
+  }
 
-    .card__meta {
-      padding-top: 0.4em;
-    }
+  .card__meta {
+    grid-area: meta;
   }
 
   .card__main {
-    display: grid;
-    gap: var(--space-2);
-    max-width: var(--measure);
+    display: contents;
   }
 
   .card__title {
+    grid-area: title;
+    align-self: start;
     font-size: var(--step-2);
+  }
+
+  .card__desc {
+    grid-area: desc;
+    max-width: var(--measure);
+    color: var(--ink-soft);
+  }
+
+  .card__date {
+    grid-area: date;
+    margin-top: var(--space-1);
+  }
+
+  /* Wide screens: thumbnail and metadata in a narrow left column, like the article contents pane. */
+  @media (min-width: 56.25rem) {
+    .card {
+      grid-template-columns: 14rem 1fr;
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        'thumb main'
+        'meta main';
+      gap: var(--space-3) var(--space-5);
+    }
+
+    .card__thumb {
+      width: 6rem;
+    }
+
+    .card__main {
+      grid-area: main;
+      display: grid;
+      align-content: start;
+      gap: var(--space-2);
+      max-width: var(--measure);
+    }
+
+    .card__title,
+    .card__desc,
+    .card__date {
+      grid-area: auto;
+    }
   }
 
   .card__title a {
@@ -77,13 +129,5 @@ const minutes = readingTime(article.body ?? '');
   .card:hover .card__title a {
     text-decoration-color: currentColor;
     text-decoration-thickness: 2px;
-  }
-
-  .card__desc {
-    color: var(--ink-soft);
-  }
-
-  .card__date {
-    margin-top: var(--space-1);
   }
 </style>

@@ -143,6 +143,46 @@ test.describe('Topics index', () => {
   });
 });
 
+test.describe('card thumbnails', () => {
+  for (const path of ['/insights/', '/']) {
+    test(`every card on ${path} has one decorative thumbnail and still one link`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+      const all = await cards(page).all();
+      expect(all.length).toBeGreaterThan(0);
+      for (const card of all) {
+        const thumb = card.locator('[data-topic-thumb]');
+        await expect(thumb).toHaveCount(1);
+        await expect(thumb).toBeVisible();
+        await expect(thumb).toHaveAttribute('aria-hidden', 'true');
+        await expect(card.locator('a')).toHaveCount(1);
+      }
+    });
+  }
+
+  test('clicking a thumbnail opens that card’s article', async ({ page }) => {
+    await page.goto('/insights/');
+    const card = cards(page).nth(1);
+    const href = await card.locator('[data-card-title]').getAttribute('href');
+    // Click where the thumbnail is, as a person would: the card's stretched
+    // title link lies over it, so that link takes the click.
+    const thumb = card.locator('[data-topic-thumb]');
+    await thumb.scrollIntoViewIfNeeded();
+    const box = (await thumb.boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(page).toHaveURL(new RegExp(`${href}$`));
+  });
+
+  test('a thumbnail shows the card’s main topic', async ({ page }) => {
+    await page.goto('/topics/digital-twins/');
+    const thumb = cards(page).first().locator('[data-topic-thumb]');
+    // Lucide's boxes-linked: the digital twins icon.
+    await expect(thumb.locator('path')).not.toHaveCount(0);
+    expect(await thumb.innerHTML()).toContain('M14 6h2a2 2 0 0 1 2 2v5');
+  });
+});
+
 test('listing pages have no horizontal scroll at phone width', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile', 'phone-width check');
   const paths = ['/insights/', '/topics/', '/topics/digital-twins/', '/problems/energy-and-cost/'];

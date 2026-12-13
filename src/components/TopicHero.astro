@@ -1,0 +1,103 @@
+---
+// The automatic article hero (spec: "Article hero"): the main topic's tile and
+// its name. From 40rem it is a wide banner with the name on the right; on
+// phones, a small tile beside the name, so the hero stays short. Both pictures
+// are in the HTML and CSS shows one; they are decorative, so the name, which is
+// real text, carries the meaning.
+import type { TopicSlug } from '../data/taxonomy';
+import { getTopic } from '../data/taxonomy';
+import { heroSceneSvg, thumbSceneSvg } from '../lib/topic-art';
+
+interface Props {
+  topic: TopicSlug;
+}
+
+const { topic } = Astro.props;
+const name = getTopic(topic)?.name ?? topic;
+---
+
+<div class="topic-hero" data-topic-hero>
+  <span class="topic-hero__wide" set:html={heroSceneSvg(topic)} />
+  <span class="topic-hero__compact" set:html={thumbSceneSvg(topic)} />
+  <div class="topic-hero__text">
+    <p class="label">Topic</p>
+    <p class="topic-hero__name">{name}</p>
+  </div>
+</div>
+
+<style>
+  /* Phones: a small tile beside the name. */
+  .topic-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+    margin-bottom: var(--space-6);
+    background: var(--stone);
+    border: var(--rule);
+    border-radius: var(--radius-2);
+    overflow: hidden;
+  }
+
+  .topic-hero__wide {
+    display: none;
+  }
+
+  .topic-hero__compact :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .topic-hero__text {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .topic-hero__name {
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  /* 40rem and up: the wide banner, with the name over its right-hand part. */
+  @media (min-width: 40rem) {
+    .topic-hero {
+      grid-template-columns: 56% minmax(0, 1fr);
+      gap: 0;
+      padding: 0 var(--space-5) 0 0;
+      aspect-ratio: 1200 / 340;
+    }
+
+    .topic-hero__compact {
+      display: none;
+    }
+
+    .topic-hero__wide {
+      display: block;
+      position: absolute;
+      inset: 0;
+    }
+
+    .topic-hero__wide :global(svg) {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .topic-hero__text {
+      position: relative;
+      grid-column: 2;
+    }
+
+    .topic-hero__name {
+      font-size: var(--step-3);
+    }
+  }
+</style>

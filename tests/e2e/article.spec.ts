@@ -220,6 +220,51 @@ test.describe('Figure with a phone version', () => {
   });
 });
 
+test.describe('topic hero', () => {
+  const hero = (page: Page) => page.locator('[data-topic-hero]');
+
+  test('an article without its own hero image gets its main topic tile and name', async ({
+    page,
+  }) => {
+    await page.goto(BETA);
+    await expect(hero(page)).toBeVisible();
+    await expect(hero(page).locator('.topic-hero__name')).toHaveText('Digital twins');
+    await expect(hero(page).locator('.label')).toHaveText('Topic');
+    // One picture shows at a time (wide banner or compact tile), and it is decorative.
+    const pictures = hero(page).locator(':scope > span:visible > svg');
+    await expect(pictures).toHaveCount(1);
+    await expect(pictures).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('sits at the top of the article body, before the text', async ({ page }) => {
+    await page.goto(BETA);
+    await expect(page.locator('.article__body > :first-child')).toHaveAttribute(
+      'data-topic-hero',
+      '',
+    );
+  });
+
+  test('stays short on phones and nothing scrolls sideways', async ({ page }, testInfo) => {
+    test.skip(!isMobile(testInfo.project.name), 'phone layout');
+    await page.goto(BETA);
+    const box = await hero(page).boundingBox();
+    expect(box!.height).toBeLessThanOrEqual(160);
+    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(scrollWidth).toBeLessThanOrEqual(375);
+  });
+
+  test('an article with its own hero image keeps it, with no topic hero', async ({ page }) => {
+    await page.goto(ALPHA);
+    await expect(page.locator('img.article__hero')).toBeVisible();
+    await expect(hero(page)).toHaveCount(0);
+  });
+
+  test('passes axe', async ({ page }) => {
+    await page.goto(BETA);
+    await expectNoA11yViolations(page);
+  });
+});
+
 test('draft article is not built', async ({ page }) => {
   const response = await page.goto('/insights/gamma-draft/');
   expect(response!.status()).toBe(404);
