@@ -84,6 +84,9 @@ const INK_SOFT = '#3C413B';
 const MUTED = '#62675F';
 const SIGNAL = '#F2B705';
 
+// Text going into Pango markup: "&" or "<" in a topic name would break it.
+const escapeMarkup = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
 // One block of text as a transparent PNG layer. `markup` is Pango markup.
 async function textLayer({ markup, fontfile, font, width }) {
   const { data, info } = await sharp({
@@ -125,7 +128,7 @@ for (const topic of TOPICS) {
   topicNames.set(
     topic.slug,
     await textLayer({
-      markup: `<span foreground="${INK}">${topic.name}</span>`,
+      markup: `<span foreground="${INK}">${escapeMarkup(topic.name)}</span>`,
       fontfile: SANS_600,
       font: 'IBM Plex Sans SemiBold 60',
       width: TOPIC_TEXT_W,

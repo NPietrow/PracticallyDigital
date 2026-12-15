@@ -265,7 +265,7 @@ test.describe('topic hero', () => {
 
   test('an article can replace the topic name with its own hero text', async ({ page }) => {
     await page.goto('/insights/delta-old/');
-    await expect(hero(page).locator('.topic-hero__name')).toHaveText('Fixture AI in practice');
+    await expect(hero(page).locator('.topic-hero__name')).toHaveText('Fixture text about infrastructure limits');
     // The topic name moves to the small label, so the hero still says the topic.
     await expect(hero(page).locator('.label')).toHaveText('AI and analytics');
   });
@@ -299,6 +299,24 @@ test.describe('topic hero', () => {
     const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(scrollWidth).toBeLessThanOrEqual(375);
   });
+
+  // The longest hero text the schema allows, with a long word, on narrow phones:
+  // the name must wrap inside the hero, never be cut off, and the hero stays short.
+  for (const width of [375, 320]) {
+    test(`40-character hero text fits a ${width}px phone`, async ({ page }, testInfo) => {
+      test.skip(!isMobile(testInfo.project.name), 'phone layout');
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/insights/delta-old/');
+      const box = (await hero(page).boundingBox())!;
+      expect(box.height).toBeLessThanOrEqual(160);
+      const name = hero(page).locator('.topic-hero__name');
+      const nameBox = (await name.boundingBox())!;
+      expect(nameBox.x + nameBox.width, 'name ends inside the hero').toBeLessThanOrEqual(box.x + box.width);
+      const [scroll, client] = await name.evaluate((el) => [el.scrollWidth, el.clientWidth]);
+      expect(scroll, 'name wider than its box').toBeLessThanOrEqual(client);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    });
+  }
 
   test('an article with its own hero image keeps it, with no topic hero', async ({ page }) => {
     await page.goto(ALPHA);

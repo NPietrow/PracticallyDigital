@@ -48,3 +48,19 @@ Task 4: complete (tests: npm test → 24 files, 313 tests passed; npm run test:e
 - Task 5: Ruling: a topic's PNG is shared by every article on that topic, including one with `heroText` (the PNG says the topic name, not the hero text) — per-article PNGs would need the build or a script run per article — cost if wrong: a per-article preview later.
 - Task 5: the e2e og:image test for beta was written before the layout change but not run red on its own; before the change beta's og:image was og-default.png, which the test's pattern doesn't match. The unit test was watched red ("public/og/data-foundations.png is missing: run npm run og"). Extra test: each PNG is under 300 KB (they are about 36 KB). Looked at the cloud and AI PNGs after each render.
 Task 5: complete (tests: npm test → 25 files, 327 tests passed; npm run test:e2e → 227 passed, 16 skipped (other viewport); astro check → 0 errors)
+
+## Milestone A (15 December 2026)
+
+- Step 1: full suite after Task 5: npm test → 327 passed; npm run test:e2e → 227 passed, 16 skipped; astro check → 0 errors.
+- Step 2: browser check on the real build at 1280px and 375px: home boxes, /insights/ cards, both articles, a topic page and a problem page. Phone hero 106px tall, no sideways scroll at 375px; both articles' og:image point at their topic PNG.
+- Step 3: fresh code review (f6d1203..132e201): 0 Critical, 2 Important, 7 Minor; "With fixes". Dispositions:
+  - Important 1, licence credit: FIXED. LICENSE-lucide.txt (complete all along) puts Feather-derived icons under MIT too; three of ours are among them (database; circle-help and triangle-alert, listed as help-circle and alert-triangle). The About credit now names both licences, and icons.ts says which three. The Task 2 ruling "Its LICENSE is ISC" was incomplete. Tests: the About credit (RED→GREEN), and a guard that the licence file holds the MIT text and lists those three.
+  - Important 2, phone hero with a long name not pinned: FIXED. Delta's heroText is now 40 characters with a long word ("Fixture text about infrastructure limits"); new tests at 375px and 320px check the hero stays ≤160px, the name ends inside the hero and isn't wider than its box. The plan's Review Focus 1 was wrong that beta pinned it (beta's topic name is short).
+  - Minor 3, 320px: FIXED, and worse than reported. At 320px /topics/cloud-and-infrastructure/ scrolled sideways (header 337px): `overflow-wrap: break-word` doesn't shrink a box's minimum width, so the tile plus "infrastructure" set it. And in the phone hero a long name was cut off by `overflow: hidden` (name right edge 319 against the hero's 304). Fix: the listing title row wraps (h1 `flex: 1 1 12rem`), so under about 340px the heading goes under the tile; the hero's text column is `minmax(0, 1fr)` and under 22.5rem the hero uses a 5.5rem tile and step-1 name. New test: every topic and problem page at 320px (RED: 337 → GREEN). Checked in the browser at 320, 360 (still side by side) and 1280.
+  - Minor 4, heroText comment: FIXED (now names the tests that pin it).
+  - Minor 5, Pango escaping: FIXED (`escapeMarkup`; the six PNGs come out byte-identical).
+  - Minor 8, hero label contrast over the floor: FIXED, the label in the hero is ink-soft.
+  - Minor 6, PNGs can go stale silently: OPEN, for PR B, which adds more generated art (a manifest of scene hashes checked by the test).
+  - Minor 7, og script repeats the colours and has the TOPIC_TEXT_W check: OPEN, tidy-up; behaviour is right and pinned by the byte-identical og-default.png.
+  - Minor 9, each card inlines its whole floor (1.4–2.3 KB): OPEN until Insights has a few dozen articles; gzip makes it cheap now.
+- After the fixes: npm test → 328 passed; npm run test:e2e → 230 passed, 19 skipped; astro check → 0 errors.

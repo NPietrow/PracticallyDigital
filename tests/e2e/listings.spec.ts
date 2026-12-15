@@ -249,6 +249,18 @@ test.describe('icons on topics and problems', () => {
     expect(scrollWidth).toBeLessThanOrEqual(375);
   });
 
+  // 320px is the narrowest width WCAG's reflow rule covers.
+  test('every topic and problem heading fits a 320px phone', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile', 'phone-width check');
+    await page.setViewportSize({ width: 320, height: 800 });
+    for (const path of Object.keys(expected)) {
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(320);
+      const [scroll, client] = await page.locator('h1').evaluate((el) => [el.scrollWidth, el.clientWidth]);
+      expect(scroll, `${path} heading wider than its box`).toBeLessThanOrEqual(client);
+    }
+  });
+
   for (const path of ['/', '/topics/', '/topics/data-foundations/', '/problems/unplanned-downtime/']) {
     test(`${path} passes axe with the icons`, async ({ page }) => {
       await page.goto(path);

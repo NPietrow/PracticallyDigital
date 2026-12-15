@@ -81,14 +81,18 @@ const { label, title, lede, description, path, articles, current, empty, visual 
     padding-block: var(--space-8) var(--space-9);
   }
 
+  /* The row may wrap: on the narrowest phones the heading moves under the
+     picture rather than pushing the page wider than the screen. */
   .listing__title {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-4);
     margin-top: var(--space-4);
   }
 
   .listing__title h1 {
+    flex: 1 1 12rem;
     min-width: 0;
     max-width: 20ch;
     overflow-wrap: break-word;

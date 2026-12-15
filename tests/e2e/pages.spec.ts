@@ -85,7 +85,9 @@ test.describe('About', () => {
 
   test('credits Lucide for the icons, linking its licence', async ({ page }) => {
     const editorial = page.locator('[data-editorial]');
-    await expect(editorial).toContainText('Icons are from Lucide (ISC licence)');
+    await expect(editorial).toContainText(
+      'Icons are from Lucide (ISC licence); three of them come from Feather (MIT licence).',
+    );
     await expect(editorial.locator('a[href="https://lucide.dev/license"]')).toHaveCount(1);
   });
 

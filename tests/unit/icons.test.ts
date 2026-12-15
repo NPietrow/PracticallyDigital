@@ -46,6 +46,17 @@ describe('Lucide licence', () => {
     expect(existsSync('src/data/LICENSE-lucide.txt')).toBe(true);
     expect(readFileSync('src/data/LICENSE-lucide.txt', 'utf8')).toContain('ISC');
   });
+
+  // Three of the icons come from Feather, so they are under Feather's MIT
+  // licence too. The licence lists them by their old Lucide names.
+  it('includes Feather’s MIT licence, which covers database, circle-help and triangle-alert', () => {
+    const licence = readFileSync('src/data/LICENSE-lucide.txt', 'utf8');
+    expect(licence).toContain('The MIT License (MIT) (for the icons listed above)');
+    const feather = licence.split('derived from the Feather project:')[1].split('The MIT License')[0];
+    for (const formerName of ['database', 'help-circle', 'alert-triangle']) {
+      expect(feather.split(',').map((s) => s.trim())).toContain(formerName);
+    }
+  });
 });
 
 describe('Icon', () => {

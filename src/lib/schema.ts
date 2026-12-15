@@ -51,7 +51,8 @@ export function buildArticleSchema<H extends z.ZodType>(heroImage: H) {
       heroAlt: z.string().optional(),
       // Replaces the topic name in the automatic topic hero, e.g. "Practical AI
       // for industry"; the topic name then moves to the small label above it.
-      // 40 characters keeps it to three lines at the hero's narrowest.
+      // 40 characters keeps it to three lines on the wide banner and the hero
+      // under 160px tall on phones (tests: '40-character hero text fits').
       heroText: z
         .string()
         .trim()

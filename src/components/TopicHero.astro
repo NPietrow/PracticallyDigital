@@ -56,10 +56,19 @@ const name = getTopic(topic)?.name ?? topic;
     aspect-ratio: 3 / 2;
   }
 
+  /* minmax(0, 1fr): the column may be narrower than the longest word, so a
+     word too long for the space wraps inside the hero instead of being cut off. */
   .topic-hero__text {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-1);
     min-width: 0;
+  }
+
+  /* Darker than the usual muted label: on the wide banner it sits over the
+     floor and its grid lines, which axe can't check for contrast. */
+  .topic-hero__text .label {
+    color: var(--ink-soft);
   }
 
   .topic-hero__name {
@@ -68,6 +77,19 @@ const name = getTopic(topic)?.name ?? topic;
     line-height: 1.15;
     color: var(--ink);
     overflow-wrap: break-word;
+  }
+
+  /* The narrowest phones (under 360px): a smaller tile and name, so a word
+     like "infrastructure" still fits on one line. */
+  @media (max-width: 22.49rem) {
+    .topic-hero {
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      gap: var(--space-3);
+    }
+
+    .topic-hero__name {
+      font-size: var(--step-1);
+    }
   }
 
   /* 40rem and up: the wide banner, with the name over its right-hand part. */
