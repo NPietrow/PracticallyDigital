@@ -1,7 +1,10 @@
 ---
-// A grid of topics or problems, each a box with its name (a link) and description.
-// Used on the Topics index and the homepage.
+// A grid of topics or problems, each a box with its icon, name (a link) and description.
+// Used on the Topics index and the homepage. The icon is decorative: the name says it.
 import type { Term } from '../data/taxonomy';
+import type { IconName } from '../data/icons';
+import { PROBLEM_ICONS, TOPIC_ICONS } from '../data/visuals';
+import Icon from './Icon.astro';
 
 interface Props {
   terms: readonly Term[];
@@ -9,15 +12,21 @@ interface Props {
   base: string;
   /** Identifies the list for tests: "topics" or "problems". */
   list: string;
+  /** Which icon list to draw from. */
+  kind: 'topic' | 'problem';
 }
 
-const { terms, base, list } = Astro.props;
+const { terms, base, list, kind } = Astro.props;
+const icons: Record<string, IconName> = kind === 'topic' ? TOPIC_ICONS : PROBLEM_ICONS;
 ---
 
 <ul class="terms" data-term-list={list}>
   {
     terms.map((t) => (
       <li class="term" data-term>
+        <span class="term__icon" data-term-icon={icons[t.slug]} aria-hidden="true">
+          <Icon name={icons[t.slug]} size={22} />
+        </span>
         <h3 class="term__name">
           <a href={`${base}${t.slug}/`}>{t.name}</a>
         </h3>
@@ -52,6 +61,18 @@ const { terms, base, list } = Astro.props;
 
   .term:hover {
     border-color: var(--ink);
+  }
+
+  /* The icon in a 40px stone circle at the top left, as in the mockup. */
+  .term__icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: var(--space-1);
+    border-radius: 50%;
+    background: var(--stone);
+    color: var(--ink);
   }
 
   .term__name {

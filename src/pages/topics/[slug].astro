@@ -1,14 +1,14 @@
 ---
 // One page per topic, built even when no article covers it yet.
 import ListingLayout from '../../layouts/ListingLayout.astro';
-import { TOPICS, type Term } from '../../data/taxonomy';
+import { TOPICS } from '../../data/taxonomy';
 import { getPublishedArticles, byTopic, countGuides } from '../../lib/articles';
 
 export function getStaticPaths() {
   return TOPICS.map((term) => ({ params: { slug: term.slug }, props: { term } }));
 }
 
-const { term } = Astro.props as { term: Term };
+const { term } = Astro.props as { term: (typeof TOPICS)[number] };
 const articles = byTopic(await getPublishedArticles(), term.slug);
 ---
 
@@ -20,6 +20,7 @@ const articles = byTopic(await getPublishedArticles(), term.slug);
   path={`/topics/${term.slug}/`}
   articles={articles}
   current={term.slug}
+  visual={{ kind: 'topic', slug: term.slug }}
   empty={{
     heading: 'No guides on this topic yet',
     body: 'Pick another topic above, or go back to the full list.',

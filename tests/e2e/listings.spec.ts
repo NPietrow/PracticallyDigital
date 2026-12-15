@@ -1,5 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { expectNoA11yViolations } from './helpers/axe';
+import { PROBLEMS, TOPICS } from '../../src/data/taxonomy';
+import { PROBLEM_ICONS, TOPIC_ICONS } from '../../src/data/visuals';
 
 // Fixture dates: alpha 20 Oct 2026, beta 5 Oct 2026, delta 1 Mar 2026; gamma is a draft.
 const ALPHA = 'Fixture alpha on data quality for test runs';
@@ -181,6 +183,78 @@ test.describe('card thumbnails', () => {
     await expect(thumb.locator('path')).not.toHaveCount(0);
     expect(await thumb.innerHTML()).toContain('M14 6h2a2 2 0 0 1 2 2v5');
   });
+});
+
+test.describe('icons on topics and problems', () => {
+  const expected: Record<string, string> = {
+    ...Object.fromEntries(Object.entries(TOPIC_ICONS).map(([s, i]) => [`/topics/${s}/`, i])),
+    ...Object.fromEntries(Object.entries(PROBLEM_ICONS).map(([s, i]) => [`/problems/${s}/`, i])),
+  };
+
+  for (const path of ['/', '/topics/']) {
+    test(`every box on ${path} has its own decorative icon and still one link`, async ({ page }) => {
+      await page.goto(path);
+      const boxes = await page.locator('[data-term]').all();
+      expect(boxes.length).toBe(TOPICS.length + PROBLEMS.length);
+      for (const box of boxes) {
+        const href = (await box.locator('a').getAttribute('href'))!;
+        const icon = box.locator('[data-term-icon]');
+        await expect(icon).toHaveCount(1);
+        await expect(icon).toBeVisible();
+        await expect(icon).toHaveAttribute('aria-hidden', 'true');
+        await expect(icon, href).toHaveAttribute('data-term-icon', expected[href]);
+        await expect(box.locator('a')).toHaveCount(1);
+      }
+    });
+  }
+
+  test('a topic page shows its tile beside the heading', async ({ page }) => {
+    await page.goto('/topics/data-foundations/');
+    const visual = page.locator('[data-listing-visual]');
+    await expect(visual).toHaveCount(1);
+    await expect(visual).toBeVisible();
+    await expect(visual).toHaveAttribute('data-listing-visual', 'topic');
+    await expect(visual.locator('[data-topic-thumb]')).toHaveCount(1);
+    await expect(visual).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('a problem page shows its icon beside the heading', async ({ page }) => {
+    await page.goto('/problems/unplanned-downtime/');
+    const visual = page.locator('[data-listing-visual]');
+    await expect(visual).toHaveCount(1);
+    await expect(visual).toBeVisible();
+    await expect(visual).toHaveAttribute('data-listing-visual', 'problem');
+    await expect(visual.locator('svg')).toHaveAttribute('data-icon', 'clock-alert');
+    await expect(visual).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('the heading and the picture sit side by side', async ({ page }) => {
+    await page.goto('/problems/unplanned-downtime/');
+    const pic = (await page.locator('[data-listing-visual]').boundingBox())!;
+    const h1 = (await page.getByRole('heading', { level: 1 }).boundingBox())!;
+    expect(pic.x + pic.width).toBeLessThanOrEqual(h1.x);
+    expect(pic.y).toBeLessThan(h1.y + h1.height);
+    expect(pic.y + pic.height).toBeGreaterThan(h1.y);
+  });
+
+  test('Insights has no picture beside its heading', async ({ page }) => {
+    await page.goto('/insights/');
+    await expect(page.locator('[data-listing-visual]')).toHaveCount(0);
+  });
+
+  test('the longest topic name fits a phone without sideways scroll', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile', 'phone-width check');
+    await page.goto('/topics/cloud-and-infrastructure/');
+    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(scrollWidth).toBeLessThanOrEqual(375);
+  });
+
+  for (const path of ['/', '/topics/', '/topics/data-foundations/', '/problems/unplanned-downtime/']) {
+    test(`${path} passes axe with the icons`, async ({ page }) => {
+      await page.goto(path);
+      await expectNoA11yViolations(page);
+    });
+  }
 });
 
 test('listing pages have no horizontal scroll at phone width', async ({ page }, testInfo) => {

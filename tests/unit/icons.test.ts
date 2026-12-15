@@ -67,6 +67,10 @@ describe('Icon', () => {
     expect(html).toContain(ICONS.database);
   });
 
+  it('names its icon in data-icon, so pages can be checked for the right one', async () => {
+    expect(await render({ name: 'clock-alert' })).toContain('data-icon="clock-alert"');
+  });
+
   it('is 24px by default and takes a size and a class', async () => {
     expect(await render({ name: 'zap' })).toMatch(/width="24" height="24"/);
     const html = await render({ name: 'zap', size: 40, class: 'term-icon' });

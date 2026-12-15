@@ -1,9 +1,15 @@
 ---
 // A list of articles under a heading: Insights, and each topic and problem page.
 // The filter chips sit above the list; an empty list shows EmptyState instead.
+// Topic pages show the topic's tile beside the heading, problem pages the
+// problem's icon; both are decorative, since the heading names them.
 import type { CollectionEntry } from 'astro:content';
+import type { ProblemSlug, TopicSlug } from '../data/taxonomy';
+import { PROBLEM_ICONS } from '../data/visuals';
 import BaseLayout from './BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
+import Icon from '../components/Icon.astro';
+import TopicThumb from '../components/TopicThumb.astro';
 import EmptyState from '../components/EmptyState.astro';
 import FilterChips from '../components/FilterChips.astro';
 
@@ -19,16 +25,34 @@ interface Props {
   /** Topic or problem slug whose chip is marked current. */
   current?: string;
   empty: { heading: string; body: string; linkHref?: string; linkText?: string };
+  /** The picture beside the heading: a topic's tile or a problem's icon. */
+  visual?: { kind: 'topic'; slug: TopicSlug } | { kind: 'problem'; slug: ProblemSlug };
 }
 
-const { label, title, lede, description, path, articles, current, empty } = Astro.props;
+const { label, title, lede, description, path, articles, current, empty, visual } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description} path={path}>
   <div class="wrap listing">
     <header class="listing__head">
       <p class="label">{label}</p>
-      <h1>{title}</h1>
+      <div class="listing__title">
+        {
+          visual?.kind === 'topic' && (
+            <div class="listing__visual listing__visual--topic" data-listing-visual="topic" aria-hidden="true">
+              <TopicThumb topic={visual.slug} />
+            </div>
+          )
+        }
+        {
+          visual?.kind === 'problem' && (
+            <div class="listing__visual listing__visual--problem" data-listing-visual="problem" aria-hidden="true">
+              <Icon name={PROBLEM_ICONS[visual.slug]} size={28} />
+            </div>
+          )
+        }
+        <h1>{title}</h1>
+      </div>
       <p class="listing__lede">{lede}</p>
     </header>
 
@@ -57,9 +81,52 @@ const { label, title, lede, description, path, articles, current, empty } = Astr
     padding-block: var(--space-8) var(--space-9);
   }
 
-  .listing__head h1 {
+  .listing__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
     margin-top: var(--space-4);
+  }
+
+  .listing__title h1 {
+    min-width: 0;
     max-width: 20ch;
+    overflow-wrap: break-word;
+  }
+
+  .listing__visual {
+    flex: none;
+  }
+
+  .listing__visual--topic {
+    width: 6rem;
+  }
+
+  /* The page is stone, so the icon sits in a white circle. */
+  .listing__visual--problem {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--paper);
+    border: var(--rule);
+    color: var(--ink);
+  }
+
+  @media (min-width: 56.25rem) {
+    .listing__title {
+      gap: var(--space-5);
+    }
+
+    .listing__visual--topic {
+      width: 9rem;
+    }
+
+    .listing__visual--problem {
+      width: 4.5rem;
+      height: 4.5rem;
+    }
   }
 
   .listing__lede {

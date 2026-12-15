@@ -29,7 +29,7 @@ const latest = (await getPublishedArticles()).slice(0, 3);
       <h2 id="problems-heading">Start with a problem</h2>
       <p>Pick the problem closest to yours and see which guides deal with it.</p>
     </div>
-    <TermGrid terms={PROBLEMS} base="/problems/" list="problems" />
+    <TermGrid terms={PROBLEMS} base="/problems/" list="problems" kind="problem" />
   </section>
 
   <section class="wrap home-section" data-home-section="topics" aria-labelledby="topics-heading">
@@ -37,7 +37,7 @@ const latest = (await getPublishedArticles()).slice(0, 3);
       <h2 id="topics-heading">Explore a technology</h2>
       <p>Already have a technology in mind? Start there.</p>
     </div>
-    <TermGrid terms={TOPICS} base="/topics/" list="topics" />
+    <TermGrid terms={TOPICS} base="/topics/" list="topics" kind="topic" />
   </section>
 
   <section class="wrap home-section" data-home-section="latest" aria-labelledby="latest-heading">

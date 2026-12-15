@@ -2,11 +2,11 @@
 // The two ways into the guides: by technology (topics) and by problem.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TermGrid from '../../components/TermGrid.astro';
-import { TOPICS, PROBLEMS } from '../../data/taxonomy';
+import { TOPICS, PROBLEMS, type Term } from '../../data/taxonomy';
 
-const sections = [
-  { id: 'by-technology', heading: 'By technology', list: 'topics', base: '/topics/', terms: TOPICS },
-  { id: 'by-problem', heading: 'By problem', list: 'problems', base: '/problems/', terms: PROBLEMS },
+const sections: { id: string; heading: string; list: string; kind: 'topic' | 'problem'; base: string; terms: readonly Term[] }[] = [
+  { id: 'by-technology', heading: 'By technology', list: 'topics', kind: 'topic', base: '/topics/', terms: TOPICS },
+  { id: 'by-problem', heading: 'By problem', list: 'problems', kind: 'problem', base: '/problems/', terms: PROBLEMS },
 ];
 ---
 
@@ -30,7 +30,7 @@ const sections = [
           <h2 class="topics__heading" id={s.id}>
             {s.heading}
           </h2>
-          <TermGrid terms={s.terms} base={s.base} list={s.list} />
+          <TermGrid terms={s.terms} base={s.base} list={s.list} kind={s.kind} />
         </section>
       ))
     }
