@@ -130,6 +130,33 @@ test('wide figure is wider than the paragraph column on desktop', async ({ page 
   expect(figure!.width).toBeGreaterThan(para!.width + 50);
 });
 
+// One reading column (Nikita, 15 December 2026): the gist, the hero, the text and
+// ordinary figures share one width and left edge; only wide figures are wider.
+test.describe('one reading column on desktop', () => {
+  const box = async (page: Page, selector: string) =>
+    (await page.locator(selector).first().boundingBox())!;
+
+  for (const [name, path, hero] of [
+    ['topic hero', BETA, '[data-topic-hero]'],
+    ['hero image', ALPHA, 'img.article__hero'],
+  ] as const) {
+    test(`the gist, the ${name}, the text and an ordinary figure line up`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(isMobile(testInfo.project.name), 'desktop layout');
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page.goto(path);
+      const para = await box(page, '[data-prose] > p');
+      for (const selector of ['[data-gist]', hero, '[data-prose] figure:not([data-size="wide"])']) {
+        if ((await page.locator(selector).count()) === 0) continue;
+        const b = await box(page, selector);
+        expect(Math.round(b.x), `${selector} left edge`).toBe(Math.round(para.x));
+        expect(Math.round(b.width), `${selector} width`).toBe(Math.round(para.width));
+      }
+    });
+  }
+});
+
 test('contents pane stays in view while reading on desktop', async ({ page }, testInfo) => {
   test.skip(isMobile(testInfo.project.name), 'desktop layout');
   await page.goto(ALPHA);

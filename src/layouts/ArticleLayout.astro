@@ -107,7 +107,7 @@ const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
             src={data.heroImage}
             alt={data.heroAlt ?? ''}
             widths={[640, 960, 1280, 1600]}
-            sizes="(min-width: 76rem) 57rem, (min-width: 56.25rem) calc(100vw - 21rem), 100vw"
+            sizes="(min-width: 63rem) 42rem, (min-width: 56.25rem) calc(100vw - 21rem), (min-width: 46rem) 42rem, 100vw"
             loading="eager"
             fetchpriority="high"
           />
@@ -162,8 +162,10 @@ const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     min-width: 0;
   }
 
+  /* On the reading column, like the text; only wide figures are wider. */
   .article__hero {
     width: 100%;
+    max-width: var(--measure);
     height: auto;
     margin-bottom: var(--space-6);
     border: var(--rule);

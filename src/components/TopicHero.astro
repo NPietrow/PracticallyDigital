@@ -33,6 +33,7 @@ const name = getTopic(topic)?.name ?? topic;
   .topic-hero {
     position: relative;
     display: grid;
+    max-width: var(--measure); /* the reading column, like the text */
     grid-template-columns: 7.5rem minmax(0, 1fr);
     align-items: center;
     gap: var(--space-4);
