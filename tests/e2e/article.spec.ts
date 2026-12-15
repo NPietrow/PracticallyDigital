@@ -236,6 +236,13 @@ test.describe('topic hero', () => {
     await expect(pictures).toHaveAttribute('aria-hidden', 'true');
   });
 
+  test('an article can replace the topic name with its own hero text', async ({ page }) => {
+    await page.goto('/insights/delta-old/');
+    await expect(hero(page).locator('.topic-hero__name')).toHaveText('Fixture AI in practice');
+    // The topic name moves to the small label, so the hero still says the topic.
+    await expect(hero(page).locator('.label')).toHaveText('AI and analytics');
+  });
+
   test('sits at the top of the article body, before the text', async ({ page }) => {
     await page.goto(BETA);
     await expect(page.locator('.article__body > :first-child')).toHaveAttribute(

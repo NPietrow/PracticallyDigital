@@ -158,7 +158,7 @@ export function lintArticle(source: string, opts: { topics: string[] }): LintIss
   const add = (rule: LintRule, line: number, message: string) => issues.push({ rule, line, message });
 
   const fm = frontMatter(lines);
-  for (const key of ['title', 'description', 'gist']) {
+  for (const key of ['title', 'description', 'gist', 'heroText']) {
     const value = fm.data?.[key];
     if (typeof value !== 'string') continue;
     const line = lines.findIndex((l, i) => i < fm.end && l.startsWith(`${key}:`)) + 1;

@@ -112,7 +112,7 @@ const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
             fetchpriority="high"
           />
         ) : (
-          <TopicHero topic={data.topics[0]} />
+          <TopicHero topic={data.topics[0]} text={data.heroText} />
         )
       }
       <div class="prose" data-prose>

@@ -14,6 +14,7 @@ reviewed: 2026-11-20 # optional; the last full fact-check, shown as "last review
 topics: [data-foundations] # 1 to 3 slugs from src/data/taxonomy.ts, main topic first
 problems: [untrusted-data] # 0 to 3 slugs from src/data/taxonomy.ts
 draft: false # optional; true only to park unfinished work on main (it is then not built)
+# heroText: Practical AI for industry # optional; replaces the topic name in the automatic hero, up to 40 characters
 # heroImage: ./images/<slug>-hero.png # optional; none at launch (plan 3, decision 5)
 # heroAlt: Describe the image for someone who can't see it # required if heroImage is set
 ---

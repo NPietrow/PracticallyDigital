@@ -1,6 +1,7 @@
 ---
 // The automatic article hero (spec: "Article hero"): the main topic's tile and
-// its name. From 40rem it is a wide banner with the name on the right; on
+// its name. An article's heroText replaces the name, and the topic name then
+// becomes the small label, so the hero still says which topic it is. From 40rem it is a wide banner with the name on the right; on
 // phones, a small tile beside the name, so the hero stays short. Both pictures
 // are in the HTML and CSS shows one; they are decorative, so the name, which is
 // real text, carries the meaning.
@@ -10,9 +11,11 @@ import { heroSceneSvg, thumbSceneSvg } from '../lib/topic-art';
 
 interface Props {
   topic: TopicSlug;
+  /** Replaces the topic name, from the article's heroText. */
+  text?: string;
 }
 
-const { topic } = Astro.props;
+const { topic, text } = Astro.props;
 const name = getTopic(topic)?.name ?? topic;
 ---
 
@@ -20,8 +23,8 @@ const name = getTopic(topic)?.name ?? topic;
   <span class="topic-hero__wide" set:html={heroSceneSvg(topic)} />
   <span class="topic-hero__compact" set:html={thumbSceneSvg(topic)} />
   <div class="topic-hero__text">
-    <p class="label">Topic</p>
-    <p class="topic-hero__name">{name}</p>
+    <p class="label">{text ? name : 'Topic'}</p>
+    <p class="topic-hero__name">{text ?? name}</p>
   </div>
 </div>
 

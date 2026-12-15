@@ -240,6 +240,12 @@ describe('lintArticle', () => {
     ]);
   });
 
+  it('the hero text is published prose, so its spelling is checked', () => {
+    const issues = only(lint(article('Body.', { heroText: 'Color sensors' })), 'spelling');
+    expect(issues).toHaveLength(1);
+    expect(issues[0].message).toContain('colour');
+  });
+
   it('American spellings in prose are reported', () => {
     const issues = only(lint(article('We optimize the color of the line.')), 'spelling');
     expect(issues).toHaveLength(2);
