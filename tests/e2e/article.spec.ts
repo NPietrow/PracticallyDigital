@@ -270,6 +270,19 @@ test.describe('topic hero', () => {
     await expect(hero(page).locator('.label')).toHaveText('AI and analytics');
   });
 
+  test('an article without its own image shares its topic’s preview image', async ({ page }) => {
+    await page.goto(BETA);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      /^https:\/\/practicallydigital\.co\.uk\/og\/digital-twins\.png$/,
+    );
+  });
+
+  test('an article with its own image shares that image as a JPEG', async ({ page }) => {
+    await page.goto(ALPHA);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\.jpg$/);
+  });
+
   test('sits at the top of the article body, before the text', async ({ page }) => {
     await page.goto(BETA);
     await expect(page.locator('.article__body > :first-child')).toHaveAttribute(
