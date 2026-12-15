@@ -49,10 +49,24 @@ export function buildArticleSchema<H extends z.ZodType>(heroImage: H) {
       draft: z.boolean().default(false),
       heroImage: heroImage.optional(),
       heroAlt: z.string().optional(),
+      // Replaces the topic name in the automatic topic hero, e.g. "Practical AI
+      // for industry"; the topic name then moves to the small label above it.
+      // 40 characters keeps it to three lines on the wide banner and the hero
+      // under 160px tall on phones (tests: '40-character hero text fits').
+      heroText: z
+        .string()
+        .trim()
+        .min(1, 'heroText cannot be empty; leave it out to show the topic name.')
+        .max(40, 'heroText must be 40 characters or fewer, so it fits the hero.')
+        .optional(),
     })
     .refine((data) => !data.heroImage || (data.heroAlt && data.heroAlt.trim().length > 0), {
       message: 'heroAlt is required when heroImage is set (describe the image for screen readers).',
       path: ['heroAlt'],
+    })
+    .refine((data) => !(data.heroImage && data.heroText), {
+      message: 'heroText only changes the automatic topic hero; an article with heroImage shows its image instead.',
+      path: ['heroText'],
     });
 }
 

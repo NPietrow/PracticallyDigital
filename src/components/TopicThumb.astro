@@ -1,0 +1,31 @@
+---
+// A small 3:2 picture of a topic's tile, for article cards. Decorative: the
+// card already names the topic in text. It fills the width its parent gives it.
+import type { TopicSlug } from '../data/taxonomy';
+import { thumbSceneSvg } from '../lib/topic-art';
+
+interface Props {
+  topic: TopicSlug;
+}
+
+const { topic } = Astro.props;
+---
+
+<span class="topic-thumb" data-topic-thumb aria-hidden="true" set:html={thumbSceneSvg(topic)} />
+
+<style>
+  .topic-thumb {
+    display: block;
+    aspect-ratio: 3 / 2;
+    background: var(--stone);
+    border: var(--rule);
+    border-radius: var(--radius-2);
+    overflow: hidden;
+  }
+
+  .topic-thumb :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

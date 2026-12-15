@@ -1,17 +1,22 @@
-// Makes public/og-default.png, the 1200x630 social preview image used by pages
-// without a hero image. Run it with `npm run og` after changing the design,
-// then commit the PNG. The site build never runs this.
+// Makes the 1200x630 social preview images: public/og-default.png, used by
+// pages that aren't articles, and public/og/<topic>.png, one per topic, used by
+// articles without their own hero image. Run it with `npm run og` after changing
+// the design or adding a topic, then commit the PNGs. The site build never runs
+// this; tests/unit/og-images.test.ts fails if a topic has no PNG.
 //
 // Shapes are drawn from inline SVG. Text is drawn by sharp's text renderer with
 // the same IBM Plex files the site self-hosts (Fontsource), so the image doesn't
 // depend on which fonts happen to be installed on the machine that runs it.
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import sharp from 'sharp';
+// The site's own drawing code and topic list, loaded through Node's type stripping.
+import { heroSceneSvg } from '../src/lib/topic-art.ts';
+import { TOPICS } from '../src/data/taxonomy.ts';
 
 // sharp's text renderer can't read web fonts, and Fontsource ships only .woff
 // and .woff2. A .woff file is a TrueType font with each table zlib-compressed,
@@ -79,6 +84,9 @@ const INK_SOFT = '#3C413B';
 const MUTED = '#62675F';
 const SIGNAL = '#F2B705';
 
+// Text going into Pango markup: "&" or "<" in a topic name would break it.
+const escapeMarkup = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
 // One block of text as a transparent PNG layer. `markup` is Pango markup.
 async function textLayer({ markup, fontfile, font, width }) {
   const { data, info } = await sharp({
@@ -111,6 +119,28 @@ const wordmark = await textLayer({
   font: 'IBM Plex Sans SemiBold 112',
 });
 
+// The topic images' SemiBold text is drawn here, before any Regular text:
+// once sharp's text renderer has loaded the Regular file, "SemiBold" comes
+// out Regular (seen on 15 December 2026), so the order matters.
+const TOPIC_TEXT_W = 1200 - 650 - LEFT; // W - TEXT_LEFT - LEFT, set out below
+const topicNames = new Map();
+for (const topic of TOPICS) {
+  topicNames.set(
+    topic.slug,
+    await textLayer({
+      markup: `<span foreground="${INK}">${escapeMarkup(topic.name)}</span>`,
+      fontfile: SANS_600,
+      font: 'IBM Plex Sans SemiBold 60',
+      width: TOPIC_TEXT_W,
+    }),
+  );
+}
+const smallWordmark = await textLayer({
+  markup: `<span foreground="${INK}">practically</span><span foreground="${SIGNAL}">/</span><span foreground="${INK}">digital</span>`,
+  fontfile: SANS_600,
+  font: 'IBM Plex Sans SemiBold 36',
+});
+
 const tagline = await textLayer({
   markup: `<span foreground="${INK_SOFT}">Plain-English guides to data, AI, digital twins, IoT and cloud for UK industrial leaders.</span>`,
   fontfile: SANS_400,
@@ -135,5 +165,60 @@ await sharp(background)
   .png({ compressionLevel: 9 })
   .toFile(OUT);
 
-rmSync(fontDir, { recursive: true, force: true });
 console.log(`Wrote ${OUT} (${W}x${H})`);
+
+// ---------- One image per topic ----------
+// The article hero's scene on the left, "TOPIC" and the topic name on the
+// right (as on the article page), and the wordmark and domain along the bottom.
+const OG_DIR = fileURLToPath(new URL('../public/og/', import.meta.url));
+mkdirSync(OG_DIR, { recursive: true });
+
+const SCENE_TOP = 20; // just under the ink band
+const SCENE_H = H - 104 - 24 - SCENE_TOP; // down to a little above the footer rule
+const SHIFT = 200; // the scene moves left by this much, giving the text room
+const TEXT_LEFT = 650; // clear of the tile, which ends near x 590 after the shift
+if (W - TEXT_LEFT - LEFT !== TOPIC_TEXT_W) throw new Error('TOPIC_TEXT_W is out of date');
+
+// The scene keeps its own slice framing (the tile whole, the floor running off
+// the edges), drawn wider than the image and cut so it sits SHIFT further left.
+const scene = async (slug) =>
+  sharp(Buffer.from(heroSceneSvg(slug).replace('<svg ', `<svg width="${W + SHIFT}" height="${SCENE_H}" `)))
+    .extract({ left: SHIFT, top: 0, width: W, height: SCENE_H })
+    .png()
+    .toBuffer();
+
+const topicBackground = Buffer.from(`
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
+  <rect width="${W}" height="${H}" fill="${STONE}"/>
+  <rect x="${LEFT}" y="${H - 104}" width="${W - LEFT * 2}" height="2" fill="${STONE_LINE}"/>
+</svg>`);
+const band = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="20"><rect width="${W}" height="20" fill="${INK}"/></svg>`);
+
+const topicLabel = await textLayer({
+  markup: `<span foreground="${MUTED}" letter_spacing="2048">TOPIC</span>`,
+  fontfile: MONO_400,
+  font: 'IBM Plex Mono 24',
+});
+const domainRight = await sharp(domain.input).metadata();
+
+for (const topic of TOPICS) {
+  const name = topicNames.get(topic.slug);
+  // Centre the label and name on the scene.
+  const block = topicLabel.height + 16 + name.height;
+  const top = Math.round(SCENE_TOP + (SCENE_H - block) / 2);
+  const out = join(OG_DIR, `${topic.slug}.png`);
+  await sharp(topicBackground)
+    .composite([
+      { input: await scene(topic.slug), left: 0, top: SCENE_TOP },
+      { input: band, left: 0, top: 0 },
+      { input: topicLabel.input, left: TEXT_LEFT, top },
+      { input: name.input, left: TEXT_LEFT, top: top + topicLabel.height + 16 },
+      { input: smallWordmark.input, left: LEFT, top: H - 80 },
+      { input: domain.input, left: W - LEFT - domainRight.width, top: H - 72 },
+    ])
+    .png({ compressionLevel: 9 })
+    .toFile(out);
+  console.log(`Wrote ${out} (${W}x${H})`);
+}
+
+rmSync(fontDir, { recursive: true, force: true });

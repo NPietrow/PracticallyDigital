@@ -11,6 +11,7 @@ import Toc from '../components/Toc.astro';
 import TermTags from '../components/TermTags.astro';
 import ReadingProgress from '../components/ReadingProgress.astro';
 import DraftBanner from '../components/DraftBanner.astro';
+import TopicHero from '../components/TopicHero.astro';
 import { buildToc } from '../lib/toc';
 import { buildMeta } from '../lib/seo';
 import { getTopic } from '../data/taxonomy';
@@ -29,9 +30,10 @@ const toc = buildToc(headings);
 const topicName = getTopic(data.topics[0])?.name ?? data.topics[0];
 
 // Social previews want a plain JPEG at a sensible size, not the page's WebP.
+// Without a hero image, the main topic's preview (made by `npm run og`).
 const socialImage = data.heroImage
   ? (await getImage({ src: data.heroImage, width: 1200, format: 'jpg' })).src
-  : undefined;
+  : `/og/${data.topics[0]}.png`;
 
 const meta = buildMeta({ title: data.title, description: data.description, path, image: socialImage });
 
@@ -100,16 +102,18 @@ const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 
     <div class="article__body">
       {
-        data.heroImage && (
+        data.heroImage ? (
           <Image
             class="article__hero"
             src={data.heroImage}
             alt={data.heroAlt ?? ''}
             widths={[640, 960, 1280, 1600]}
-            sizes="(min-width: 76rem) 57rem, (min-width: 56.25rem) calc(100vw - 21rem), 100vw"
+            sizes="(min-width: 63rem) 42rem, (min-width: 56.25rem) calc(100vw - 21rem), (min-width: 46rem) 42rem, 100vw"
             loading="eager"
             fetchpriority="high"
           />
+        ) : (
+          <TopicHero topic={data.topics[0]} text={data.heroText} />
         )
       }
       <div class="prose" data-prose>
@@ -159,8 +163,10 @@ const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     min-width: 0;
   }
 
+  /* On the reading column, like the text; only wide figures are wider. */
   .article__hero {
     width: 100%;
+    max-width: var(--measure);
     height: auto;
     margin-bottom: var(--space-6);
     border: var(--rule);

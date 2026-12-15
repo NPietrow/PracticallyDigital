@@ -130,6 +130,33 @@ test('wide figure is wider than the paragraph column on desktop', async ({ page 
   expect(figure!.width).toBeGreaterThan(para!.width + 50);
 });
 
+// One reading column (Nikita, 15 December 2026): the gist, the hero, the text and
+// ordinary figures share one width and left edge; only wide figures are wider.
+test.describe('one reading column on desktop', () => {
+  const box = async (page: Page, selector: string) =>
+    (await page.locator(selector).first().boundingBox())!;
+
+  for (const [name, path, hero] of [
+    ['topic hero', BETA, '[data-topic-hero]'],
+    ['hero image', ALPHA, 'img.article__hero'],
+  ] as const) {
+    test(`the gist, the ${name}, the text and an ordinary figure line up`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(isMobile(testInfo.project.name), 'desktop layout');
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page.goto(path);
+      const para = await box(page, '[data-prose] > p');
+      for (const selector of ['[data-gist]', hero, '[data-prose] figure:not([data-size="wide"])']) {
+        if ((await page.locator(selector).count()) === 0) continue;
+        const b = await box(page, selector);
+        expect(Math.round(b.x), `${selector} left edge`).toBe(Math.round(para.x));
+        expect(Math.round(b.width), `${selector} width`).toBe(Math.round(para.width));
+      }
+    });
+  }
+});
+
 test('contents pane stays in view while reading on desktop', async ({ page }, testInfo) => {
   test.skip(isMobile(testInfo.project.name), 'desktop layout');
   await page.goto(ALPHA);
@@ -217,6 +244,89 @@ test.describe('Figure with a phone version', () => {
     const img = page.getByAltText('Fixture flow with a phone version');
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => currentSrc(img)).toMatch(/beta-flow\.[^/]*svg$/);
+  });
+});
+
+test.describe('topic hero', () => {
+  const hero = (page: Page) => page.locator('[data-topic-hero]');
+
+  test('an article without its own hero image gets its main topic tile and name', async ({
+    page,
+  }) => {
+    await page.goto(BETA);
+    await expect(hero(page)).toBeVisible();
+    await expect(hero(page).locator('.topic-hero__name')).toHaveText('Digital twins');
+    await expect(hero(page).locator('.label')).toHaveText('Topic');
+    // One picture shows at a time (wide banner or compact tile), and it is decorative.
+    const pictures = hero(page).locator(':scope > span:visible > svg');
+    await expect(pictures).toHaveCount(1);
+    await expect(pictures).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('an article can replace the topic name with its own hero text', async ({ page }) => {
+    await page.goto('/insights/delta-old/');
+    await expect(hero(page).locator('.topic-hero__name')).toHaveText('Fixture text about infrastructure limits');
+    // The topic name moves to the small label, so the hero still says the topic.
+    await expect(hero(page).locator('.label')).toHaveText('AI and analytics');
+  });
+
+  test('an article without its own image shares its topic’s preview image', async ({ page }) => {
+    await page.goto(BETA);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      /^https:\/\/practicallydigital\.co\.uk\/og\/digital-twins\.png$/,
+    );
+  });
+
+  test('an article with its own image shares that image as a JPEG', async ({ page }) => {
+    await page.goto(ALPHA);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\.jpg$/);
+  });
+
+  test('sits at the top of the article body, before the text', async ({ page }) => {
+    await page.goto(BETA);
+    await expect(page.locator('.article__body > :first-child')).toHaveAttribute(
+      'data-topic-hero',
+      '',
+    );
+  });
+
+  test('stays short on phones and nothing scrolls sideways', async ({ page }, testInfo) => {
+    test.skip(!isMobile(testInfo.project.name), 'phone layout');
+    await page.goto(BETA);
+    const box = await hero(page).boundingBox();
+    expect(box!.height).toBeLessThanOrEqual(160);
+    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(scrollWidth).toBeLessThanOrEqual(375);
+  });
+
+  // The longest hero text the schema allows, with a long word, on narrow phones:
+  // the name must wrap inside the hero, never be cut off, and the hero stays short.
+  for (const width of [375, 320]) {
+    test(`40-character hero text fits a ${width}px phone`, async ({ page }, testInfo) => {
+      test.skip(!isMobile(testInfo.project.name), 'phone layout');
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/insights/delta-old/');
+      const box = (await hero(page).boundingBox())!;
+      expect(box.height).toBeLessThanOrEqual(160);
+      const name = hero(page).locator('.topic-hero__name');
+      const nameBox = (await name.boundingBox())!;
+      expect(nameBox.x + nameBox.width, 'name ends inside the hero').toBeLessThanOrEqual(box.x + box.width);
+      const [scroll, client] = await name.evaluate((el) => [el.scrollWidth, el.clientWidth]);
+      expect(scroll, 'name wider than its box').toBeLessThanOrEqual(client);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    });
+  }
+
+  test('an article with its own hero image keeps it, with no topic hero', async ({ page }) => {
+    await page.goto(ALPHA);
+    await expect(page.locator('img.article__hero')).toBeVisible();
+    await expect(hero(page)).toHaveCount(0);
+  });
+
+  test('passes axe', async ({ page }) => {
+    await page.goto(BETA);
+    await expectNoA11yViolations(page);
   });
 });
 

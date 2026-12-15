@@ -87,6 +87,22 @@ describe('articleSchema', () => {
     expect(ok.success).toBe(true);
   });
 
+  it('accepts heroText, a short phrase for the topic hero', () => {
+    const ok = articleSchema.safeParse({ ...valid, heroText: 'Practical AI for industry' });
+    expect(ok.success).toBe(true);
+  });
+
+  it('keeps heroText short enough to fit the hero', () => {
+    expect(articleSchema.safeParse({ ...valid, heroText: 'x'.repeat(40) }).success).toBe(true);
+    expect(messagesFor({ heroText: 'x'.repeat(41) })).toContain('40');
+    expect(articleSchema.safeParse({ ...valid, heroText: '' }).success).toBe(false);
+  });
+
+  it('rejects heroText alongside heroImage, which has no text to replace', () => {
+    const both = { heroImage: '/images/x.png', heroAlt: 'A pump', heroText: 'Pumps' };
+    expect(messagesFor(both)).toContain('heroText only changes the automatic topic hero');
+  });
+
   it('enforces title and description lengths', () => {
     expect(articleSchema.safeParse({ ...valid, title: 'Too short' }).success).toBe(false);
     expect(articleSchema.safeParse({ ...valid, title: 'x'.repeat(91) }).success).toBe(false);

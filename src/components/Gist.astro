@@ -12,7 +12,9 @@ const { text } = Astro.props;
 </section>
 
 <style>
+  /* On the reading column, like the article text below it. */
   .gist {
+    max-width: var(--measure);
     padding: var(--space-5) var(--space-5) var(--space-5) calc(var(--space-5) - 4px);
     background: var(--paper);
     border-left: 4px solid var(--signal);
