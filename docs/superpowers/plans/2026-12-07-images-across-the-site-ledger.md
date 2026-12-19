@@ -97,3 +97,4 @@ Task 5: complete (tests: npm test → 25 files, 327 tests passed; npm run test:e
 - Final: minor (deferred): no e2e test at 1100px exactly (1024 hidden and 1280 beside are tested).
 - Final: minor (deferred): an orphan comment above `segmentHitsBox` in tests/unit/tech-map.test.ts.
 - Final: minor (deferred): nested quotes in the "would touch" message for ring labels.
+- Final: Nikita confirmed the map from 1100px on 19 December 2026, after screenshots of the map beside the headline at 900px and 1100px. Correction to the Task 8 ruling's figures: 68% and about 8px were measured with the earlier 5fr/7fr columns; with the shipped 4fr/7fr columns, 900px gives 76%, labels about 10px and the centre's name about 8px (1100px: 93%, about 12px and 10px). ADR-0009, the spec note, the page comment and the PR text now give the corrected figures.
