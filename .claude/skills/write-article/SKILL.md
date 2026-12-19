@@ -38,7 +38,7 @@ Write `docs/content/articles/<slug>/brief.md` with these sections:
 - **Claims**: a table, `# | Claim | Source URL | Where in the source | Type` (type is figure, fact or example). Only claims a source actually makes. "Where in the source" is a section, page or table, and at most one short quoted sentence. Paraphrase everything else (the repo is public).
 - **Tools and resources candidates**: each with a link, what it's for, and free or paid.
 - **Further reading candidates**: at least five, each with a link and a line on why.
-- **Diagrams**: suggested diagrams, each with what it shows.
+- **Diagrams**: suggested diagrams, each with what it shows. Don't propose a hero: every article gets one automatically from its main topic. If the article's angle differs from its topic, suggest a `heroText` (up to 40 characters).
 - **Open questions for Nikita**.
 
 Commit the brief (`docs: research brief for <slug>`). Don't push yet.
@@ -55,7 +55,8 @@ Copy `docs/content/article-template.md` to `src/content/articles/<slug>.mdx` and
 - Headings are free. The last two H2s are `Tools and resources` then `Further reading`. Remove the template's guidance comments.
 - Cover costs, limitations and when not to bother. A technology guide links to `/insights/data-foundations/`.
 - The gist (front matter) is two or three sentences: what it is, why it matters to this reader, and a one-line verdict. Nothing the body doesn't support.
-- Draw each diagram as a hand-written SVG in `src/content/articles/images/<slug>-<name>.svg`, using the colours in `src/styles/tokens.css`, with real text (not outlines) and a `<title>`. Show it with the `Figure` component, with alt text that says what the diagram shows.
+- Draw each diagram as a hand-written SVG in `src/content/articles/images/<slug>-<name>.svg`, using the colours in `src/styles/tokens.css`, with real text (not outlines) and a `<title>`. Show it with the `Figure` component, with alt text that says what the diagram shows. The site's isometric style (raised tiles on a grid, as in the heroes) suits a diagram of layers or connected systems; draw it with the helpers in `src/lib/iso.ts` so the tiles sit on the grid, and mock it up for Nikita first.
+- No hero to draw: it comes from the main topic, with `heroText` if the brief suggested one. A photo is the exception and follows "Outside images" in `docs/content/README.md`.
 - If a `my-writing-style` voice profile exists, use it.
 - Follow "Sources, figures and visuals" in `docs/content/README.md`. In short: link to a document's landing page, not the file.
 - Aim for about 3,000 words. The pilot draft ran to 4,500 and needed cutting.

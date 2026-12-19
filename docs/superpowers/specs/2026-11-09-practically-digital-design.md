@@ -26,6 +26,8 @@ The site has three jobs: **educate** business readers, **demonstrate** the techn
 
 Value calculator (wanted, post-MVP; *dropped for now, 7 December 2026, Nikita*), Application Insights (post-MVP), scheduled/automated article generation, comments, newsletter, user accounts, a CMS, monetisation, interactive Digital Lab demos.
 
+*(7 December 2026, Nikita: the first Digital Lab demo will be the interactive map, labelled conceptual, designed separately after the images work.)*
+
 ## Anti-goals (failure even if it works)
 
 - **AI-sounding writing.** This is the biggest one.

@@ -58,14 +58,14 @@ With JavaScript off, contents links still jump to their sections and the search 
 |---|---|
 | `src/content/articles/` | The published articles, as `.md` or `.mdx`. A listing with no articles shows an empty state. |
 | `src/content.config.ts` | Tells Astro where articles live and which schema validates them. |
-| `src/data/` | Fixed data: the five topics and seven problems (`taxonomy.ts`), and the author details for the About page (`author.ts`). |
-| `src/lib/` | Plain TypeScript with no page markup: article selection and reading time, the front-matter schema, contents, SEO tags, robots.txt, dates, the search indexer, and the env flags. Most of it is unit-tested. |
+| `src/data/` | Fixed data: the five topics and seven problems (`taxonomy.ts`), the author details for the About page (`author.ts`), the Lucide icons used (`icons.ts`, with their licence beside it), which icon stands for each topic and problem (`visuals.ts`), and the home page map's content with its sources (`tech-map.ts`) ([ADR-0009](../adr/0009-images-and-icons.md)). |
+| `src/lib/` | Plain TypeScript with no page markup: article selection and reading time, the front-matter schema, contents, SEO tags, robots.txt, dates, the search indexer, and the env flags. The drawing code is here too: `iso.ts` draws isometric tiles on a grid, `topic-art.ts` builds the article heroes and card thumbnails from them, and `tech-map.ts` checks the map file, lays out the home page map's rings and draws it. Most of it is unit-tested. |
 | `src/pages/` | One file per URL or URL pattern. `insights/[slug].astro` makes every article page; `topics/[slug].astro` and `problems/[slug].astro` make the listing pages. |
 | `src/layouts/` | Page shells. `BaseLayout` holds the `<head>`, header and footer; the others build on it for articles, listings and plain pages. |
 | `src/components/` | Reusable pieces such as the article card, contents pane, figure and search box. |
 | `src/styles/` | Plain CSS. `tokens.css` holds the "Stone and signal" colours, type scale and spacing; `prose.css` styles article text ([ADR-0002](../adr/0002-plain-css-and-ibm-plex.md)). |
-| `public/` | Files copied to the site unchanged: the favicon, the default social preview image, and `staticwebapp.config.json`, which tells Azure how to answer unknown addresses (a real 404), add trailing slashes and send security headers. |
-| `scripts/` | One-off tools. `make-og-image.mjs` redraws `public/og-default.png` (`npm run og`); `check-links.ts` checks every link in an article (`npm run check:links -- <file>`). |
+| `public/` | Files copied to the site unchanged: the favicon, the social preview images (`og-default.png`, and one per topic in `og/`), and `staticwebapp.config.json`, which tells Azure how to answer unknown addresses (a real 404), add trailing slashes and send security headers. |
+| `scripts/` | One-off tools. `make-og-image.mjs` redraws `public/og-default.png` and the topic previews in `public/og/` (`npm run og`; the build never runs it, and a test fails if a topic has no preview); `check-links.ts` checks every link in an article (`npm run check:links -- <file>`). |
 | `tests/unit/` | Vitest tests for the logic in `src/lib/` and `src/data/`. |
 | `tests/e2e/` | Playwright tests that load real pages in Chromium, including automated accessibility checks with axe. |
 | `tests/deployed/` | Playwright checks run against a deployed site (a PR preview or production): every sitemap page with axe, the 404 status, redirects, headers, `noindex` and the analytics beacon. |
@@ -168,7 +168,7 @@ Work left for after launch. None of it affects the live site today.
 
 ### Features
 
-- Images across the site, soon (Nikita, 7 December 2026). The site reads plain, with a lot of white space. Articles can already carry a hero image with alt text (`heroImage` and `heroAlt`), but none does yet. The spec prefers diagrams and licensed images to AI-generated pictures, and the review checklist asks for every image to be licensed.
+- The interactive map in the Digital Lab ("Joining the dots"), designed separately; reuses `tech-map.ts`. It's the first Digital Lab demo, labelled conceptual (Nikita, 7 December 2026).
 - A search box in the site header (Nikita, 6 December 2026). Today search is its own page.
 - Application Insights, as Digital Lab material with cookies off and a daily cap (on the spec's post-MVP list).
 
@@ -218,4 +218,5 @@ From plan 3's reviews:
 - [ADR-0006: DNS, redirects and analytics on Cloudflare](../adr/0006-dns-redirects-and-analytics-on-cloudflare.md)
 - [ADR-0007: Repository secret hygiene and dependency updates](../adr/0007-repository-secret-hygiene.md)
 - [ADR-0008: Content workflow and its checks](../adr/0008-content-workflow-and-checks.md)
+- [ADR-0009: Images and icons](../adr/0009-images-and-icons.md)
 - [Design spec](../superpowers/specs/2026-11-09-practically-digital-design.md)
