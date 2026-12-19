@@ -101,7 +101,7 @@ Nikita chose the first on 7 December 2026.
 - **Smaller than the full map:** roughly 12 to 15 items, about as busy as the first mockup. Which items appear is set in the map file.
 - **Static.** No hover and no links. The problem and technology boxes just below the hero are the way in.
 - **Beside the headline on wide screens.** The hero becomes two columns at the site's wide breakpoint (900px, `56.25rem`), with the map on the right.
-  *(19 December 2026, ruled while building: two columns from 1100px, `68.75rem`; between 900px and 1100px the map sits under the hero text at full size, because beside the headline at 900px its labels shrank to about 8px. See [ADR-0009](../../adr/0009-images-and-icons.md).)*
+  *(19 December 2026, ruled while building: two columns from 1100px, `68.75rem`, with the map hidden below that, because beside the headline at 900px its labels shrank to about 8px. Nikita to confirm in PR B. See [ADR-0009](../../adr/0009-images-and-icons.md).)*
 - **Not shown on narrower screens.** The headline stands alone, as it does today. Phone readers lose nothing they need, because the problem and technology boxes cover the same ground.
 - **Text alternative.** It has an accessible name and description that list what it shows, so a screen reader user gets the same content.
 - **Optional highlight.** It may carry one highlighted path in signal yellow, if the map file names one (in the mockup: IoT → Unplanned downtime → Fewer stoppages).

@@ -83,3 +83,17 @@ Task 5: complete (tests: npm test → 25 files, 327 tests passed; npm run test:e
 - Task 8: Ruling: two columns from 68.75rem, not the spec's 56.25rem; between 56.25 and 68.75rem the map sits full size under the hero text. Measured: at 900px beside the headline the map drew at 68% (labels about 8.5px, the core's name 7px); now 0.99 stacked at 900px, 0.92 at 1100px and 1.08 at 1280px, with no sideways scroll — cost if wrong: a taller hero on small laptops; changing it is one media query.
 - Task 8: the icon inside the map's `<svg>` is `aria-hidden`, so the map is one image with one name. Size: viewBox 679 × 532, 7.9 KB of SVG in the page (under the spec's 30 KB).
 - Task 9: Ruling: the images spec gets a dated note on the map's breakpoint (as the main spec carries notes pointing to ADRs), and ADR-0009 records the PR A changes Nikita agreed while building (thumbnail G, `heroText`, one reading column, keeping the topic PNGs' style) as well as the plan's list — so the ADR describes what shipped — cost if wrong: none. `content-kit.test.ts` doesn't pin the checklist wording, so no test changed.
+- Final review (fresh reviewer, Opus): no Critical; two Important, both fixed; ten Minor, deferred.
+- Final: fixed the map's size rule also matching the icon `<svg>` nested inside it (risk in browsers that apply CSS width to inner SVGs) — e2e "sits beside the headline…" icon-width check RED→GREEN, suite 370/370 unit, 233 e2e.
+- Final: fixed the 900–1100px state: the map under the hero text made the hero about 980px tall at 1024px. Now hidden below 68.75rem, beside the headline from there, closer to the spec's "headline stands alone" on narrower screens; spec note and ADR-0009 updated, Nikita to confirm in PR B — e2e "is hidden below 1100px…" RED→GREEN, suite 370/370 unit, 233 e2e.
+- Final: Ruling: the Task 8 breakpoint ruling is replaced by this one (map hidden, not stacked, between 900px and 1100px) — a reader at 900–1099px gets the headline alone, as the spec gives narrower screens — cost if wrong: Nikita prefers the spec's 900px; then one media query changes and labels draw at about 8px there.
+- Final: minor (deferred): the duplicate-in-home-list message doesn't name the duplicated id, and the over-capacity message names the ring, not the items.
+- Final: minor (deferred): the "line under an item" check ignores the core disc as an obstacle (the real map is clear: nearest line 81 units from the centre, disc 44).
+- Final: minor (deferred): that check runs in `npm test` only, not in `validateMap`, so the build itself doesn't stop on it.
+- Final: minor (deferred): links have no strength field, so when the Lab map adds the note's moderate rows to the same file they would be drawn on the home map; add `strength` and draw only strong links on the home map when that work starts.
+- Final: minor (deferred): the description is part of the accessible name (`aria-labelledby` on title and desc); `aria-describedby` would give a short name. The ids are fixed, which would collide if the Lab page also shows the home map.
+- Final: minor (deferred): problem names are lower-cased in the description ("…for ai" for a future name with an acronym).
+- Final: minor (deferred): the layout runs twice per build (validateMap and homeMapSvg), 50–400 ms.
+- Final: minor (deferred): no e2e test at 1100px exactly (1024 hidden and 1280 beside are tested).
+- Final: minor (deferred): an orphan comment above `segmentHitsBox` in tests/unit/tech-map.test.ts.
+- Final: minor (deferred): nested quotes in the "would touch" message for ring labels.

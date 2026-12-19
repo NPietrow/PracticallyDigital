@@ -18,7 +18,8 @@ const svg = homeMapSvg(TECH_MAP);
 <div class="home-map" data-home-map set:html={svg} />
 
 <style>
-  .home-map :global(svg) {
+  /* The map's own svg only: the icon nested inside it keeps its 18px size. */
+  .home-map > :global(svg) {
     display: block;
     width: 100%;
     height: auto;

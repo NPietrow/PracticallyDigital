@@ -90,20 +90,13 @@ const latest = (await getPublishedArticles()).slice(0, 3);
   }
 
   /* The map needs room to stay readable: its labels are 13px at full size.
-     Phones and narrow tablets get the text alone (the problem and technology
-     grids below cover the same ground). From 56.25rem the map sits under the
-     text at full size; from 68.75rem, where it still draws at about 90% or
-     more, it moves beside the headline. */
+     From 68.75rem (1100px) it sits beside the headline and still draws at
+     about 90% or more. Below that the headline stands alone, as the spec
+     says for narrower screens; the problem and technology grids below cover
+     the same ground. (The spec said 900px; beside the headline there the map
+     shrank to 68%, labels about 8px. Ruling, 19 December 2026.) */
   .hero :global(.home-map) {
     display: none;
-  }
-
-  @media (min-width: 56.25rem) {
-    .hero :global(.home-map) {
-      display: block;
-      max-width: 42rem;
-      margin-top: var(--space-6);
-    }
   }
 
   @media (min-width: 68.75rem) {
@@ -115,8 +108,7 @@ const latest = (await getPublishedArticles()).slice(0, 3);
     }
 
     .hero :global(.home-map) {
-      max-width: none;
-      margin-top: 0;
+      display: block;
     }
   }
 
