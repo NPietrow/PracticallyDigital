@@ -43,6 +43,11 @@ draft: false # optional; true only to park unfinished work on main (it is then n
     import Figure from '../../components/Figure.astro';
     import layers from './images/<slug>-layers.svg';
     <Figure src={layers} alt="..." caption="..." size="wide" />
+
+  The hero is drawn automatically from the main topic (heroText changes its
+  words). A photo is the exception: see "Outside images" in
+  docs/content/README.md for when one is allowed, which licences, and the
+  credit it needs in its caption.
 */}
 
 ## What it is

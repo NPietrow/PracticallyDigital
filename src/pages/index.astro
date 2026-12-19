@@ -4,6 +4,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import EmptyState from '../components/EmptyState.astro';
+import HomeMap from '../components/HomeMap.astro';
 import TermGrid from '../components/TermGrid.astro';
 import { PROBLEMS, TOPICS } from '../data/taxonomy';
 import { getPublishedArticles } from '../lib/articles';
@@ -16,12 +17,15 @@ const latest = (await getPublishedArticles()).slice(0, 3);
   path="/"
 >
   <section class="wrap hero" data-home-section="hero">
-    <p class="label">Data · AI · Digital twins · IoT · Cloud</p>
-    <h1>Digital technology, explained for the people who run industries</h1>
-    <p class="hero__lede">
-      Practical technology guides for leaders and managers. Each one covers what a technology is, which problems it solves, what it costs and
-      when it isn't worth doing.
-    </p>
+    <div class="hero__text">
+      <p class="label">Data · AI · Digital twins · IoT · Cloud</p>
+      <h1>Digital technology, explained for the people who run industries</h1>
+      <p class="hero__lede">
+        Practical technology guides for leaders and managers. Each one covers what a technology is, which problems it solves, what it costs and
+        when it isn't worth doing.
+      </p>
+    </div>
+    <HomeMap />
   </section>
 
   <section class="wrap home-section" data-home-section="problems" aria-labelledby="problems-heading">
@@ -83,6 +87,30 @@ const latest = (await getPublishedArticles()).slice(0, 3);
     font-size: var(--step-1);
     line-height: var(--leading-snug);
     color: var(--ink-soft);
+  }
+
+  /* The map needs room to stay readable: its labels are 13px at full size.
+     From 68.75rem (1100px) it sits beside the headline and still draws at
+     about 90% or more. Below that the headline stands alone, as the spec
+     says for narrower screens; the problem and technology grids below cover
+     the same ground. (The spec said 900px; beside the headline there the map
+     draws at 76%, labels about 10px and the centre's name about 8px.
+     Nikita chose 1100px, 19 December 2026.) */
+  .hero :global(.home-map) {
+    display: none;
+  }
+
+  @media (min-width: 68.75rem) {
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      align-items: center;
+      gap: var(--space-6);
+    }
+
+    .hero :global(.home-map) {
+      display: block;
+    }
   }
 
   .home-section {

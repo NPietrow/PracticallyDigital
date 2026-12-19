@@ -1,0 +1,27 @@
+---
+// The home page map: data foundations at the centre, then technologies, the
+// problems they tackle and what you gain (spec: "The home page map"). The
+// content is src/data/tech-map.ts; the drawing is src/lib/tech-map.ts. The SVG
+// is written at build time, so the page ships no script for it. If the map
+// file breaks a rule (a name too long, a link with no source, items that would
+// touch), the build stops here and names the problem.
+import { TECH_MAP } from '../data/tech-map';
+import { homeMapSvg, validateMap } from '../lib/tech-map';
+
+const errors = validateMap(TECH_MAP);
+if (errors.length > 0) {
+  throw new Error(`src/data/tech-map.ts has problems:\n- ${errors.join('\n- ')}`);
+}
+const svg = homeMapSvg(TECH_MAP);
+---
+
+<div class="home-map" data-home-map set:html={svg} />
+
+<style>
+  /* The map's own svg only: the icon nested inside it keeps its 18px size. */
+  .home-map > :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

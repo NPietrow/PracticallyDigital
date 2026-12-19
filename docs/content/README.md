@@ -59,7 +59,7 @@ The brief and fact-check report are public, like everything in the repository, s
 - Every guide covers what it costs, its limitations and when not to bother, whatever its headings.
 - Every technology guide links to the data foundations guide (`/insights/data-foundations/`), because every one of them fails on data you can't trust.
 - The gist is two or three sentences: what it is, why it matters to this reader, and a one-line verdict. It appears in the highlighted box above the article.
-- Diagrams are our own SVGs. Any other image is licensed, with the licence noted in the brief.
+- Diagrams are our own SVGs. Any other image follows "Outside images" below, with its licence noted in the brief.
 - Humanizer runs over everything published, after the last edit.
 - "Would I say this out loud?" is Nikita's test.
 
@@ -80,6 +80,18 @@ Decided on the Data foundations pilot (November 2026).
 **Editing together**
 - Passages for Nikita's close review are listed in the PR description, not marked in the draft. `{/* CLAUDE: … */}` comments are Nikita's requests to Claude; they don't show on the page, and the linter fails the build while any are left (it fails on `NIKITA:` comments too).
 - In Nikita's edits, Claude fixes spelling and grammar, and changes his wording only where it overstates a source, listing every change.
+
+## Outside images
+
+Agreed with Nikita on 7 December 2026 ([ADR-0009](../adr/0009-images-and-icons.md)). Heroes, thumbnails and diagrams are our own drawings; every article gets its hero automatically from its main topic.
+
+- **When:** only where a real photo shows something a drawing can't. Never as a hero or thumbnail. Usually no more than one per article.
+- **Accepted licences:** public domain or CC0, the Unsplash and Pexels licences, CC BY, and CC BY-SA. A cropped or annotated CC BY-SA image must be shared under CC BY-SA.
+- **Not accepted:** non-commercial (NC), because the site has a route to consulting enquiries; no-derivatives (ND); "editorial use only"; anything without a clear licence; AI-generated pictures.
+- **Avoid** identifiable people and prominent brand logos, even when the licence allows them.
+- **Credit** goes in the figure caption, for example "Photo: name, CC BY 4.0, via Wikimedia Commons", with links. Credit Unsplash and Pexels photos too, even though they don't require it.
+- **Record** each image's licence and source link in the article's research brief.
+- A photo further down the page loads only when the reader reaches it; Astro converts it to WebP at several widths.
 
 ## Tools and resources
 

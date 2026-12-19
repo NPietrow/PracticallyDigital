@@ -16,7 +16,7 @@ CI runs the linter (`npm test`), the build and the end-to-end tests on every pul
 - [ ] No invented numbers: every figure is linked to its source or labelled as an estimate
 - [ ] "Would I say this out loud?"
 - [ ] No client or NDA material
-- [ ] Images licensed (diagrams are our own SVGs; anything else has its licence in the brief)
+- [ ] Images licensed: diagrams are our own SVGs; any photo follows "Outside images" in docs/content/README.md and is credited in its caption
 - [ ] Covers costs, limitations and when not to bother
 - [ ] Tools and resources is vendor-neutral, and paid items are labelled
 - [ ] Preview read at phone width

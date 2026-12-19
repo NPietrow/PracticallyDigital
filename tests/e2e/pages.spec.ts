@@ -52,6 +52,44 @@ test.describe('homepage', () => {
   });
 });
 
+// The map of technologies, problems and gains: beside the headline on wide
+// screens, left out on phones (the problem and topic grids below cover it).
+test.describe('home page map', () => {
+  test('sits beside the headline on a wide screen, with an accessible name', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'mobile', 'wide-screen check');
+    await page.goto('/');
+    const map = page.locator('[data-home-map]');
+    await expect(map).toBeVisible();
+    const mapBox = (await map.boundingBox())!;
+    const h1Box = (await page.locator('h1').boundingBox())!;
+    expect(mapBox.x).toBeGreaterThanOrEqual(h1Box.x + h1Box.width);
+    await expect(map.locator(':scope > svg')).toHaveAccessibleName(/^How data foundations/);
+    await expectNoA11yViolations(page);
+    // The size rule is for the map itself; the icon inside it keeps its own size.
+    const iconWidth = await map.locator(':scope > svg svg').evaluate((el) => getComputedStyle(el).width);
+    expect(iconWidth).not.toBe('100%');
+  });
+
+  // Below 68.75rem (1100px) the map would shrink too far beside the headline,
+  // so the headline stands alone (ruling, 19 December 2026; spec said 900px).
+  test('is hidden below 1100px, where it would be too small to read', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'mobile', 'wide-screen check');
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.goto('/');
+    await expect(page.locator('[data-home-map]')).toHaveCount(1);
+    await expect(page.locator('[data-home-map]')).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1024);
+  });
+
+  test('is hidden on a phone, with no sideways scroll', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile', 'phone-width check');
+    await page.goto('/');
+    await expect(page.locator('[data-home-map]')).toHaveCount(1); // in the page, just not shown
+    await expect(page.locator('[data-home-map]')).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  });
+});
+
 test.describe('Digital Lab', () => {
   test('defines the live, simulated and conceptual labels', async ({ page }) => {
     await page.goto('/digital-lab/');
