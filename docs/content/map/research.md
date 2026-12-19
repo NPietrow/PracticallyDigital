@@ -2,7 +2,7 @@
 
 - **Purpose:** sources for `src/data/tech-map.ts` and the home page map (data foundations at the centre, then technologies, the problems they tackle and what you gain).
 - **Research date:** 17 December 2026. Five research notes: data foundations and cloud, AI and analytics, digital twins, IoT and edge, and OT security and adoption.
-- **Status:** awaiting Nikita's approval.
+- **Status:** approved by Nikita on 19 December 2026 (see "Decisions").
 - **Fact-check:** follows in `docs/content/map/fact-check.md`, which opens every source again.
 
 ## What was searched
@@ -222,4 +222,4 @@ Fourteen items: the core, three technologies, four problems and six benefits. Ev
 
 ## Decisions
 
-None yet. Nikita approves or cuts rows here.
+- **19 December 2026, Nikita:** approved the note and the proposed home subset as written (after the fact-check fixes), including the highlight path. No rows cut. Cloud and "Untested changes" stay as runners-up; OT security stays a precondition, not a node.

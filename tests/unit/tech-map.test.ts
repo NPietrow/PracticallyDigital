@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { TECH_MAP } from '../../src/data/tech-map';
 import {
   HOME_CAPACITY,
   crowdedPairs,
@@ -62,6 +64,25 @@ function broken(change: (map: TechMap) => void): TechMap {
 const errorsFor = (map: TechMap) => validateMap(map).join('\n');
 
 /** The widest label a ring takes: every line full. */
+/** Does the straight line from a to b cross the box (Liang–Barsky clipping)? */
+function segmentHitsBox(a: { x: number; y: number }, b: { x: number; y: number }, box: Box): boolean {
+  let t0 = 0;
+  let t1 = 1;
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  for (const [p, q] of [[-dx, a.x - box.x], [dx, box.x + box.w - a.x], [-dy, a.y - box.y], [dy, box.y + box.h - a.y]]) {
+    if (p === 0) {
+      if (q < 0) return false;
+      continue;
+    }
+    const t = q / p;
+    if (p < 0) t0 = Math.max(t0, t);
+    else t1 = Math.min(t1, t);
+    if (t0 > t1) return false;
+  }
+  return true;
+}
+
 function longest(kind: keyof typeof LABEL_LINES): string {
   const { chars, lines } = LABEL_LINES[kind];
   const line = 'Mmwqbdkpha Mmwqbdkpha'.slice(0, chars);
@@ -190,6 +211,37 @@ describe('layoutHomeMap', () => {
     }
   });
 
+  // The name sits inside the disc's signal ring (3 units wide), with 2 to spare.
+  it("keeps the core's name inside its disc, at the longest name allowed", () => {
+    for (const map of [TECH_MAP, broken((m) => (m.technologies[0].name = longest('core')))]) {
+      const core = layoutHomeMap(map).nodes.find((n) => n.kind === 'core')!;
+      const { x, y, w, h } = core.text;
+      const corners = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]];
+      const inner = core.disc!.r - 3 - 2;
+      for (const [cx, cy] of corners) expect(Math.hypot(cx - core.disc!.x, cy - core.disc!.y), core.label).toBeLessThanOrEqual(inner);
+    }
+  });
+
+  // A line drawn under a pill looks as if it starts there. Every drawn line
+  // (centre to technology, centre or technology to problem) must stay clear of
+  // the other technologies and problems.
+  it('draws no link under an item it does not join', () => {
+    for (const map of [TECH_MAP, VALID]) {
+      const layout = layoutHomeMap(map);
+      const at = new Map(layout.nodes.map((n) => [n.id, n]));
+      const shown = (id: string) => map.home.technologies.includes(id) || map.home.problems.includes(id) || id === map.core;
+      const edges = [
+        ...map.home.technologies.map((t) => [map.core, t]),
+        ...map.links.filter((l) => shown(l.technology) && map.home.problems.includes(l.problem)).map((l) => [l.technology, l.problem]),
+      ];
+      const items = layout.nodes.filter((n) => n.kind === 'technology' || n.kind === 'problem');
+      const hits = edges.flatMap(([a, b]) =>
+        items.filter((n) => n.id !== a && n.id !== b && segmentHitsBox(at.get(a)!, at.get(b)!, n.box)).map((n) => `${a}→${b} under ${n.id}`),
+      );
+      expect(hits).toEqual([]);
+    }
+  });
+
   it('keeps everything inside the drawing', () => {
     const layout = layoutHomeMap(fullMap());
     for (const { box, id } of [...layout.nodes, ...layout.ringLabels.map((l) => ({ ...l, id: l.label }))]) {
@@ -274,5 +326,24 @@ describe('homeMapSvg', () => {
 
   it('is the same every time', () => {
     expect(homeMapSvg(VALID)).toBe(svg);
+  });
+});
+
+// The real map file, drawn on the home page (Task 8).
+describe('TECH_MAP', () => {
+  it('passes every check', () => {
+    expect(validateMap(TECH_MAP)).toEqual([]);
+  });
+
+  // Every source must come from the approved research note, so nothing reaches
+  // the home page without having been researched and fact-checked.
+  it('cites only sources listed in docs/content/map/research.md', () => {
+    const research = readFileSync('docs/content/map/research.md', 'utf8');
+    const urls = [
+      ...TECH_MAP.links.flatMap((l) => l.sources),
+      ...TECH_MAP.problems.flatMap((p) => p.benefits.flatMap((b) => b.sources)),
+    ].map((s) => s.url);
+    expect(urls.length).toBeGreaterThan(0);
+    expect(urls.filter((url) => !research.includes(`(${url})`))).toEqual([]);
   });
 });

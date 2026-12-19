@@ -116,7 +116,7 @@ export interface HomeLayout {
  * The capacity below assumes labels this long.
  */
 export const LABEL_LINES = {
-  core: { chars: 12, lines: 2 },
+  core: { chars: 11, lines: 2 },
   technology: { chars: 16, lines: 1 },
   problem: { chars: 14, lines: 2 },
   benefit: { chars: 14, lines: 2 },
@@ -153,11 +153,11 @@ export const HOME_CAPACITY = { technologies: 4, problems: 4, benefits: 7 } as co
 
 // ---------- Drawing sizes, in SVG units ----------
 
-const FONT = { technology: 13, problem: 13, benefit: 12.5, core: 12, ring: 10 } as const;
+const FONT = { technology: 13, problem: 13, benefit: 12.5, core: 10.5, ring: 10 } as const;
 /** Average character width as a share of the font size (IBM Plex Sans; a little generous). */
 const CHAR = { regular: 0.56, semibold: 0.59, mono: 0.6 } as const;
 const RING_LETTER_SPACING = 1.2;
-const RADII = { core: 42, technology: 112, problem: 190, benefit: 254 } as const;
+const RADII = { core: 44, technology: 112, problem: 190, benefit: 254 } as const;
 const PILL = { h: 26, padX: 14 } as const;
 const PROBLEM_BOX = { padY: 6, padX: 10 } as const;
 const LINE_GAP = 3; // between lines of a wrapped label
@@ -175,6 +175,40 @@ const textWidth = (text: string, size: number, weight: keyof typeof CHAR) => tex
 const blockWidth = (lines: string[], size: number, weight: keyof typeof CHAR) =>
   Math.max(...lines.map((line) => textWidth(line, size, weight)));
 const blockHeight = (lines: string[], size: number) => lines.length * size + (lines.length - 1) * LINE_GAP;
+
+/** Labels closer than this touch (crowdedPairs, and the layout search). */
+const MIN_GAP = 4;
+
+/** Does the straight line from a to b cross the box? (Liang–Barsky clipping.) */
+function segmentHitsBox(a: { x: number; y: number }, b: { x: number; y: number }, box: Box): boolean {
+  let t0 = 0;
+  let t1 = 1;
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const sides: [number, number][] = [
+    [-dx, a.x - box.x],
+    [dx, box.x + box.w - a.x],
+    [-dy, a.y - box.y],
+    [dy, box.y + box.h - a.y],
+  ];
+  for (const [p, q] of sides) {
+    if (p === 0) {
+      if (q < 0) return false;
+      continue;
+    }
+    const t = q / p;
+    if (p < 0) t0 = Math.max(t0, t);
+    else t1 = Math.min(t1, t);
+    if (t0 > t1) return false;
+  }
+  return true;
+}
+
+/** Every ordering of the items, the given order first. */
+function permutations<T>(items: T[]): T[][] {
+  if (items.length <= 1) return [items];
+  return items.flatMap((item, k) => permutations([...items.slice(0, k), ...items.slice(k + 1)]).map((rest) => [item, ...rest]));
+}
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 const sum = (values: number[]) => values.reduce((total, v) => total + v, 0);
@@ -404,6 +438,12 @@ function problemNode(id: string, label: string, angle: number): MapNode {
   return { id, kind: 'problem', x, y, label, lines, box, text, anchor: 'middle' };
 }
 
+/** The core's name, as drawn: centred, starting just above the disc's centre, below the icon. */
+function centredText(lines: string[]): Box {
+  const w = blockWidth(lines, FONT.core, 'semibold');
+  return { x: -w / 2, y: -6, w, h: blockHeight(lines, FONT.core) };
+}
+
 /** Where everything on the home map goes. Coordinates are SVG units, with the drawing sized to fit. */
 export function layoutHomeMap(map: TechMap): HomeLayout {
   const core = map.technologies.find((t) => t.id === map.core);
@@ -417,8 +457,8 @@ export function layoutHomeMap(map: TechMap): HomeLayout {
     lines: coreLines,
     box: centredBox(0, 0, RADII.core * 2, RADII.core * 2),
     disc: { x: 0, y: 0, r: RADII.core },
-    // Below the icon, which sits in the disc's upper half.
-    text: { x: -RADII.core, y: 2, w: RADII.core * 2, h: blockHeight(coreLines, FONT.core) },
+    // Just below the centre, under the icon (tests check the corners stay inside the ring).
+    text: centredText(coreLines),
     anchor: 'middle',
   };
   const labels = [ringLabel('technology'), ringLabel('problem'), ringLabel('benefit')];
@@ -448,22 +488,45 @@ export function layoutHomeMap(map: TechMap): HomeLayout {
     return sum(homeLinks.map((l) => angleGap(at.get(l.technology)!, at.get(l.problem)!) / 180));
   };
 
+  /** How many drawn lines run under a technology or problem they don't join (they read as if they start there). */
+  const drawnLinks = map.links.filter(
+    (l) => (l.technology === map.core || map.home.technologies.includes(l.technology)) && map.home.problems.includes(l.problem),
+  );
+  const linesUnder = (techs: MapNode[], problems: MapNode[]) => {
+    const at = new Map([coreNode, ...techs, ...problems].map((n) => [n.id, n]));
+    const edges = [...techs.map((t) => [coreNode, t]), ...drawnLinks.map((l) => [at.get(l.technology)!, at.get(l.problem)!])];
+    const items = [...techs, ...problems];
+    let count = 0;
+    for (const [a, b] of edges) for (const n of items) if (n !== a && n !== b && segmentHitsBox(a, b, n.box)) count++;
+    return count;
+  };
+
   // Problems and technologies turn together, in whole degrees.
-  let best: { score: number; problems: MapNode[]; technologies: MapNode[] } = { score: -Infinity, problems: [], technologies: [] };
+  type Best = { score: number; under: number; problems: MapNode[]; technologies: MapNode[] };
   const problemTurns = map.home.problems.length ? turns(map.home.problems.length, 1) : [0];
   const techTurns = map.home.technologies.length ? turns(map.home.technologies.length, 1) : [0];
-  for (const po of problemTurns) {
-    const p = map.home.problems.length ? ringAt(map.home.problems, problemNodeFor, po) : { nodes: [], angles: [] };
-    const roomP = roomAround(p.nodes, fixed, ROOMY);
-    if (roomP * 1e4 < best.score - 1e4) continue; // can't beat the best so far
-    for (const to of techTurns) {
-      const t = techOrder.length ? ringAt(techOrder, pillNodeFor, to) : { nodes: [], angles: [] };
-      const room = Math.min(roomP, roomAround(t.nodes, [...fixed, ...p.nodes], ROOMY));
-      // Room first (each pixel up to ROOMY outweighs everything else), then short links, then the first problem near the top.
-      const score = room * 1e4 - linkCost(t.nodes, p.nodes) * 100 - nearTop(p.angles) - nearTop(t.angles);
-      if (score > best.score) best = { score, problems: p.nodes, technologies: t.nodes };
+  const search = (order: string[], best: Best): Best => {
+    for (const po of problemTurns) {
+      const p = map.home.problems.length ? ringAt(map.home.problems, problemNodeFor, po) : { nodes: [], angles: [] };
+      const roomP = roomAround(p.nodes, fixed, ROOMY);
+      if ((roomP >= MIN_GAP ? 1e7 : 0) + roomP * 1e4 < best.score - 1e4) continue; // can't beat the best so far
+      for (const to of techTurns) {
+        const t = order.length ? ringAt(order, pillNodeFor, to) : { nodes: [], angles: [] };
+        const room = Math.min(roomP, roomAround(t.nodes, [...fixed, ...p.nodes], ROOMY));
+        // In order: nothing touching; no line under an item it doesn't join; more room (each pixel up to ROOMY);
+        // shorter links; the first problem near the top.
+        let score = (room >= MIN_GAP ? 1e7 : 0) + room * 1e4 - linkCost(t.nodes, p.nodes) * 100 - nearTop(p.angles) - nearTop(t.angles);
+        if (score <= best.score) continue;
+        const under = linesUnder(t.nodes, p.nodes);
+        score -= under * 2e5;
+        if (score > best.score) best = { score, under, problems: p.nodes, technologies: t.nodes };
+      }
     }
-  }
+    return best;
+  };
+  let best = search(techOrder, { score: -Infinity, under: 0, problems: [], technologies: [] });
+  // If a line still runs under an item, try the technologies in other orders (at most 4! = 24).
+  if (best.under > 0) for (const order of permutations(techOrder).slice(1)) best = search(order, best);
   const { problems, technologies } = best;
 
   // Benefits go in the order of their problems around the ring, each as near its problem as the room allows.
@@ -520,7 +583,7 @@ export function crowdedPairs(layout: HomeLayout): [string, string][] {
   const pairs: [string, string][] = [];
   for (let a = 0; a < items.length; a++)
     for (let b = a + 1; b < items.length; b++)
-      if (shapesGap(items[a], items[b]) < 4) pairs.push([items[a].id, items[b].id]);
+      if (shapesGap(items[a], items[b]) < MIN_GAP) pairs.push([items[a].id, items[b].id]);
   return pairs;
 }
 
@@ -643,7 +706,7 @@ export function homeMapSvg(map: TechMap): string {
   const icon = core?.topic ? ICONS[TOPIC_ICONS[core.topic]] : '';
   out.push(
     `<circle cx="${n2(c.x)}" cy="${n2(c.y)}" r="${RADII.core - 1.5}" fill="${PALETTE.ink}" stroke="${PALETTE.signal}" stroke-width="3"/>`,
-    `<svg x="${n2(c.x - 11)}" y="${n2(c.y - 28)}" width="22" height="22" viewBox="0 0 24 24" fill="none" color="${PALETTE.stone}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>`,
+    `<svg x="${n2(c.x - 9)}" y="${n2(c.y - 27)}" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" color="${PALETTE.stone}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>`,
     textBlock(coreNode, FONT.core, `font-weight="600" fill="${PALETTE.stone}"`),
   );
 
